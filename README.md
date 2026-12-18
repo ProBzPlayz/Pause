@@ -2,6 +2,8 @@
 
 **Before you respond, pause.** Paste a message or address, or read a screenshot on your device. Pause identifies what you may be asked to do, points to the wording behind each concern and suggests an independent way to check.
 
+[![Verify Pause](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml/badge.svg)](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml)
+
 [Run the preview](#run-the-preview) · [Demo script](evidence/demo-script.md) · [Evidence Pack](evidence/README.md) · [Safety contract](evidence/02-define.md) · [MIT](LICENSE)
 
 ![Pause input screen with the message box and synthetic examples](evidence/screenshots/input.png)

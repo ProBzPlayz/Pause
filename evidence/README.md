@@ -13,7 +13,7 @@ Understand and Automate follow the supplied brief. The names of stages 02–07 r
 | [05 Test](05-test.md) | 70 passing automated checks and two browser targets. [Human comprehension check](comprehension.md) pending. |
 | [06 Review](06-review.md) | Safety, privacy and accessibility findings, mitigations and residual risks. |
 | [07 Ship](07-ship.md) | Local ZIP preview built and tested after extraction. Full release criteria still open. |
-| [08 Automate](08-automate.md) | CI configuration, local verification and artifact publishing rules. |
+| [08 Automate](08-automate.md) | [Hosted run passed](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440) and produced a runnable artifact. |
 
 ## Trace the work
 

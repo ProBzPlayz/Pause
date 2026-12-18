@@ -21,3 +21,7 @@
 3. For rollback, stop the process and use a previously tested archive. Keep optional provider access disabled if processing terms or spend limits are uncertain.
 
 **Verified.** Repeated the Chrome suite against a separately extracted copy of the ZIP. Layout, OCR, correction, input errors, private local sessions, an unavailable service and simulated AI responses passed. See the [clean build output](verification.txt) and [known limitations](06-review.md). No hosted application or provider success is implied.
+
+### Distribution record
+
+The [public repository](https://github.com/ProBzPlayz/Pause) includes the MIT license and the [successful hosted preview build](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440). The GitHub artifact includes its own checksum. It is a separate build from the local ZIP above. The application code is unchanged between 06c35d7 and 1854081. After extraction the local test also confirmed that the asset allowlist excluded the server, manifest and environment files, cross-origin POST was denied, and an AI-disabled request returned a non-cacheable 503.
