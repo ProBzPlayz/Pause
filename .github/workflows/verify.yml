@@ -1,0 +1,53 @@
+name: Verify Pause
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pause-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PAUSE_AI: disabled
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Verify Core, browser, OCR and packaged fallback
+        run: npm run verify
+      - name: Archive the exact tested package
+        shell: bash
+        run: |
+          folder="$(cat dist/latest.txt)"
+          (cd "$folder" && zip -q -r ../Pause-preview.zip .)
+          cd dist
+          sha256sum Pause-preview.zip > Pause-preview.zip.sha256
+      - name: Keep a downloadable preview for successful main builds
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pause-preview-${{ github.sha }}
+          path: |
+            dist/Pause-preview.zip
+            dist/Pause-preview.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
