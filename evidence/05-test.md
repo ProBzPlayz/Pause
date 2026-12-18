@@ -35,3 +35,7 @@ On Windows with Node 24.18.0, [the Chrome suite](../scripts/browser.mjs) ran aga
 | A7 | Repeatability, offline text checks after loading, stale response suppression, keyboard dismissal, reset focus and horizontal reflow checks at 320 and 390 CSS pixels. Two axe scans per target on the initial and high-risk views reported no violations under the selected WCAG 2.0/2.1 A and AA rules. | Screen reader, real phone, zoom and full WCAG review. |
 
 The suite checks selected browser storage and server output using a synthetic marker. It cannot prove that no data exists anywhere. See [the mobile capture](screenshots/mobile.png) for the revised evidence layout.
+
+## J06 — Pre-fix judge probe
+
+Baseline 3ae1acc passed 11 of 20 [new cases](../tests/judge.mjs). Cases 01, 02, 13, 16 and 20 missed high-risk patterns. Cases 05, 06, 07 and 09 escalated ordinary or ambiguous statements. Run node --test tests/judge.mjs at this test-only revision to reproduce the failures. All expectations are synthetic policy decisions.

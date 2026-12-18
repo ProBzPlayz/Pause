@@ -38,3 +38,9 @@ Codex (GPT-6 per session instructions) implemented and checked the MVP. Exact va
 2026-12-18 · [Session](codex-sessions.md#r05)
 
 The owner reported selecting Extra High after requesting Astra 6.3. The active agent identifies as Codex based on GPT-6 in session instructions. The selector, exact runtime model variant and effort cannot be independently verified. No per-task selector changes are claimed. Prioritize safety review and fallback testing, use scripted checks for routine formatting, build and packaging, and distinguish provider simulations from actual application model use.
+
+## J06
+
+2026-12-18 · [Session](codex-sessions.md#j06)
+
+Codex (GPT-6 per session instructions) drafted counterexamples and reviewed the safety tradeoffs. Deterministic Node tests, formatting and browser automation handle repeatable comparisons without inference. The owner previously reported Extra High. Current selector, effort transitions, token counts and per-task billing are unverified. These records do not substantiate a different model or an effort switch.
