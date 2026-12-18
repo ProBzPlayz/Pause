@@ -26,3 +26,9 @@ The owner specified the three result states and four required cue combinations. 
 2026-12-18 · [Design](03-design.md) · [Model record](model-usage-log.md#d03)
 
 The owner supplied the flow, interface requirements and visual direction. Codex mapped D02 to browser and server responsibilities, constrained enrichment, privacy controls, error recovery and a proposed interface. Checked 12 sections, eight error rows, A1–A7 coverage and local document paths. Calculated palette contrast. No application, rendered accessibility checks or runtime tests. Open risks appear at the end of the design.
+
+## B04
+
+2026-12-18 · [Build](04-build.md) · [Model usage](model-usage-log.md#b04)
+
+The owner requested eight incremental features. Codex implemented the local MVP, corrected a build failure and checked synthetic cases and a mobile-width Chrome flow. See the Build entry for scope, differences and unverified paths.

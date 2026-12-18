@@ -26,3 +26,9 @@ Codex (GPT-6 per session instructions) drafted and checked the MVP safety contra
 2026-12-18 · [Design session](codex-sessions.md#d03)
 
 Codex (GPT-6 per session instructions) drafted and reviewed the architecture and user experience against D02. Exact variant, reasoning effort and selection rationale are unknown. See the session entry for document checks and limitations.
+
+## B04
+
+2026-12-18 · [Build session](codex-sessions.md#b04)
+
+Codex (GPT-6 per session instructions) implemented and checked the MVP. Exact variant, effort setting and selection rationale unknown. No application AI model was exercised live.
