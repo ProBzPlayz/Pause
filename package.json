@@ -9,7 +9,7 @@
     "test": "node --test tests/*.mjs",
     "prebuild": "node prepare.mjs",
     "predev": "node prepare.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "pack": "node scripts/pack.mjs",
     "browser": "node scripts/browser.mjs",
     "browser:next": "node scripts/browser.mjs --next",
