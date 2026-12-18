@@ -20,3 +20,9 @@ The project owner supplied the brief and requested a documentation-only analysis
 2026-12-18 · [Define](02-define.md) · [Model record](model-usage-log.md#d02)
 
 The owner specified the three result states and four required cue combinations. Codex reviewed U01 and the project rules, checked FTC guidance, and drafted the contract with Core controlling severity. Reviewed examples for negation, incomplete context and overlapping signals. Verified 14 numbered sections, 15 state requirements, eight escalation rows, seven acceptance gates and local file paths. No product code or runtime tests. Open decisions are listed in section 14.
+
+## D03
+
+2026-12-18 · [Design](03-design.md) · [Model record](model-usage-log.md#d03)
+
+The owner supplied the flow, interface requirements and visual direction. Codex mapped D02 to browser and server responsibilities, constrained enrichment, privacy controls, error recovery and a proposed interface. Checked 12 sections, eight error rows, A1–A7 coverage and local document paths. Calculated palette contrast. No application, rendered accessibility checks or runtime tests. Open risks appear at the end of the design.
