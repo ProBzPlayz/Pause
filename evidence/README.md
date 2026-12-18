@@ -1,10 +1,10 @@
 # Codex Evidence Pack
 
-## Stage templates
+## Stage status
 
 Understand and Automate follow the project brief. Stages 02 through 07 are provisional pending official confirmation.
 
-- [01 Understand](01-understand.md)
+- [01 Understand](01-understand.md) — **Complete** for problem framing and scope (U01). User validation and MVP checks remain pending.
 - [02 Define (provisional)](02-define.md)
 - [03 Design (provisional)](03-design.md)
 - [04 Build (provisional)](04-build.md)
