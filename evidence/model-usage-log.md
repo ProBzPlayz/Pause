@@ -14,3 +14,9 @@
 2026-12-18 · [Understand session](codex-sessions.md#u01)
 
 Codex (GPT-6 per session instructions) assisted with problem framing and evidence review. Exact model variant, reasoning effort and selection rationale are unknown. See the session entry for checks and limitations.
+
+## D02
+
+2026-12-18 · [Define session](codex-sessions.md#d02)
+
+Codex (GPT-6 per session instructions) drafted and checked the MVP safety contract. Exact model variant, reasoning effort and selection rationale are unknown. The session entry records document checks only.
