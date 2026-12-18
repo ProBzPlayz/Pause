@@ -68,6 +68,18 @@ export function analyze(raw: string, inputType: Kind) {
       host.includes(".") ? host.slice(host.lastIndexOf(".")) : host.slice(0, 1),
       "An address alone does not tell us who sent it or what the page contains.",
     );
+    if (/^(?:bit\.ly|tinyurl\.com|t\.co|is\.gd)$/i.test(u.hostname))
+      add(
+        "destination",
+        host,
+        "This appears to be a shortened link. Its final destination is hidden.",
+      );
+    if (u.protocol === "http:" && /^http:/i.test(s))
+      add(
+        "destination",
+        s.slice(0, 5),
+        "The supplied address uses HTTP. It does not specify an encrypted connection.",
+      );
     if (u.username || u.password)
       add(
         "destination",
@@ -86,7 +98,16 @@ export function analyze(raw: string, inputType: Kind) {
         request = false,
       ) {
         for (const m of text.matchAll(new RegExp(re.source, "gi"))) {
-          if (request && blocked.test(text.slice(0, m.index))) continue;
+          if (
+            request &&
+            blocked.test(
+              text
+                .slice(Math.max(0, m.index - 95), m.index)
+                .split(/\bbut\b/i)
+                .pop()!,
+            )
+          )
+            continue;
           const excerpt = chunk
             .slice(positions[m.index], positions[m.index + m[0].length])
             .trim();
@@ -131,7 +152,7 @@ export function analyze(raw: string, inputType: Kind) {
         );
       const disclose = cue(
         "access",
-        /\b(?:reply|share|send|tell|give|forward|provide|text|read out|submit)\b(?=.{0,46}?\b(?:password|passcode|otp|credentials?|(?:verification |one.time |login |security |authentication )?code)\b)/,
+        /\b(?:reply|share|send|tell|give|forward|provide|text|read out|submit)\b(?=[^.!?;]{0,46}?\b(?:password|passcode|otp|credentials?|(?:verification |one.time |login |security |authentication )?code)\b)/,
         "A request to pass on a secret could give someone access to your account.",
         true,
       );
@@ -142,7 +163,7 @@ export function analyze(raw: string, inputType: Kind) {
       );
       const sign = cue(
         "access",
-        /\b(?:sign[ -]?in|log[ -]?in|verify (?:your |the )?account|account verification|approve (?:the )?login|enter (?=.{0,25}(?:code|password|credentials)))\b/,
+        /\b(?:sign[ -]?in(?! code)|log[ -]?in(?! code)|verify (?:your |the )?account|account verification|approve (?:the )?login|enter (?=.{0,25}(?:code|password|credentials)))\b/,
         "A sign-in or account check should be verified through an independent route.",
         true,
       );

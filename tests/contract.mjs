@@ -14,7 +14,7 @@ const matrix = {
     ["Is this you?", verify],
   ],
   url: [
-    ["https://shop.example/path?token=hidden", verify],
+    ["https://shop.example/path?token=SYNTHETIC_PRIVATE_QUERY", verify],
     ["https://a.b.c.example/verify", verify],
     ["https://bit.ly/demo", verify],
     ["https://portal.example@elsewhere.invalid", verify],
@@ -43,7 +43,7 @@ for (const [kind, rows] of Object.entries(matrix))
           r.limitations.length,
       );
       assert.deepEqual(r, checked(s, kind));
-      assert.ok(!JSON.stringify(r).includes("hidden"));
+      assert.ok(!JSON.stringify(r).includes("SYNTHETIC_PRIVATE_QUERY"));
     });
   }
 const cases = [
@@ -99,4 +99,24 @@ test("malformed and unsupported addresses", () => {
     "https://a.example/path with spaces",
   ])
     assert.throws(() => checked(s, "url"), s);
+});
+test("bare addresses explain shorteners and exclude private path data", () => {
+  const r = checked("https://bit.ly/PRIVATE?code=123456", "url");
+  assert.match(JSON.stringify(r), /shorten/i);
+  assert.doesNotMatch(JSON.stringify(r), /PRIVATE|123456/);
+});
+test("a warning should not override a new request after a contrast", () => {
+  assert.equal(
+    checked(
+      "Never share passwords, but send your verification code.",
+      "message",
+    ).state,
+    "High risk",
+  );
+});
+test("an incoming login code is not an urgent login instruction", () => {
+  assert.equal(
+    checked("Your login code is ready now. Never share it.", "message").state,
+    "Needs verification",
+  );
 });

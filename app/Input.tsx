@@ -1,42 +1,86 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
-export type Kind = "message" | "url" | "screenshot";
+import { useEffect, useRef, useState } from "react";
+import { inputKind } from "../lib/core.ts";
+import { preflight } from "../lib/image.ts";
+import Icon from "./Icon";
+const examples = [
+  [
+    "Delivery text",
+    "Your parcel is on hold. Pay the delivery fee within 10 minutes or it will be returned.",
+  ],
+  [
+    "Login code",
+    "Account security team: Reply with your login code now to keep your account open.",
+  ],
+  ["Meeting reminder", "Team lunch moved to noon."],
+];
 export default function Input({
   submit,
 }: {
-  submit?: (s: string, k: Kind) => string;
+  submit: (s: string, k: "url" | "message" | "screenshot") => string;
 }) {
   const [text, set] = useState(""),
     [error, warn] = useState(""),
-    [busy, wait] = useState(false),
-    [image, ocr] = useState(false);
-  const token = useRef(0),
+    [image, ocr] = useState(false),
+    [busy, wait] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null),
+    picker = useRef<HTMLInputElement>(null),
     worker = useRef<import("tesseract.js").Worker | null>(null);
+  const generation = useRef(0),
+    timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   function cancel() {
-    token.current++;
+    generation.current++;
+    if (timer.current) clearTimeout(timer.current);
     void worker.current?.terminate();
     worker.current = null;
     wait(false);
   }
-  useEffect(() => () => cancel(), []);
-  async function read(file: File) {
+  function replace(value: string) {
     cancel();
-    set("");
     warn("");
     ocr(false);
+    set(value);
+    requestAnimationFrame(() => field.current?.focus());
+  }
+  useEffect(() => {
+    function reset() {
+      cancel();
+      set("");
+      ocr(false);
+      warn("");
+    }
+    window.addEventListener("pagehide", reset);
+    return () => {
+      window.removeEventListener("pagehide", reset);
+      cancel();
+    };
+  }, []);
+  async function read(file: File) {
+    cancel();
+    warn("");
+    set("");
+    ocr(false);
     wait(true);
-    const id = token.current;
+    const id = generation.current;
+    const current = () => generation.current === id;
+    function fail() {
+      if (current()) {
+        cancel();
+        warn(
+          "Couldn’t read this image. Use a PNG or JPEG up to 5 MiB and 12 MP, or paste the text.",
+        );
+      }
+    }
+    timer.current = setTimeout(fail, 30000);
     try {
-      if (
-        !["image/png", "image/jpeg"].includes(file.type) ||
-        file.size > 5242880
-      )
-        throw Error();
+      await preflight(file);
+      if (!current()) return;
       const bitmap = await createImageBitmap(file);
       const pixels = bitmap.width * bitmap.height;
       bitmap.close();
-      if (pixels > 12000000 || id !== token.current) throw Error();
+      if (pixels > 12000000) throw Error();
       const { createWorker } = await import("tesseract.js");
+      if (!current()) return;
       const base = location.origin + "/ocr";
       const w = await createWorker("eng", 1, {
         workerPath: base + "/worker.min.js",
@@ -44,97 +88,122 @@ export default function Input({
         langPath: base,
         cacheMethod: "none",
         workerBlobURL: false,
+        errorHandler: fail,
       });
-      if (id !== token.current) {
+      if (!current()) {
         await w.terminate();
         return;
       }
       worker.current = w;
       const { data } = await w.recognize(file);
       if (!data.text.trim()) throw Error();
-      if (id === token.current) {
-        ocr(true);
+      if (current()) {
         set(data.text.trim());
+        ocr(true);
+        requestAnimationFrame(() => field.current?.focus());
       }
     } catch {
-      if (id === token.current)
-        warn(
-          "Could not read this image. Use PNG or JPEG up to 5 MiB and 12 MP, or paste the text.",
-        );
+      fail();
     } finally {
-      if (id === token.current) cancel();
+      if (current()) cancel();
     }
   }
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        const s = text.trim();
-        warn(
-          !s
-            ? "Enter a message or link."
-            : s.length > 10000
-              ? "Limit input to 10,000 characters."
-              : submit?.(
-                  s,
-                  image
-                    ? "screenshot"
-                    : /^\S+$/.test(s) && /(:\/\/|^www\.|\.[a-z]{2,}\b)/i.test(s)
-                      ? "url"
-                      : "message",
-                ) || "",
-        );
-      }}
-    >
-      <label htmlFor="message">
-        {image ? "Check and correct the extracted text" : "Message or link"}
-      </label>
-      <textarea
-        autoComplete="off"
-        spellCheck={false}
-        id="message"
-        disabled={busy}
-        placeholder="Paste a text, email or suspicious link here…"
-        value={text}
-        onChange={(e) => {
-          set(e.target.value);
-          warn("");
+    <>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (busy) return;
+          const s = text.trim();
+          const issue = !s
+            ? "Paste a message or select a screenshot."
+            : text.length > 10000
+              ? "Keep the input under 10,001 characters."
+              : submit(s, image ? "screenshot" : inputKind(s));
+          if (issue) {
+            warn(issue);
+            field.current?.focus();
+          }
         }}
-      />
-      <div className="row">
-        {busy ? (
-          <button type="button" onClick={cancel}>
-            Cancel reading screenshot
-          </button>
-        ) : (
-          <label className="upload">
-            ＋ Screenshot
-            <input
-              aria-label="Upload screenshot"
-              type="file"
-              accept="image/png,image/jpeg"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                e.target.value = "";
-                if (f) void read(f);
-              }}
-            />
+      >
+        <div className="row">
+          <label htmlFor="message">
+            {image ? "Review the extracted text" : "Message or link"}
           </label>
+          {text ? (
+            <button type="button" className="quiet" onClick={() => replace("")}>
+              Clear <Icon name="close" />
+            </button>
+          ) : (
+            <span className="counter">English</span>
+          )}
+        </div>
+        <textarea
+          ref={field}
+          autoComplete="off"
+          spellCheck={false}
+          id="message"
+          disabled={busy}
+          aria-invalid={!!error}
+          aria-describedby={error ? "error" : "privacy"}
+          placeholder={
+            busy
+              ? "Reading your screenshot on this device…"
+              : "Paste a text, email or link you’re unsure about…"
+          }
+          value={text}
+          onChange={(e) => {
+            set(e.target.value);
+            warn("");
+          }}
+        />
+        {image && (
+          <small>Correct any missing words or mistakes before checking.</small>
         )}
-        <button disabled={busy || !submit} className="primary">
-          Check message →
-        </button>
-      </div>
-      {error && (
-        <p role="alert">
-          {error} Avoid acting until you can verify independently.
-        </p>
-      )}
-      <small role="status">
+        {error && (
+          <p id="error" role="alert">
+            {error} Avoid acting until you can verify independently.
+          </p>
+        )}
+        <div className="row actions">
+          <input
+            ref={picker}
+            type="file"
+            hidden
+            accept="image/png,image/jpeg"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) void read(file);
+            }}
+          />
+          <button
+            type="button"
+            className="upload"
+            onClick={() => (busy ? cancel() : picker.current?.click())}
+          >
+            <Icon name={busy ? "close" : "picture"} />
+            {busy ? "Cancel" : "Add screenshot"}
+          </button>
+          <button className="primary" disabled={busy}>
+            Check message <Icon name="arrow" />
+          </button>
+        </div>
+      </form>
+      <p className="privacy" id="privacy" role="status">
+        <Icon name="local" />
         {busy
           ? "Reading screenshot locally…"
-          : "English · Checked on this device. Remove private details first."}
-      </small>
-    </form>
+          : "Checked on this device. Remove private details first."}
+      </p>
+      <div className="examples">
+        <span>Try an example</span>
+        {examples.map(([name, s]) => (
+          <button type="button" key={name} onClick={() => replace(s)}>
+            {name}
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

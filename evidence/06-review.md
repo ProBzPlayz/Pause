@@ -20,3 +20,9 @@
 ### AI and costs
 
 The model receives reviewed wording options only. The category sequence can still disclose the topic. Require explicit consent and exact loopback origin. Bound request and response streams, reject redirects, sanitize errors, and enforce a six-second deadline, five-second cooldown and 30 attempts per handler instance. A restart resets these limits. This is designed for a local demo only. Keep paid access disabled on shared deployments pending a shared quota and retention review.
+
+### Browser and image handling
+
+- Review found no pre-decode pixel cap in B04. Added bounded PNG and JPEG header parsing, a second decoded size check and cancellation. This cannot eliminate decoder resource risk. Restrict file sizes and terminate stale work.
+- Fixed wrapping of evidence numbers observed at mobile width. Added local fonts, focus after input errors, help and plain-language summaries. Maintain an inline paired evidence list instead of exposing the entire submitted message again.
+- Screen reader and participant review remain pending. Do not describe automated checks as human validation.

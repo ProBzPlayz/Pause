@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "./Icon";
 export default function Share({ text }: { text: string }) {
   const [status, set] = useState("");
   async function send(copy: boolean) {
@@ -12,14 +13,22 @@ export default function Share({ text }: { text: string }) {
   }
   return (
     <details>
-      <summary>Share result</summary>
-      <p>{text}</p>
+      <summary>
+        <Icon name="share" />
+        Share result
+        <Icon name="down" />
+      </summary>
+      <p className="preview">{text}</p>
       <small>
-        Preview only. Other apps and clipboard history may keep copies.
+        No original excerpts included. Other apps and clipboard history may keep
+        copies.
       </small>
       <div className="row">
-        <button onClick={() => send(false)}>Share summary</button>
         <button onClick={() => send(true)}>Copy summary</button>
+        {typeof navigator !== "undefined" &&
+          typeof navigator.share === "function" && (
+            <button onClick={() => send(false)}>Share summary</button>
+          )}
       </div>
       <span role="status">{status}</span>
     </details>

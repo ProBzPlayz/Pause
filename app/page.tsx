@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Brand from "./Brand";
+import Icon from "./Icon";
 import Share from "./Share";
 import Input from "./Input";
 import { checked, enrich } from "../lib/safety.ts";
@@ -73,108 +75,135 @@ export default function Home() {
       if (controller === pending.current) wait(false);
     }
   }
+
+  const summary = !r
+    ? ""
+    : r.requestedAction === "none"
+      ? "This looks like a routine reminder with no obvious request."
+      : r.requestedAction === "unknown"
+        ? r.inputType === "url"
+          ? "The address alone can’t establish where it leads or who sent it."
+          : "The requested action is unclear. Check the context before acting."
+        : "This message may be asking you to " +
+          r.requestedAction.replace(/, ([^,]+)$/, " and $1") +
+          ".";
   return (
-    <main>
-      <header>
-        <b>
-          <i aria-hidden="true" />
-          Pause
-        </b>
-        <small>Message check</small>
-      </header>
-      {!r ? (
-        <>
-          <h1>
-            Before you respond, <em>pause.</em>
-          </h1>
-          <p>
-            See what a message asks of you, what to watch for and how to check
-            it safely.
-          </p>
-          <Input
-            submit={(s, k) => {
-              try {
-                show(checked(s, k));
-                return "";
-              } catch {
-                return "Unable to check this input. Review the text or address.";
-              }
-            }}
-          />
-        </>
-      ) : (
-        <article>
-          <small>
-            {r.source === "core" ? "Pause Core" : "Pause Core + AI"}
-          </small>
-          <h1 ref={heading} tabIndex={-1} data-state={r.state}>
-            {r.state}
-          </h1>
-          <p>Requested action · {r.requestedAction}</p>
-          <section>
-            <h2>Safest next step</h2>
-            <strong>{r.nextStep}</strong>
-            <p>{r.avoid.join(" ")}</p>
-          </section>
-          <h2>Evidence</h2>
-          {r.evidence.map((e, i) => (
-            <div className="finding" key={i}>
-              <span>0{i + 1}</span>
-              <div>
-                <mark>“{e.excerpt}”</mark>
-                <p>{e.explanation}</p>
-              </div>
+    <>
+      <Brand />
+      <main>
+        {!r ? (
+          <div className="entry">
+            <h1>
+              Before you respond, <em>pause.</em>
+            </h1>
+            <p className="lede">
+              Check a suspicious message for warning signs and find a safer next
+              step.
+            </p>
+            <Input
+              submit={(s, k) => {
+                try {
+                  show(checked(s, k));
+                  return "";
+                } catch {
+                  return "We couldn’t read this input. Check the text or address without opening it.";
+                }
+              }}
+            />
+          </div>
+        ) : (
+          <article>
+            <div className="row report">
+              <span>Message check</span>
+              <span className="source">
+                {r.source === "core" ? "Pause Core" : "Pause Core + AI"}
+              </span>
             </div>
-          ))}
-          <h2>What remains unknown</h2>
-          <p>{r.limitations.join(" ")}</p>
-          {r.source === "core" && (
-            <details>
-              <summary>Optional AI explanation</summary>
-              <p>
-                Only these categories go to the server: {categories.join(", ")}.
-                OpenAI receives the following wording choices to select from.
-                They may reveal the type of request. Your original text stays
-                here.
-              </p>
-              <ul>
-                {categories.map((c) => (
-                  <li key={c}>{choices[c].join(" / ")}</li>
-                ))}
-              </ul>
-              <p>
-                Provider logs may retain request data. Close this section to
-                stay local.
-              </p>
-              <button disabled={busy} onClick={explain}>
-                Agree and explain once
-              </button>
-            </details>
-          )}
-          <Share
-            text={[
-              "Pause summary",
-              r.state,
-              r.nextStep,
-              ...r.avoid,
-              "Sender and claims unverified.",
-            ].join(" · ")}
-          />
-          <p role="status">{notice}</p>
-          <button
-            className="primary"
-            onClick={() => {
-              clear();
-              requestAnimationFrame(() =>
-                document.getElementById("message")?.focus(),
-              );
-            }}
-          >
-            Check another message
-          </button>
-        </article>
-      )}
+            <h1 ref={heading} tabIndex={-1} data-state={r.state}>
+              <span aria-hidden="true" />
+              {r.state}
+            </h1>
+            <p className="intro">{summary}</p>
+            <section className="step">
+              <h2>
+                <Icon name="next" />
+                Safest next step
+              </h2>
+              <p>{r.nextStep}</p>
+              <div>{r.avoid.join(" ")}</div>
+            </section>
+            <h2>
+              Evidence <span className="count">{r.evidence.length}</span>
+            </h2>
+            {r.evidence.map((e, i) => (
+              <div className="finding" key={i}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <mark dir="auto">“{e.excerpt}”</mark>
+                  <p>{e.explanation}</p>
+                </div>
+              </div>
+            ))}
+            <div className="limit">
+              <h2>What remains unknown</h2>
+              <p>{r.limitations.join(" ")}</p>
+            </div>
+            {r.source === "core" && (
+              <details>
+                <summary>
+                  <Icon name="info" />
+                  Optional AI explanation
+                  <Icon name="down" />
+                </summary>
+                <p>
+                  Only these categories go to the server:{" "}
+                  {categories.join(", ")}. If enabled, OpenAI picks from the
+                  wording below. These options may reveal the topic. Your
+                  original text stays here.
+                </p>
+                <ul>
+                  {categories.map((c, i) => (
+                    <li key={i}>{choices[c].join(" / ")}</li>
+                  ))}
+                </ul>
+                <p>
+                  Provider logs may retain request data. Close this section to
+                  stay local.
+                </p>
+                <button disabled={busy} onClick={explain}>
+                  Agree and explain once
+                </button>
+              </details>
+            )}
+            <p className="notice" role="status">
+              {notice}
+            </p>
+            <Share
+              text={[
+                "Pause summary",
+                r.state,
+                summary,
+                r.nextStep,
+                ...r.avoid,
+                "Sender and claims unverified.",
+              ].join(" · ")}
+            />
+            <button
+              className="primary another"
+              onClick={() => {
+                clear();
+                requestAnimationFrame(() =>
+                  document.getElementById("message")?.focus(),
+                );
+              }}
+            >
+              <Icon name="retry" />
+              Check another message
+            </button>
+          </article>
+        )}
+      </main>
       <footer>Pause can’t verify who sent a message or prove it’s safe.</footer>
-    </main>
+    </>
   );
 }

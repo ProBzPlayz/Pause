@@ -3,14 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --webpack",
+    "dev": "next dev --webpack -H 127.0.0.1",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "test": "node --test tests/*.mjs",
     "prebuild": "node prepare.mjs",
-    "predev": "node prepare.mjs"
+    "predev": "node prepare.mjs",
+    "typecheck": "tsc --noEmit",
+    "pack": "node scripts/pack.mjs",
+    "browser": "node scripts/browser.mjs",
+    "browser:next": "node scripts/browser.mjs --next",
+    "verify": "npm test && npm run typecheck && npm run build && npm run pack && npm run browser:next && npm run browser"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@tesseract.js-data/eng": "^1.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -21,5 +28,16 @@
     "tesseract.js": "^7.0.0",
     "typescript": "^7.1.2",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
   }
 }

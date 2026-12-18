@@ -6,3 +6,5 @@ public/ocr/
 *.tsbuildinfo
 *.log
 next-env.d.ts
+dist/
+test-results/

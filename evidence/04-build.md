@@ -32,3 +32,7 @@ The first production build identified a widened state type. Narrowed the union a
 ### Differences and open checks
 
 The provider receives fixed options selected by category instead of message excerpts. Core uses limited pattern matching and keeps screenshot results at least Needs verification. Evidence appears as paired excerpts without interactive source navigation. The upload size cap precedes decoding but pixel count is checked after decoding. The limiter is process-local. Live AI, deployment safeguards, cancellation races, native sharing, broader calibration, accessibility and participant comprehension remain unverified. This entry does not certify A1–A7.
+
+## R05 — Review changes
+
+Reworked the one-page flow with a local font pair, keyboard-accessible help, three synthetic examples, readable action summaries and a sanitized share preview. Screenshots now undergo header and pixel checks before bitmap decoding. The worker has cancellation and a bounded wait. Privacy headers limit network destinations. See [Test](05-test.md) for the tested environments and remaining limitations.
