@@ -16,3 +16,7 @@
 - High. Explicit remote control and urgent file requests lacked useful warnings. Added device cues, guidance and tests.
 - Medium. Deep subdomains were treated as deception. Narrowed the heuristic to selected misleading prefixes, user info and common shorteners. A bare URL remains unverified.
 - Residual. Keyword boundaries, negation, quoted text, non-English input and contextual links remain imperfect. A matched H rule can still be a false positive. Low apparent risk requires a narrow full-string scheduling pattern and never applies to images or URLs.
+
+### AI and costs
+
+The model receives reviewed wording options only. The category sequence can still disclose the topic. Require explicit consent and exact loopback origin. Bound request and response streams, reject redirects, sanitize errors, and enforce a six-second deadline, five-second cooldown and 30 attempts per handler instance. A restart resets these limits. This is designed for a local demo only. Keep paid access disabled on shared deployments pending a shared quota and retention review.
