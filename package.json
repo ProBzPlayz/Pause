@@ -6,7 +6,9 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "test": "node --test tests/*.mjs"
+    "test": "node --test tests/*.mjs",
+    "prebuild": "node prepare.mjs",
+    "predev": "node prepare.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
