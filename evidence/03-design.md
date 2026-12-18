@@ -168,3 +168,7 @@ Prefer a quiet editorial page. Exclude dashboard tiles, decorative gradients, ri
 | Late callbacks restore discarded content | Test cancellation and request identity across edits, reset and page restoration. |
 
 [Session D03](codex-sessions.md#d03) · [Model record D03](model-usage-log.md#d03)
+
+## R05 — Review adjustments
+
+The owner approved MIT attribution to Pause contributors and publication of verified commits. Carry the local-first flow into a loopback release. Do not require an AI account to run the demo. Show separate excerpts for urgency and secrecy and explain requests for remote access and attachments. These decisions follow the updated brief and the FTC guidance on [phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams) and [tech support scams](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams). Keep evidence excerpts local and use category-only requests for the optional explanation.

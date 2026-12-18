@@ -49,3 +49,6 @@ Follow [the evidence guide](evidence/README.md) after meaningful work. Update re
 - [ ] Relevant checks recorded with outcomes. Disclose skipped checks and leave unverified requirements open.
 - [ ] Documentation and evidence reflect the work and remaining limitations.
 - [ ] No secrets, private inputs or unrelated changes included.
+
+## Release safeguards
+Never recommend downloading suspicious attachments or granting remote access. Keep both actions in the local avoid list. Keep provider enrichment opt-in and restricted to reviewed phrases. Separate automated checks, human validation and live service results in every release record.

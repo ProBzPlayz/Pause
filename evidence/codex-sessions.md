@@ -32,3 +32,9 @@ The owner supplied the flow, interface requirements and visual direction. Codex 
 2026-12-18 · [Build](04-build.md) · [Model usage](model-usage-log.md#b04)
 
 The owner requested eight incremental features. Codex implemented the local MVP, corrected a build failure and checked synthetic cases and a mobile-width Chrome flow. See the Build entry for scope, differences and unverified paths.
+
+## R05
+
+2026-12-18 · [Model record](model-usage-log.md#r05)
+
+The owner authorized independent implementation and verification, selected MIT and requested a push to main. Codex reviewed the repository at 9531b01 against D02 and D03. See [Test](05-test.md), [Review](06-review.md), [Ship](07-ship.md) and [Automate](08-automate.md) for outcomes and limitations.

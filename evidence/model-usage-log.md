@@ -32,3 +32,9 @@ Codex (GPT-6 per session instructions) drafted and reviewed the architecture and
 2026-12-18 · [Build session](codex-sessions.md#b04)
 
 Codex (GPT-6 per session instructions) implemented and checked the MVP. Exact variant, effort setting and selection rationale unknown. No application AI model was exercised live.
+
+## R05 — Test through Automate
+
+2026-12-18 · [Session](codex-sessions.md#r05)
+
+The owner reported selecting Extra High after requesting Astra 6.3. The active agent identifies as Codex based on GPT-6 in session instructions. The selector, exact runtime model variant and effort cannot be independently verified. No per-task selector changes are claimed. Prioritize safety review and fallback testing, use scripted checks for routine formatting, build and packaging, and distinguish provider simulations from actual application model use.
