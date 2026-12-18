@@ -1,5 +1,9 @@
 import { z } from "zod";
 export const choices = {
+  device: [
+    "Remote access can expose private data.",
+    "Unverified software may affect your device.",
+  ],
   money: [
     "A payment could be difficult to reverse.",
     "A transfer can put funds beyond recovery.",
@@ -30,7 +34,7 @@ export const category = z.enum(
   Object.keys(choices) as [keyof typeof choices, ...(keyof typeof choices)[]],
 );
 export const request = z.strictObject({
-  categories: z.array(category).min(1).max(8),
+  categories: z.array(category).min(1).max(24),
 });
 export const answer = z.strictObject({
   explanations: z.array(
