@@ -1,24 +1,26 @@
 # Codex Evidence Pack
 
-## Stage status
+**Pause · English contest preview** · [Run locally](../README.md) · [Demo](demo-script.md) · [Verification output](verification.txt)
 
-Understand and Automate follow the project brief. Stages 02 through 07 are provisional pending official confirmation.
+Understand and Automate follow the supplied brief. The names of stages 02–07 remain provisional. Status describes observed work, not contest certification.
 
-- [01 Understand](01-understand.md) — **Complete** for problem framing and scope (U01). User validation and MVP checks remain pending.
-- [02 Define (provisional)](02-define.md) — **Complete** for the MVP and safety contract (D02). Implementation and release checks remain pending.
-- [03 Design (provisional)](03-design.md) — **Complete** for architecture and user experience design (D03). Implementation and validation remain pending.
-- [04 Build (provisional)](04-build.md) — Local MVP implemented (B04). Release gates pending.
-- [05 Test (provisional)](05-test.md)
-- [06 Review (provisional)](06-review.md)
-- [07 Ship (provisional)](07-ship.md)
-- [08 Automate](08-automate.md)
+| Stage | Evidence and status |
+| --- | --- |
+| [01 Understand](01-understand.md) | Problem framing, user hypotheses, sources and consequences. No invented interviews. |
+| [02 Define](02-define.md) | Three risk states, eight escalation rules and acceptance gates A1–A7. |
+| [03 Design](03-design.md) | Client and server boundaries, failure handling, accessibility and design revisions. |
+| [04 Build](04-build.md) | Initial eight feature commits and R05 refinements. |
+| [05 Test](05-test.md) | 70 passing automated checks and two browser targets. [Human comprehension check](comprehension.md) pending. |
+| [06 Review](06-review.md) | Safety, privacy and accessibility findings, mitigations and residual risks. |
+| [07 Ship](07-ship.md) | Local ZIP preview built and tested after extraction. Full release criteria still open. |
+| [08 Automate](08-automate.md) | CI configuration, local verification and artifact publishing rules. |
+
+## Trace the work
+
+- [Codex sessions](codex-sessions.md) and [model usage](model-usage-log.md)
+- [Initial implementation](04-build.md) · [Core fixes](../lib/core.ts) · [provider failure tests](../tests/provider.mjs) · [browser checks](../scripts/browser.mjs)
+- Synthetic captures from the local preview — [input](screenshots/input.png), [mobile input](screenshots/input-mobile.png), [report](screenshots/report.png), [mobile report](screenshots/mobile.png), [AI unavailable](screenshots/fallback.png)
 
 ## Entry instructions
 
-After meaningful work, copy the relevant template below its original and fill only verified details. Keep failed attempts and corrections traceable. Link related entries with a shared reference. Record skipped checks explicitly. Templates and planned demonstrations do not establish completion.
-
-- [Codex sessions](codex-sessions.md)
-- [Model usage](model-usage-log.md)
-- [Demo script](demo-script.md)
-
-Use screenshots/ only for reviewed, sanitized demonstrations using synthetic inputs. Never include private content, secrets or raw conversations.
+After meaningful work, append the relevant stage record in the same change. Include the objective, actual decision, traceable artifact, observed result, failed attempts, verification gaps and follow-up. Cross-link the session and model records. Mark unobserved settings as unknown. Distinguish plans from results. Use only synthetic inputs and reviewed captures. Never include private user content, provider payloads or secrets.

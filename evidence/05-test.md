@@ -19,3 +19,19 @@ A1 uses five cases per input type at the text boundary, including simulated OCR 
 ### A2 — Provider boundary
 
 [Provider tests](../tests/provider.mjs) use a local transport double, synthetic model name and placeholder credential. An outage was initially classified as invalid output (502). Separated transport failure (503) from invalid responses. All 65 Node tests then passed including the simulated deadline, refusal of unexpected fields, duplicate keys, duplicate indices, incomplete responses, unsafe choices, excessive bytes and a valid allowlisted enrichment. This does not test a live model.
+
+### Browser and regression results
+
+On Windows with Node 24.18.0, [the Chrome suite](../scripts/browser.mjs) ran against a production Next server and a separate loopback release. During development, an obsolete OCR label and an assertion made before the async status settled caused failures in the test harness. Updated both waits, then reran both targets successfully.
+
+| Gate | Observation | Still open |
+| --- | --- | --- |
+| A1 | 15 analysis fixtures plus full browser examples and synthetic OCR. Literal excerpts and complete result fields checked. | Wider image and language variation. |
+| A2 | Controlled responses for missing credentials, disabled service, outages, limits, deadlines, malformed JSON, unsafe and incomplete results. The browser compares the state, summary, advice, evidence and limitations with the original snapshot. A valid simulated response adds wording. | Live provider and spending review. |
+| A3 | Routine, ambiguous and concerning examples, mixed signals, all eight rule families and additional device regressions. | Independent language and calibration review. |
+| A4 | Six local checks per target, two per input type. No analysis requests without consent, external browser requests or marker in monitored traffic, selected storage, logs or share preview. | Native share destinations, full cache forensics and third-party retention. |
+| A5 | **Not run.** No participants recruited and no findings inferred from automation. | [Comprehension protocol](comprehension.md). |
+| A6 | Empty input, malformed URL, invalid and oversized files, correction, cancellation and service errors exercised. | More devices and low-memory conditions. |
+| A7 | Repeatability, offline text checks after loading, stale response suppression, keyboard dismissal, reset focus and horizontal reflow checks at 320 and 390 CSS pixels. Two axe scans per target on the initial and high-risk views reported no violations under the selected WCAG 2.0/2.1 A and AA rules. | Screen reader, real phone, zoom and full WCAG review. |
+
+The suite checks selected browser storage and server output using a synthetic marker. It cannot prove that no data exists anywhere. See [the mobile capture](screenshots/mobile.png) for the revised evidence layout.

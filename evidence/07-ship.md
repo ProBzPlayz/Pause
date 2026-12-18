@@ -9,3 +9,15 @@
 - Verification — [method, result and gaps]
 - Artifacts — [relative links, commit or run URL]
 - Follow-up — [open questions or planned work]
+
+## R05 — Pause 0.1.0 contest preview
+
+**Delivery decision.** Ship a runnable loopback preview with AI off. This avoids hosting private uploads or requiring judges to supply a key. It is not a production service. The D02 full release gate remains open, particularly participant comprehension (A5), real provider behavior and assistive technology testing.
+
+**Tested artifact.** The local bundle was built from the application at 06c35d7 on Windows with Node 24.18.0. It includes the page, scripts, server, English OCR assets, fonts, license and notices. No node_modules, credentials or inputs are needed to run it. The SHA-256 of the locally delivered Pause-0.1.0-preview.zip is `7e7eac100618b36fe11c248db322a1ef9b6d24dbe684ab2294abf26a6ee3fe12`. Build IDs and ZIP metadata can differ on other machines.
+
+1. Extract the ZIP. In that folder run `node start.mjs` and open [the local preview](http://127.0.0.1:3434). Stop with Ctrl+C.
+2. Follow the [demo](demo-script.md). To reproduce from a checkout, use Node 24 and Chrome, run `npm ci --ignore-scripts` then `npm run verify`. The portable directory is recorded in dist/latest.txt.
+3. For rollback, stop the process and use a previously tested archive. Keep optional provider access disabled if processing terms or spend limits are uncertain.
+
+**Verified.** Repeated the Chrome suite against a separately extracted copy of the ZIP. Layout, OCR, correction, input errors, private local sessions, an unavailable service and simulated AI responses passed. See the [clean build output](verification.txt) and [known limitations](06-review.md). No hosted application or provider success is implied.
