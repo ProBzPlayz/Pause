@@ -6,7 +6,7 @@
       "dom.iterable",
       "esnext"
     ],
-    "strict": true,
+    "types":["node","react"],"strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "module": "esnext",
