@@ -30,3 +30,7 @@ The model receives reviewed wording options only. The category sequence can stil
 ### Ship decision
 
 The local contest preview is appropriate for synthetic demonstrations. The remaining safety and research gaps are [tracked by gate](05-test.md). A production release still requires live integration review, user comprehension evidence and wider accessibility and language testing. The deployment deliberately uses the local server instead of the proposed public paid endpoint. A local dependency audit is a point-in-time check only.
+
+### J06 — Context and explanations
+
+The initial rules confused file transfers with payments and software or discount codes with access credentials. They also missed PIN disclosures, identity checks under pressure and some currency requests. After the first revision all original 20 cases matched. A second round matched eight of ten before fixes. Direct password demands and voucher purchases still slipped through. The new local explanation identifies the combination or specific request behind the high-risk decision. It is kept outside the AI envelope. Broad English pattern matching still has edge cases. A numeric request can be ambiguous, and a warning is not a sender verdict.

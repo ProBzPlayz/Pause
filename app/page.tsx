@@ -4,18 +4,20 @@ import Brand from "./Brand";
 import Icon from "./Icon";
 import Share from "./Share";
 import Input from "./Input";
-import { checked, enrich } from "../lib/safety.ts";
+import { review, enrich } from "../lib/safety.ts";
 import { choices } from "../lib/options.ts";
 export default function Home() {
   const [report, show] = useState<ReturnType<typeof enrich> | null>(null);
   const [notice, say] = useState(""),
     [busy, wait] = useState(false);
+  const [why, reason] = useState("");
   const pending = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   function clear() {
     pending.current?.abort();
     pending.current = null;
     show(null);
+    reason("");
     say("");
     wait(false);
   }
@@ -103,7 +105,9 @@ export default function Home() {
             <Input
               submit={(s, k) => {
                 try {
-                  show(checked(s, k));
+                  const result = review(s, k);
+                  reason(result.why);
+                  show(result.report);
                   return "";
                 } catch {
                   return "We couldn’t read this input. Check the text or address without opening it.";
@@ -135,6 +139,12 @@ export default function Home() {
             <h2>
               Evidence <span className="count">{r.evidence.length}</span>
             </h2>
+            {why && (
+              <p className="why">
+                <strong>Why high risk? </strong>
+                {why}
+              </p>
+            )}
             {r.evidence.map((e, i) => (
               <div className="finding" key={i}>
                 <span>{String(i + 1).padStart(2, "0")}</span>

@@ -37,7 +37,9 @@ function normalize(raw: string) {
 }
 const blocked =
   /\b(?:don't|do not|never|must not|avoid|won't|shouldn't|not to|example|scam alert|beware of)\b[^.!?;]{0,65}$/i;
-export function analyze(raw: string, inputType: Kind) {
+const secretToken =
+  /\b(?:password|passcode|otp|credentials?|pin|(?:four|six|[46])[- ]digit (?:pin|number)|(?<!discount |postal |promo |source |coupon |zip |area |product |dress |color |colour |referral |tracking |accessibility |programming |qr )(?:verification |one.time |login |security |authentication )?code)\b/i;
+export function assess(raw: string, inputType: Kind) {
   const s = raw.trim();
   if (
     !s ||
@@ -47,7 +49,7 @@ export function analyze(raw: string, inputType: Kind) {
     throw Error("Check input length");
   const evidence: Finding[] = [];
   const actions = new Set<string>();
-  let high = false;
+  let escalation = "";
   const add = (category: Category, excerpt: string, explanation: string) => {
     if (
       !evidence.some(
@@ -133,7 +135,7 @@ export function analyze(raw: string, inputType: Kind) {
       );
       const pay = cue(
         "money",
-        /\b(?:pay|wire|transfer|send(?= (?:money|cash|funds|[$£€\d]|crypto|(?:me )?(?:a )?gift cards?))|buy (?=(?:\w+ ){0,3}gift cards?)|make (?:a |the )?payment)\b/,
+        /\b(?:pay|wire|transfer(?! (?:of|is|was|has|will|completed|processed|confirmed|successful|receipt|status|pending|(?:your |the |a )?(?:files?|data|photos?|documents?|call))\b)|send(?= (?:(?:me|us) )?(?:(?:the|a|your|some) )?(?:money|cash|funds|[$£€]|\d+(?![- ]digit)\b|(?:usd|eur|gbp) ?\d|\d+ (?:dollars?|euros?|pounds?)|crypto|gift cards?))|(?:buy|purchase)(?= (?:\w+ ){0,3}(?:gift cards?|vouchers?))|make (?:a |the )?payment)\b/,
         "The wording suggests a transfer of money or something of value.",
         true,
       );
@@ -141,10 +143,14 @@ export function analyze(raw: string, inputType: Kind) {
         actions.add("make a payment");
         cue(
           "money",
-          /gift cards?|money|cash|funds|[$£€]/,
+          /gift cards?|vouchers?|money|cash|funds|[$£€]/,
           "This references a form of payment.",
         );
-      } else
+      } else if (
+        !/\btransfer (?:the |your |a )?(?:files?|photos?|documents?|call|data)\b/i.test(
+          text,
+        )
+      )
         cue(
           "money",
           /\b(?:payment|invoice|fee|gift cards?|crypto|transfer|pay)\b/,
@@ -152,22 +158,26 @@ export function analyze(raw: string, inputType: Kind) {
         );
       const disclose = cue(
         "access",
-        /\b(?:reply|share|send|tell|give|forward|provide|text|read out|submit)\b(?=[^.!?;]{0,46}?\b(?:password|passcode|otp|credentials?|(?:verification |one.time |login |security |authentication )?code)\b)/,
+        new RegExp(
+          String.raw`\b(?:reply|share|send|tell|give|forward|provide|text|read out|submit|(?:we|i) need your)\b(?=[^.!?;]{0,46}?` +
+            secretToken.source +
+            ")",
+        ),
         "A request to pass on a secret could give someone access to your account.",
         true,
       );
       const credential = cue(
         "access",
-        /\b(?:password|passcode|otp|credentials?|(?:verification |one.time |login |security |authentication )?code)\b/,
-        "A password or sign-in code may be involved. Keep it private.",
+        secretToken,
+        "A password, PIN or sign-in code may be involved. Keep it private.",
       );
       const sign = cue(
         "access",
-        /\b(?:sign[ -]?in(?! code)|log[ -]?in(?! code)|verify (?:your |the )?account|account verification|approve (?:the )?login|enter (?=.{0,25}(?:code|password|credentials)))\b/,
+        /\b(?:sign[ -]?in(?! code)|log[ -]?in(?! code)|verify (?:your |the )?(?:account|identity)|account verification|approve (?:the )?login|enter (?=(?:(?:a|the|your|this) )?(?:verification code|security code|login code|one.time code|authentication code|code|password|pin|otp|credentials)))\b/,
         "A sign-in or account check should be verified through an independent route.",
         true,
       );
-      if (disclose) actions.add("share a password or code");
+      if (disclose) actions.add("share a private sign-in detail");
       else if (sign) actions.add("confirm account access");
       const suspect = cue(
         "destination",
@@ -232,16 +242,36 @@ export function analyze(raw: string, inputType: Kind) {
         )
       )
         actions.add("get back to the sender");
-      if (
-        ((urgent || danger) && (pay || sign || download)) ||
-        (secret && danger) ||
-        (suspect && sign) ||
-        (disclose && credential) ||
-        remote
-      )
-        high = true;
+      // Use cues from this request only. Never join unrelated evidence across chunks.
+      if (!escalation) {
+        if (disclose && credential)
+          escalation =
+            "Someone is asking for a private detail that could give them account access.";
+        else if (remote)
+          escalation =
+            "The request could put someone else in control of your device.";
+        else if (secret && danger)
+          escalation =
+            "The emergency creates pressure while the secrecy request discourages a second opinion.";
+        else if (suspect && sign)
+          escalation =
+            "The message links an account check to an address that may hide its destination.";
+        else if (urgent || danger) {
+          if (pay)
+            escalation =
+              "A deadline or threat can rush you into paying before you check who will receive the money.";
+          else if (sign)
+            escalation =
+              "Pressure to confirm account access can rush you into disclosing private details.";
+          else if (download)
+            escalation =
+              "The pressure to open a file or app leaves little time to check its origin.";
+        }
+      }
     }
   }
+  const high = Boolean(escalation);
+
   const routine =
     !evidence.length &&
     inputType === "message" &&
@@ -273,26 +303,33 @@ export function analyze(raw: string, inputType: Kind) {
         ? "Open your usual account app independently and check for alerts there."
         : "Pause. Confirm the request through a trusted app or a previously saved contact.";
   return {
-    version: 1 as const,
-    inputType,
-    state,
-    source: "core" as const,
-    requestedAction: [...actions].join(", ") || (routine ? "none" : "unknown"),
-    evidence,
-    limitations: [
-      "Pause cannot verify the sender or their claims. English wording rules can miss context.",
-      ...(inputType === "screenshot"
-        ? ["Image text may be incomplete or misread."]
-        : []),
-      ...(evidence.some((e) => e.category === "destination")
-        ? ["No destination was opened or checked."]
-        : []),
-    ],
-    nextStep,
-    avoid: [
-      "Don’t reply, use supplied links or numbers, send money, or share passwords or codes.",
-      "Don’t download attachments or grant remote access.",
-    ],
+    why: escalation,
+    report: {
+      version: 1 as const,
+      inputType,
+      state,
+      source: "core" as const,
+      requestedAction:
+        [...actions].join(", ") || (routine ? "none" : "unknown"),
+      evidence,
+      limitations: [
+        "Pause cannot verify the sender or their claims. English wording rules can miss context.",
+        ...(inputType === "screenshot"
+          ? ["Image text may be incomplete or misread."]
+          : []),
+        ...(evidence.some((e) => e.category === "destination")
+          ? ["No destination was opened or checked."]
+          : []),
+      ],
+      nextStep,
+      avoid: [
+        "Don’t reply, use supplied links or numbers, send money, or share passwords, PINs or codes.",
+        "Don’t download attachments or grant remote access.",
+      ],
+    },
   };
+}
+export function analyze(raw: string, type: Kind) {
+  return assess(raw, type).report;
 }
 export type Report = ReturnType<typeof analyze>;

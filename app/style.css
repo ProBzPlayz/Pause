@@ -525,3 +525,12 @@ h1:focus {
     min-height: 112px;
   }
 }
+.why {
+  font-size: 16px;
+  margin: 14px 0 4px;
+  max-width: 64ch;
+  color: #454c53;
+}
+.why strong {
+  color: #151b26;
+}

@@ -121,6 +121,7 @@ try {
   await click("Delivery text");
   await check();
   await risk("High risk");
+  assert.match(await p.innerText(".why"), /paying/);
   await capture("report");
   await accessibility();
   await width(320);
@@ -221,7 +222,7 @@ try {
   await fill("Reply with your code now " + fixture);
   await check();
   const snapshot = () =>
-    p.locator("h1,.intro,.step,.finding,.limit").allInnerTexts();
+    p.locator("h1,.intro,.step,.why,.finding,.limit").allInnerTexts();
   const before = await snapshot();
   await ai();
   await p.getByText(/Showing Pause Core/).waitFor();

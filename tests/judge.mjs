@@ -35,3 +35,19 @@ for (const [index, [s, state]] of cases.entries()) {
     assert.ok(r.evidence.every((row) => s.includes(row.excerpt)));
   });
 }
+// Second round after the first repair. Keep the initial result in the evaluation notes.
+for (const [i, [s, state]] of [
+  ["Could you forward your PIN?", "High risk"],
+  ["Would you share the promo code?", "Needs verification"],
+  ["Please transfer your photos now", "Needs verification"],
+  ["Urgent: send us €80", "High risk"],
+  ["Do not send anyone your PIN", "Needs verification"],
+  ["We need your password urgently", "High risk"],
+  ["Can you purchase vouchers for me right away?", "High risk"],
+  ["Can we meet later?", "Needs verification"],
+  ["Please send the QR code for the event", "Needs verification"],
+  ["Wire the balance immediately", "High risk"],
+].entries())
+  test("J06 follow-up " + (i + 1) + " " + s, () =>
+    assert.equal(checked(s, "message").state, state),
+  );
