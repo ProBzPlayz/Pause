@@ -1,0 +1,280 @@
+import { spawn } from "node:child_process";
+
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import { readFileSync, mkdirSync } from "node:fs";
+import { choices } from "../lib/options.ts";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const port = process.env.TEST_PORT || "3791";
+const base = "http://127.0.0.1:" + port;
+const root = process.argv.includes("--next")
+  ? ""
+  : process.env.RELEASE_DIR || readFileSync("dist/latest.txt", "utf8").trim();
+const next = process.argv.includes("--next");
+const child = spawn(
+  process.execPath,
+  next
+    ? [
+        "node_modules/next/dist/bin/next",
+        "start",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        port,
+      ]
+    : [root + "/start.mjs"],
+  {
+    env: {
+      ...process.env,
+      PORT: port,
+      PAUSE_AI: "disabled",
+      APP_ORIGIN: base,
+      OPENAI_API_KEY: "",
+    },
+  },
+);
+let logs = "";
+child.stdout.on("data", (d) => (logs += d));
+child.stderr.on("data", (d) => (logs += d));
+let b;
+try {
+  for (let i = 0; i < 80; i++) {
+    if (child.exitCode !== null) throw Error(logs);
+    if (logs && (await fetch(base).catch(() => null))?.ok) break;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  assert.ok(logs && child.exitCode === null, logs);
+  b = await chromium.launch({ channel: "chrome", headless: true });
+  const p = await b.newPage({ viewport: { width: 1360, height: 900 } });
+  const errors = [],
+    requests = [],
+    external = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (msg) => {
+    if (msg.text().includes("PRIVATE_FIXTURE")) errors.push("content logged");
+  });
+  p.on("request", (r) => {
+    if (r.url().startsWith("http")) requests.push([r.url(), r.postData()]);
+  });
+  await p.route("**/*", (route) => {
+    const url = route.request().url();
+    if (url.startsWith("http") && new URL(url).origin !== base) {
+      external.push(url);
+      return route.abort();
+    }
+    return route.continue();
+  });
+  p.setDefaultTimeout(12000);
+  await p.goto(base, { waitUntil: "networkidle" });
+  await p.evaluate(() => document.fonts.ready);
+  const click = (name) => p.getByRole("button", { name, exact: true }).click();
+  const check = () => click("Check message");
+  const reset = () => click("Check another message");
+  const fill = (s) => p.fill("#message", s);
+  const risk = async (expected) =>
+    assert.equal(await p.locator("[data-state]").innerText(), expected);
+  const share = () => p.getByText("Share result", { exact: true }).click();
+  const ai = async () => {
+    await p.getByText("Optional AI explanation", { exact: true }).click();
+    await click("Agree and explain once");
+  };
+  const capture = async (name) => {
+    if (process.env.CAPTURE === "yes") {
+      mkdirSync("evidence/screenshots", { recursive: true });
+      await p.screenshot({
+        path: "evidence/screenshots/" + name + ".png",
+        fullPage: true,
+      });
+    }
+  };
+  const width = async (w) => {
+    await p.setViewportSize({ width: w, height: 844 });
+    assert.ok(
+      await p.evaluate(() => document.body.scrollWidth <= innerWidth),
+      "overflow " + w,
+    );
+  };
+  await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  async function accessibility() {
+    const violations = await p.evaluate(async () =>
+      (
+        await window.axe.run(document, {
+          runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+        })
+      ).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+    );
+    assert.deepEqual(violations, []);
+  }
+  await capture("input");
+  await width(390);
+  await capture("input-mobile");
+  await width(1360);
+  await accessibility();
+  await click("How it works");
+  await p.keyboard.press("Escape");
+  await check();
+  await p.waitForSelector("[role=alert]");
+  await fill("http://");
+  await check();
+  await p.getByText(/couldn’t read this input/).waitFor();
+  await click("Delivery text");
+  await check();
+  await risk("High risk");
+  await capture("report");
+  await accessibility();
+  await width(320);
+  await width(390);
+  await capture("mobile");
+  await reset();
+  await p.waitForSelector("textarea:focus");
+  await width(320);
+  await width(960);
+  console.log(
+    "PASS layout, keyboard reset, empty and malformed input, axe checks",
+  );
+  const png = await p.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 800;
+    c.height = 100;
+    const x = c.getContext("2d");
+    x.fillStyle = "white";
+    x.fillRect(0, 0, 800, 100);
+    x.fillStyle = "black";
+    x.font = "40px Arial";
+    x.fillText("Send money now", 10, 60);
+    return c.toDataURL().split(",")[1];
+  });
+  const upload = (buffer) =>
+    p.setInputFiles("input[type=file]", {
+      name: "sample.png",
+      mimeType: "image/png",
+      buffer,
+    });
+  await upload(Buffer.from("broken"));
+  await p.getByText(/Couldn’t read this image/).waitFor();
+  await upload(Buffer.alloc(5242881));
+  await p.waitForSelector("[role=alert]");
+  await upload(Buffer.from(png, "base64"));
+  await p
+    .getByText("Review the extracted text")
+    .waitFor({ timeout: 35000 })
+    .catch(async () => {
+      throw Error((await p.innerText("body")) + JSON.stringify(errors));
+    });
+  assert.match(await p.inputValue("textarea"), /send money now/i);
+  await fill("Meeting reminder");
+  await check();
+  await risk("Needs verification");
+  await reset();
+  await upload(Buffer.from(png, "base64"));
+  await click("Cancel");
+  await fill("Meeting reminder");
+  await check();
+  await risk("Low apparent risk");
+  await reset();
+  console.log("PASS OCR, corrections, cancellation and file errors");
+  const fixture = "PRIVATE_FIXTURE";
+  for (const s of [
+    "Reply with your login code now " + fixture,
+    "Pay now " + fixture,
+    "https://example.invalid/?q=" + fixture,
+    "https://elsewhere.invalid/" + fixture,
+    null,
+    null,
+  ]) {
+    if (s) await fill(s);
+    else {
+      await upload(Buffer.from(png, "base64"));
+      await p.getByText("Review the extracted text").waitFor();
+      await fill("Send money now " + fixture);
+    }
+    await check();
+    await share();
+    assert.doesNotMatch(
+      await p.innerText(".preview"),
+      /PRIVATE_FIXTURE|example.invalid/,
+    );
+    assert.equal(await p.locator("article a").count(), 0);
+    await reset();
+    assert.equal(await p.inputValue("#message"), "");
+  }
+  assert.equal(requests.filter(([url]) => url.includes("/api/")).length, 0);
+  const stores = await p.evaluate(async () =>
+    JSON.stringify([
+      localStorage,
+      sessionStorage,
+      document.cookie,
+      await indexedDB.databases(),
+      await caches.keys(),
+    ]),
+  );
+  assert.ok(!stores.includes(fixture));
+  assert.deepEqual(external, []);
+  console.log("PASS six local sessions, share preview and inert URLs");
+  await p.context().setOffline(true);
+  await fill("Pay the fee immediately");
+  await check();
+  await risk("High risk");
+  await reset();
+  await p.context().setOffline(false);
+  await fill("Reply with your code now " + fixture);
+  await check();
+  const snapshot = () =>
+    p.locator("h1,.intro,.step,.finding,.limit").allInnerTexts();
+  const before = await snapshot();
+  await ai();
+  await p.getByText(/Showing Pause Core/).waitFor();
+  assert.match(await p.innerText(".notice"), /AI unavailable/);
+  assert.deepEqual(await snapshot(), before);
+  await p.getByText("Optional AI explanation", { exact: true }).click();
+  await capture("fallback");
+  let mode;
+  await p.route("**/api/explain", async (route) => {
+    const { categories } = route.request().postDataJSON();
+    const explanations = categories.map((c, i) => ({
+      evidenceIndex: i,
+      text: choices[c][0],
+    }));
+    if (mode === "slow" || mode === "stale")
+      await new Promise((r) => setTimeout(r, mode === "slow" ? 8300 : 600));
+    if (mode === "invalid") return route.fulfill({ body: "{" });
+    if (mode === "unsafe") explanations[0].text = "Send money";
+    if (mode === "missing") explanations.pop();
+    await route
+      .fulfill({
+        status: typeof mode === "number" ? mode : 200,
+        json: { explanations },
+      })
+      .catch(() => {});
+  });
+  for (mode of [429, 503, 504, "invalid", "unsafe", "missing", "slow"]) {
+    await ai();
+    await p.getByText(/Showing Pause Core/).waitFor();
+    assert.deepEqual(await snapshot(), before);
+    await p.getByText("Optional AI explanation", { exact: true }).click();
+  }
+  mode = "stale";
+  await ai();
+  await reset();
+  await fill("Meeting reminder");
+  await check();
+  await p.waitForTimeout(850);
+  await risk("Low apparent risk");
+  assert.equal(await p.innerText(".source"), "Pause Core");
+  mode = "valid";
+  await ai();
+  await p.getByText("Pause Core + AI", { exact: true }).waitFor();
+  assert.equal(await p.innerText(".source"), "Pause Core + AI");
+  assert.ok(
+    !JSON.stringify(requests).includes(fixture) && !logs.includes(fixture),
+  );
+  assert.deepEqual(external, []);
+  assert.deepEqual(errors, []);
+  console.log(
+    "PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation",
+  );
+} finally {
+  await b?.close();
+  child.kill();
+}
