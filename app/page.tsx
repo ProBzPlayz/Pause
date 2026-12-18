@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
+import Share from './Share'
 import Input from './Input'
 import {checked,enrich} from '../lib/safety.ts'
 import {choices} from '../lib/options.ts'
@@ -45,7 +46,7 @@ export default function Home(){
  <ul>{categories.map(c=><li key={c}>{choices[c].join(' / ')}</li>)}</ul>
  <p>Provider logs may retain request data. Close this section to stay local.</p>
  <button disabled={busy} onClick={explain}>Agree and explain once</button></details>}
- <p role="status">{notice}</p>
+ <Share text={["Pause summary",r.state,r.nextStep,...r.avoid,"Sender and claims unverified."].join(" · ")}/><p role="status">{notice}</p>
  <button className="primary" onClick={()=>{clear();requestAnimationFrame(()=>document.getElementById('message')?.focus())}}>Check another message</button></article>}
  <footer>Pause can’t verify who sent a message or prove it’s safe.</footer></main>
 }
