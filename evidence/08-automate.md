@@ -17,3 +17,9 @@
 A failed production audit (high or critical), unit test, type check, build, package step or browser check stops delivery. The Chrome suite runs against Next and the loopback bundle. Successful main builds archive the tested local preview and SHA-256 checksum for 14 days. This does not automatically deploy or enable AI. Retrieve the artifact from the matching revision in [Actions](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml).
 
 For a regression, reproduce with npm run verify on Node 24 with Chrome installed. Check the first failing stage, fix it with a synthetic regression case and rerun the whole workflow. No successful hosted execution is claimed by this entry.
+
+### Local workflow rehearsal
+
+The clean source run exposed a missing CSS declaration that had been supplied by an earlier local Next build. Commit 06c35d7 adds next typegen before tsc. Repeating the verification sequence on the clean install with this change passed 70 Node checks, type generation, the production build, packaging and both Chrome targets. The production npm audit reported zero known vulnerabilities at check time. [Selected output](verification.txt) preserves test, stage and PASS lines from that run, excluding machine paths. Next warned about a parent lockfile in the temporary workspace. No source or dependency directory is needed by the extracted bundle.
+
+The workflow pins checkout, setup-node and upload-artifact to commit IDs for versions 7.0.1, 7.2.0 and 7.0.2 respectively. The local rehearsal verifies commands, not GitHub runner availability.

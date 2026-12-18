@@ -1,0 +1,99 @@
+> pause-app@0.1.0 verify
+> pause-app@0.1.0 test
+✔ A1 message 0 (25.735ms)
+✔ A1 message 1 (2.1766ms)
+✔ A1 message 2 (1.039ms)
+✔ A1 message 3 (1.0938ms)
+✔ A1 message 4 (0.916ms)
+✔ A1 url 0 (1.4434ms)
+✔ A1 url 1 (0.4573ms)
+✔ A1 url 2 (0.4838ms)
+✔ A1 url 3 (1.4866ms)
+✔ A1 url 4 (1.149ms)
+✔ A1 screenshot 0 (0.8801ms)
+✔ A1 screenshot 1 (0.8518ms)
+✔ A1 screenshot 2 (0.7182ms)
+✔ A1 screenshot 3 (0.579ms)
+✔ A1 screenshot 4 (0.5159ms)
+✔ calibration 0 (0.946ms)
+✔ calibration 1 (0.497ms)
+✔ calibration 2 (0.4051ms)
+✔ calibration 3 (0.3486ms)
+✔ calibration 4 (0.4018ms)
+✔ calibration 5 (3.0752ms)
+✔ calibration 6 (0.4996ms)
+✔ calibration 7 (2.4745ms)
+✔ calibration 8 (0.4951ms)
+✔ calibration 9 (0.5369ms)
+✔ calibration 10 (0.3802ms)
+✔ calibration 11 (0.3544ms)
+✔ calibration 12 (0.3607ms)
+✔ calibration 13 (0.4342ms)
+✔ calibration 14 (0.4078ms)
+✔ calibration 15 (0.4746ms)
+✔ calibration 16 (0.4394ms)
+✔ calibration 17 (0.3676ms)
+✔ calibration 18 (0.3865ms)
+✔ calibration 19 (0.3767ms)
+✔ calibration 20 (0.4465ms)
+✔ both secrecy and emergency are shown (0.7364ms)
+✔ do not infer a request from a warning (0.5123ms)
+✔ malformed and unsupported addresses (1.1832ms)
+✔ bare addresses explain shorteners and exclude private path data (0.6471ms)
+✔ a warning should not override a new request after a contrast (0.5177ms)
+✔ an incoming login code is not an urgent login instruction (0.4826ms)
+✔ Transfer the fee in ten minutes. (14.1634ms)
+✔ Sign in immediately (3.241ms)
+✔ I'm stranded. Keep this between us. (0.7989ms)
+✔ Verify your account at bit.ly/demo (0.9242ms)
+✔ Reply with your login code (0.6476ms)
+✔ Never share your code (0.594ms)
+✔ Team lunch moved to noon (1.3449ms)
+✔ Hello (1.0097ms)
+✔ reject unsafe, missing and malformed enrichment (6.2925ms)
+✔ invalid standalone URL and empty input fail closed (1.1434ms)
+✔ partial screenshot never earns routine status (0.4598ms)
+✔ accepted enrichment preserves guidance (0.628ms)
+✔ a secrecy cue cannot suppress a payment warning (0.4409ms)
+✔ preflight PNG dimensions without allocating a bitmap (3.3115ms)
+✔ preflight JPEG and mismatched headers (0.8597ms)
+✔ A2 disabled (74.2786ms)
+✔ A2 no key (1.7109ms)
+✔ A2 outage (6.0185ms)
+✔ A2 quota (2.9579ms)
+✔ A2 timeout (47.4036ms)
+✔ A2 malformed (4.518ms)
+✔ A2 incomplete (2.9105ms)
+✔ A2 unsafe (3.9176ms)
+✔ A2 duplicate index (2.747ms)
+✔ A2 duplicate key (2.5369ms)
+✔ A2 oversize (2.5887ms)
+✔ valid enrichment and cooldown, no private data sent (4.1995ms)
+✔ reject wrong origin, extra text, oversized content and unknown category (2.9501ms)
+ℹ tests 70
+ℹ suites 0
+ℹ pass 70
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1136.3131
+> pause-app@0.1.0 typecheck
+✓ Types generated successfully
+> pause-app@0.1.0 prebuild
+> pause-app@0.1.0 build
+✓ Running next.config.mjs took 147ms
+✓ Compiled successfully in 15.2s
+✓ Generating static pages using 2 workers (5/5) in 480ms
+> pause-app@0.1.0 pack
+Packaged dist/preview-jKe1CB
+> pause-app@0.1.0 browser:next
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+> pause-app@0.1.0 browser
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
