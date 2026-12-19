@@ -1,0 +1,59 @@
+Final local verification on 2026-12-19, Windows, Node v24.18.0, installed Chrome
+Application and packaging at 12efc59f286a7a787622eacd67869eb72889f4ad
+CI=true, PAUSE_AI=disabled, DEMO_FRAMES=yes
+npm run verify and node scripts/demo.mjs
+> pause-app@0.1.0 verify
+> pause-app@0.1.0 test
+ℹ tests 220
+ℹ pass 220
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+> pause-app@0.1.0 typecheck
+✓ Types generated successfully
+> pause-app@0.1.0 prebuild
+Prepared on-device model and 60 reviewed examples.
+> pause-app@0.1.0 build
+✓ Compiled successfully in 2.1s
+> pause-app@0.1.0 evaluate
+development { correct: 12, missed: 0, wrong: 0, quiet: 12, unclear: 10, added: 10 }
+challenge { correct: 7, missed: 0, wrong: 0, quiet: 7, unclear: 4, added: 4 }
+paired { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 5, added: 4 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+> pause-app@0.1.0 pack
+> pause-app@0.1.0 browser:next
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+> pause-app@0.1.0 browser
+PASS portable startup diagnostics for occupied and invalid ports
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+PASS identical guidance captures and eight captioned scenes, desktop and mobile HTML
+Extracted local ZIP with RELEASE_DIR and node scripts/browser.mjs
+Compared 49 files after ZIP extraction
+PASS portable startup diagnostics for occupied and invalid ports
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities

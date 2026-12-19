@@ -55,3 +55,9 @@ A fresh extraction passed the full [browser sequence](phase-two-verification.txt
 Local `Pause-aa6fa06-preview.zip` contained 34,752,338 bytes. SHA-256 `c3c385a407fa405203fcc957f4065ffa9561db0356d51be46c979a4862c145a2`. The extracted preview passed [Chrome checks](phase-three-verification.txt) and served the home page over loopback. This digest applies only to the Windows archive. Hosted builds include their own revision and checksum.
 
 The [64-second video](pause-demo.mp4) uses edited still captures from the packaged app with synthetic input and written narration. A first encoding attempt repeated scenes when reviewed. Replaced the encoder and checked the final eight chapter midpoints against their source frames. Final MP4 SHA-256 `bda4a570980cbf5671f62f2a4cb88675ecdf0aaea61aec82d38e93d9cbdac0fa`. The [self-paced HTML](08-automate.md#p3) needs no server. Neither walkthrough accepts input. Use the runnable release for live checks.
+
+## Final review
+
+[Contest prerelease](https://github.com/ProBzPlayz/Pause/releases/tag/v0.1.0-preview.1) · [Runnable ZIP](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip) · [SHA-256](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip.sha256) · [Instructions](submission.md)
+
+Use the named preview ZIP for the app. The GitHub source archives require a build. The ZIP includes model assets, local OCR, notices, a quick start and a revision file. Compare the ZIP digest against the accompanying checksum using `Get-FileHash Pause-preview.zip -Algorithm SHA256` or `sha256sum Pause-preview.zip`. The Windows test archive and hosted Linux build are separate outputs.

@@ -124,3 +124,9 @@ The first revision with 59 references suppressed a previously detected bank chan
 The same engineering session inspected and revised these cases. They are regression checks. They cannot establish accuracy on unseen messages. The three non-demo groups had 19 total targets with no action identified by Core, of which 18 gained the expected tentative interpretation. This measures an additional explanation only.
 
 **Replay.** At aa6fa06 all 218 Node checks passed. Chrome ran against production Next, the portable server and a separate ZIP extraction. The [browser sequence](../scripts/browser.mjs) compared the same input with MiniLM running and a simulated 404. Risk, summary, guidance, avoid list, evidence and limitations matched. The two guidance images had identical SHA-256 digests. The loaded page then checked a fresh delivery request offline. OCR, share omission, provider failure cases and axe checks also passed. The npm production audit reported zero known vulnerabilities at check time.
+
+## Final review
+
+[Local output](final-verification.txt) · [Packaging change](https://github.com/ProBzPlayz/Pause/commit/12efc59)
+
+At 12efc59 all 220 Node checks passed. New fixtures cover stray generated files, hidden paths, source maps and missing local model assets. Production Next, the portable server and a separate extraction passed the browser sequence. The portable runs also exercised occupied and invalid ports. All 49 files in the local archive matched the input directory after extraction. The production dependency audit reported zero known vulnerabilities at check time. [Human validation](comprehension.md) remains open.

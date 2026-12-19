@@ -76,3 +76,9 @@ The owner requested a responsive polish pass with clearer evidence and AI explan
 2026-12-19 · [Model record](model-usage-log.md#p3) · [Decision](03-design.md#p3) · [Build](04-build.md#p3) · [Tests](05-test.md#p3) · [Review](06-review.md#p3) · [Ship](07-ship.md#p3) · [Automate](08-automate.md#p3)
 
 The owner requested a contest critique, demo and high-impact improvements. Codex identified a gap between the same-input demonstration promised in Define and the earlier script that switched examples. It also investigated missed interpretations with paired synthetic messages. The first run exposed misleading suggestions on protective wording. Codex changed the comparison and limitation text, checked for regressions and preserved Core. The browser rehearsal now captures real inference and a controlled model failure on the same example. Visual inspection caught repeated video chapters missed by a simple duration check. Added decoded-frame comparisons to the export. The rubric critique is a self-review by the engineering agent. No external judging or participant results are claimed.
+
+## Final review
+
+2026-12-19 · [Model and effort](model-usage-log.md#final-review) · [Submission map](submission.md)
+
+The owner requested a final audit and authorized a public GitHub prerelease. Codex found that the earlier download depended on a 14-day artifact and the packer copied entire generated OCR and model directories. Limited the copied files, added startup diagnostics, tested ZIP extraction, and separated tag publication from the read-only build. Kept application logic and Pause Core unchanged from 749b2e6. The contest entry remains with the owner.

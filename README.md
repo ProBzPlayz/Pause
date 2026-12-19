@@ -4,7 +4,7 @@
 
 [![Verify Pause](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml/badge.svg)](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml)
 
-[Watch the 64-second demo](evidence/pause-demo.mp4) · [Five-minute judge guide](evidence/judge-guide.md) · [Run the preview](#run-the-preview) · [Demo script](evidence/demo-script.md) · [Evidence Pack](evidence/README.md) · [Safety contract](evidence/02-define.md) · [MIT](LICENSE)
+[**Download the runnable ZIP**](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip) · [Watch the 64-second demo](https://raw.githubusercontent.com/ProBzPlayz/Pause/v0.1.0-preview.1/evidence/pause-demo.mp4) · [Five-minute judge guide](evidence/judge-guide.md) · [Run the preview](#run-the-preview) · [Demo script](evidence/demo-script.md) · [Evidence Pack](evidence/README.md) · [Safety contract](evidence/02-define.md) · [MIT](LICENSE)
 
 ![Pause input screen with the message box and synthetic examples](evidence/screenshots/input.png)
 
@@ -22,7 +22,15 @@ The [browser checks](scripts/browser.mjs) compared risk, summary, evidence, limi
 
 The contest build is an English-language preview for one person on a local machine. Use **Node.js 24** and a current browser. No API key is needed.
 
-**From the packaged release**, extract the whole folder, run `node start.mjs` inside it and open [127.0.0.1:3434](http://127.0.0.1:3434). No package installation is required. Stop with Ctrl+C. The [verification workflow](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) is configured to attach a preview ZIP, checksum and offline HTML walkthrough to successful main builds.
+**From the [contest prerelease](https://github.com/ProBzPlayz/Pause/releases/tag/v0.1.0-preview.1)**
+
+1. Download [Pause-preview.zip](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip). It includes local AI and English OCR. The automatic source archives require a build.
+2. Extract the ZIP and run `node start.mjs` from the folder containing that file. No npm install is required.
+3. Open the printed address, normally [127.0.0.1:3434](http://127.0.0.1:3434). If the port is busy, use `node start.mjs 3435`. Stop with Ctrl+C.
+
+[SHA-256 checksum](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip.sha256) · [Download the offline walkthrough](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-demo.html) · [Submission evidence](evidence/submission.md)
+
+The walkthrough opens as a local HTML file with eight captioned scenes. Use the ZIP to check new messages.
 
 **From source**, install from the lockfile and start the local development server.
 

@@ -96,3 +96,18 @@ Codex (GPT-6 per agent instructions) performed the engineering review. Exact run
 | Package and publish | Used scripts for formatting, tests, archiving and checksum generation. | [Release record](07-ship.md#p3) |
 
 No paid cloud inference was used. The product model scored similarity only. It did not grade the project or decide the expected test labels.
+
+## Final review
+
+2026-12-19 · [Session](codex-sessions.md#final-review) · [Test results](final-verification.txt)
+
+**Engineering.** Codex based on GPT-6, as identified by the agent instructions. The owner explicitly reported Extra High for this review. Exact runtime variant, effort telemetry, token cost and any earlier selector changes are unverified. The following describes how work was allocated, without claiming runtime switches.
+
+| Work | Decision and reason | Independent check |
+| --- | --- | --- |
+| Understand, define, design | Use Codex to turn the decision under pressure into explicit invariants. Separate observations from hypotheses. | [Contract](02-define.md) and [failure design](03-design.md) |
+| Build and test | Compare synthetic counterexamples before changing safety-sensitive interpretation. Keep severity deterministic. | [Before and after](phase-three-verification.txt) and [test code](../tests/patterns.mjs) |
+| Review | Prioritize ambiguous warnings, private inputs, packaging boundaries and identical fallback behavior. | [Measured limitations](06-review.md#p3), release file exclusions and checks after extraction |
+| Ship and automate | Delegate repetitive comparisons to Node, Chrome, file digests and CI. Keep the publishing job separate from application execution. | [Workflow](../.github/workflows/verify.yml) and [release procedure](08-automate.md#final-review) |
+
+**Product.** MiniLM compares local wording against 60 reviewed examples. It cannot write advice. The separate cloud adapter was exercised with disabled service and fixtures. No paid model invocation or model-based grading is claimed.

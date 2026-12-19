@@ -1,5 +1,7 @@
 # Review Pause in five minutes
 
+[Download the runnable ZIP](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip). Extract it, open a terminal in the folder with `start.mjs` and run `node start.mjs` using Node.js 24. Open the printed address. No API key is needed. [Submission overview](submission.md).
+
 **Decision to examine** — Can someone still see what to avoid, why and how to verify independently when the explanation service fails?
 
 **Start with the [64-second captioned walkthrough](pause-demo.mp4)**. At 24 seconds, the same input is replayed with the local model file missing. At 32 seconds, a new payment message is checked with the loaded page offline. The [transcript](demo-script.md) includes reproduction steps.

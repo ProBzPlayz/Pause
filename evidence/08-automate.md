@@ -51,3 +51,9 @@ For P1, the existing `npm run verify` workflow now runs the additional [input](.
 Added regression minima per synthetic set and kept the zero-wrong-suggestion check. CI now captures the fixed demo scenes during verification, checks identical before/after guidance images, renders a script-free HTML walkthrough and checks widths down to 320 CSS pixels. Successful main builds attach `Pause-demo.html` alongside the preview ZIP and its checksum. CI does not need a paid model or video encoder.
 
 The [local checks](phase-three-verification.txt) also included the optional MP4 export using FFmpeg 7.1 outside the repository. The app and runtime dependency list did not change. Review the [hosted workflow](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) for the submitted revision.
+
+## Final review
+
+[Workflow change](https://github.com/ProBzPlayz/Pause/commit/e34f8a0) · [Release steps](07-ship.md#final-review)
+
+The verifier has read-only repository access. It compares the package revision with the run, extracts the ZIP and compares the resulting tree against the tested folder. Only a push of the approved v0.1.0-preview.1 tag in this repository can start the publishing job after verification. That job has release write permission, downloads this run's artifact, checks its checksum and publishes the ZIP, checksum and offline walkthrough. It never checks out or runs project code. Ordinary main and pull request runs cannot publish a release.
