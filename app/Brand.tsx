@@ -47,9 +47,10 @@ export default function Brand() {
         </p>
         <h3>3 · Choose what leaves</h3>
         <p>
-          Local checks need no AI account. An optional request sends categories
-          only after consent. Sharing creates a separate summary. Clearing
-          removes the current input and findings from this page.
+          You can compare wording with examples on your device without an
+          account. A separate cloud explanation sends categories only after
+          consent. Sharing creates a separate summary. Clearing removes the
+          current input and findings from this page.
         </p>
       </dialog>
     </header>

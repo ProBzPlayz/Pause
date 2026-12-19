@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import SecondLook from "./SecondLook";
+import { passages } from "../lib/patterns.ts";
 import Brand from "./Brand";
 import Icon from "./Icon";
 import Share from "./Share";
@@ -10,6 +12,9 @@ export default function Home() {
   const [report, show] = useState<ReturnType<typeof enrich> | null>(null);
   const [notice, say] = useState(""),
     [busy, wait] = useState(false);
+  const [material, setMaterial] = useState<ReturnType<typeof passages> | null>(
+    null,
+  );
   const [why, reason] = useState("");
   const pending = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -17,6 +22,7 @@ export default function Home() {
     pending.current?.abort();
     pending.current = null;
     show(null);
+    setMaterial(null);
     reason("");
     say("");
     wait(false);
@@ -78,6 +84,10 @@ export default function Home() {
     }
   }
 
+  const contextOnly =
+    r?.requestedAction === "unknown" &&
+    categories.length === 1 &&
+    categories[0] === "context";
   const summary = !r
     ? ""
     : r.requestedAction === "none"
@@ -85,7 +95,7 @@ export default function Home() {
       : r.requestedAction === "unknown"
         ? r.inputType === "url"
           ? "The address alone can’t establish where it leads or who sent it."
-          : "The requested action is unclear. Check the context before acting."
+          : "Pause Core couldn’t identify a specific request. Check the context before acting."
         : "This message may be asking you to " +
           r.requestedAction.replace(/, ([^,]+)$/, " and $1") +
           ".";
@@ -108,6 +118,17 @@ export default function Home() {
                   const result = review(s, k);
                   reason(result.why);
                   show(result.report);
+                  if (
+                    k !== "url" &&
+                    result.report.state !== "Low apparent risk"
+                  ) {
+                    try {
+                      const parts = passages(s);
+                      if (parts.rows.length) setMaterial(parts);
+                    } catch {
+                      setMaterial(null);
+                    }
+                  }
                   return "";
                 } catch {
                   return "We couldn’t read this input. Check the text or address without opening it.";
@@ -137,7 +158,13 @@ export default function Home() {
               <div>{r.avoid.join(" ")}</div>
             </section>
             <h2>
-              Evidence <span className="count">{r.evidence.length}</span>
+              {contextOnly ? (
+                "What Core could tell"
+              ) : (
+                <>
+                  Evidence <span className="count">{r.evidence.length}</span>
+                </>
+              )}
             </h2>
             {why && (
               <p className="why">
@@ -147,13 +174,20 @@ export default function Home() {
             )}
             {r.evidence.map((e, i) => (
               <div className="finding" key={i}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
+                {!contextOnly && <span>{String(i + 1).padStart(2, "0")}</span>}
                 <div>
-                  <mark dir="auto">“{e.excerpt}”</mark>
+                  {contextOnly ? (
+                    <small>
+                      Text sample · <bdi>“{e.excerpt}”</bdi>
+                    </small>
+                  ) : (
+                    <mark dir="auto">“{e.excerpt}”</mark>
+                  )}
                   <p>{e.explanation}</p>
                 </div>
               </div>
             ))}
+            {material && <SecondLook material={material} />}
             <div className="limit">
               <h2>What remains unknown</h2>
               <p>{r.limitations.join(" ")}</p>
@@ -162,7 +196,7 @@ export default function Home() {
               <details>
                 <summary>
                   <Icon name="info" />
-                  Optional AI explanation
+                  Optional cloud explanation
                   <Icon name="down" />
                 </summary>
                 <p>

@@ -32,7 +32,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check production dependencies
         run: npm audit --omit=dev --audit-level=high
-      - name: Verify Core, browser, OCR and packaged fallback
+      - name: Verify Core, local model, browser, OCR and packaged fallback
         run: npm run verify
       - name: Archive the exact tested package
         shell: bash

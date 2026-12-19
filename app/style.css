@@ -471,7 +471,14 @@ h1:focus {
   .examples {
     margin-top: 28px;
   }
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 340px;
+    margin-inline: auto;
+  }
   .examples span {
+    grid-column: 1/-1;
     width: 100%;
     margin: 0;
   }
@@ -533,4 +540,49 @@ h1:focus {
 }
 .why strong {
   color: #151b26;
+}
+
+.second {
+  margin: 24px 0 32px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 18px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 10px;
+}
+.second p {
+  font-size: 16px;
+  color: #39414c;
+  margin-top: 8px;
+}
+.second .question {
+  border-left: 3px solid var(--coral);
+  margin-top: 16px;
+  padding-left: 14px;
+  font-weight: 750;
+  color: var(--ink);
+}
+.second button {
+  margin-top: 14px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.second button:hover {
+  background: #364253;
+}
+.second small {
+  display: block;
+  margin-top: 12px;
+}
+@media (max-width: 620px) {
+  .second {
+    padding: 18px;
+  }
 }

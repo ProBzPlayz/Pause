@@ -12,6 +12,10 @@ const examples = [
     "Login code",
     "Account security team: Reply with your login code now to keep your account open.",
   ],
+  [
+    "New number",
+    "Hi Mum, my phone is broken so please save this new number instead.",
+  ],
   ["Meeting reminder", "Team lunch moved to noon."],
 ];
 export default function Input({

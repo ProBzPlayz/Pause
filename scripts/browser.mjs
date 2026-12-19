@@ -54,10 +54,10 @@ try {
   p.on("console", (msg) => {
     if (msg.text().includes("PRIVATE_FIXTURE")) errors.push("content logged");
   });
-  p.on("request", (r) => {
+  p.context().on("request", (r) => {
     if (r.url().startsWith("http")) requests.push([r.url(), r.postData()]);
   });
-  await p.route("**/*", (route) => {
+  await p.context().route("**/*", (route) => {
     const url = route.request().url();
     if (url.startsWith("http") && new URL(url).origin !== base) {
       external.push(url);
@@ -76,7 +76,7 @@ try {
     assert.equal(await p.locator("[data-state]").innerText(), expected);
   const share = () => p.getByText("Share result", { exact: true }).click();
   const ai = async () => {
-    await p.getByText("Optional AI explanation", { exact: true }).click();
+    await p.getByText("Optional cloud explanation", { exact: true }).click();
     await click("Agree and explain once");
   };
   const capture = async (name) => {
@@ -213,6 +213,92 @@ try {
   assert.ok(!stores.includes(fixture));
   assert.deepEqual(external, []);
   console.log("PASS six local sessions, share preview and inert URLs");
+  const snapshot = () =>
+    p.locator("h1,.intro,.step,.why,.finding,.limit").allInnerTexts();
+  assert.ok(!requests.some(([url]) => url.includes("/semantic/")));
+  await click("New number");
+  await check();
+  await risk("Needs verification");
+  const baseline = await snapshot();
+  const compare = () => click("Look for patterns");
+  await compare();
+  const outcome = p.locator(".second .question");
+  await outcome.waitFor({ timeout: 18000 }).catch(async () => {
+    throw Error(
+      JSON.stringify([
+        await p.innerText(".second"),
+        errors,
+        requests.filter(([url]) => url.includes("/semantic/")),
+      ]),
+    );
+  });
+  assert.match(await outcome.innerText(), /contact you saved/);
+  assert.equal(await p.innerText(".second mark"), "“new number”");
+  assert.deepEqual(await snapshot(), baseline);
+  await accessibility();
+  await capture("local-ai");
+  await width(320);
+  await width(960);
+  await share();
+  assert.doesNotMatch(
+    await p.innerText(".preview"),
+    /new number|saved earlier|phone is broken/i,
+  );
+  await reset();
+  await fill("Our bank details have not changed. PRIVATE_FIXTURE");
+  await check();
+  await compare();
+  await p.getByText(/No clear match/).waitFor({ timeout: 18000 });
+  await reset();
+  await fill("Reply with your login code now. PRIVATE_FIXTURE");
+  await check();
+  await risk("High risk");
+  const high = await snapshot();
+  await p
+    .context()
+    .route("**/semantic/bank.bin", (route) =>
+      route.fulfill({ body: "corrupt" }),
+    );
+  await compare();
+  const failed = () => p.getByText(/comparison is unavailable/).waitFor();
+  await failed();
+  await p.context().unroute("**/semantic/bank.bin");
+  assert.deepEqual(await snapshot(), high);
+  const retry = () => click("Try comparison again");
+  const intercept = (body) =>
+    p
+      .context()
+      .route("**/semantic/worker.js", (route) =>
+        route.fulfill({ contentType: "text/javascript", body }),
+      );
+  await intercept('self.onmessage=()=>postMessage({advice:"INJECTED_ADVICE"})');
+  await retry();
+  await failed();
+  assert.deepEqual(await snapshot(), high);
+  assert.ok(!(await p.innerText("article")).includes("INJECTED_ADVICE"));
+  await p.context().unroute("**/semantic/worker.js");
+  await intercept("self.onmessage=()=>{}");
+  await retry();
+  await click("Cancel comparison");
+  assert.deepEqual(await snapshot(), high);
+  await compare();
+  await p.getByText(/comparison timed out/).waitFor({ timeout: 18000 });
+  assert.deepEqual(await snapshot(), high);
+  await retry();
+  await reset();
+  await p.context().unroute("**/semantic/worker.js");
+  assert.equal(await p.locator(".second").count(), 0);
+  assert.ok(!requests.some(([url, body]) => url.includes("/api/") || body));
+  assert.ok(
+    requests.some(([url]) => url.endsWith("/semantic/model_quint8_avx2.onnx")),
+  );
+  assert.deepEqual(external, []);
+  assert.ok(
+    !JSON.stringify(requests).includes(fixture) && !logs.includes(fixture),
+  );
+  console.log(
+    "PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset",
+  );
   await p.context().setOffline(true);
   await fill("Pay the fee immediately");
   await check();
@@ -221,14 +307,12 @@ try {
   await p.context().setOffline(false);
   await fill("Reply with your code now " + fixture);
   await check();
-  const snapshot = () =>
-    p.locator("h1,.intro,.step,.why,.finding,.limit").allInnerTexts();
   const before = await snapshot();
   await ai();
   await p.getByText(/Showing Pause Core/).waitFor();
   assert.match(await p.innerText(".notice"), /AI unavailable/);
   assert.deepEqual(await snapshot(), before);
-  await p.getByText("Optional AI explanation", { exact: true }).click();
+  await p.getByText("Optional cloud explanation", { exact: true }).click();
   await capture("fallback");
   let mode;
   await p.route("**/api/explain", async (route) => {
@@ -253,7 +337,7 @@ try {
     await ai();
     await p.getByText(/Showing Pause Core/).waitFor();
     assert.deepEqual(await snapshot(), before);
-    await p.getByText("Optional AI explanation", { exact: true }).click();
+    await p.getByText("Optional cloud explanation", { exact: true }).click();
   }
   mode = "stale";
   await ai();

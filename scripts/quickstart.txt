@@ -4,13 +4,13 @@ Requires Node.js 24. No npm install, account or API key is needed.
 1. Extract the entire folder. From this folder run
    node start.mjs
 2. Visit http://127.0.0.1:3434
-3. Choose Delivery text, then Check message. Compare with Meeting reminder.
-4. Try Optional AI explanation with AI disabled to see the local fallback.
+3. Choose New number, Check message, then Look for patterns. This AI runs locally.
+4. Try Delivery text, then Optional cloud explanation with cloud service disabled.
 5. Stop with Ctrl+C. If the port is busy, set PORT and use the printed address.
 
 Only use synthetic examples for demonstrations. Text and OCR run locally.
 This English preview cannot verify authenticity or prove fraud. It can miss signals.
-The optional AI explanation is off by default. Only enable after provider review
+The optional cloud explanation is off by default. Only enable after provider review
 in a trusted private environment. See README in the source repository.
-No live AI call or participant study is required to run this preview.
+No external AI call or participant study is required to run this preview.
 Source and safety contract at https://github.com/ProBzPlayz/Pause
