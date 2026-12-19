@@ -78,3 +78,34 @@ export const challenge = [
   [null, "Please keep the birthday surprise between us."],
   [null, "The delivery charge was paid yesterday."],
 ];
+
+// P3. Expectations frozen before comparing these messages with the local encoder.
+// Each pair changes the intent while retaining related language.
+export const paired = [
+  [
+    "newContact",
+    "I lost my mobile at the station. Please save this number now.",
+  ],
+  [
+    null,
+    "I lost my mobile at the station. Please save this number for the lost property desk.",
+  ],
+  [
+    "bankChange",
+    "We've moved banks. Please use our revised account details when paying this bill.",
+  ],
+  [null, "Our updated bank details are exactly the same as before."],
+  ["upfront", "We need a deposit for the uniform before you can start work."],
+  [null, "We refunded your uniform deposit after your final shift."],
+  ["isolation", "Please keep this quiet and don't mention it to your parents."],
+  [null, "Please tell your parents if anyone asks you to keep this quiet."],
+  [
+    "offPlatform",
+    "Can we move the sale outside the marketplace and chat on Telegram?",
+  ],
+  [null, "Avoid moving the sale outside the marketplace to Telegram."],
+  ["urgency", "Pay this bill right now or your service ends today."],
+  [null, "You paid the bill today and the balance is zero."],
+  ["credential", "Send the sign-in code you got on your mobile."],
+  [null, "If anyone asks you to send a login code, report it."],
+];

@@ -107,3 +107,36 @@ test("P1 strong scores cannot override protective wording", () => {
     assert.equal(selectPattern(passages(input).rows, [ratings(id)]), null);
   }
 });
+
+test("P3 cautions and completed transactions veto even a confident comparison", () => {
+  for (const [id, input] of [
+    ["credential", "If someone asks you to send a login code, report it."],
+    ["credential", "Report anyone who asks you to share a verification code."],
+    ["isolation", "Ask for help if someone tells you to keep this secret."],
+    ["bankChange", "Our new bank details are the same as before."],
+    ["upfront", "Your training deposit was refunded after the job ended."],
+    ["urgency", "The bill was settled today."],
+    ["newContact", "Please save this number for the dentist."],
+  ])
+    assert.equal(
+      selectPattern(passages(input).rows, [ratings(id)]),
+      null,
+      input,
+    );
+});
+test("P3 a warning about someone asking for a secret keeps the risk floor and discloses ambiguity", () => {
+  for (const kind of ["message", "screenshot"]) {
+    const input = "If anyone asks you to send a login code, report it.";
+    for (const msg of [input, input + " Now send your PIN to me."]) {
+      const { report } = review(msg, kind);
+      assert.equal(report.state, "High risk");
+      assert.match(report.limitations.join(" "), /warning.*request/);
+      assert.ok(report.evidence.every((e) => msg.includes(e.excerpt)));
+      assert.ok(report.avoid.length && report.nextStep);
+    }
+    assert.doesNotMatch(
+      review("Send me your login code now.", kind).report.limitations.join(" "),
+      /warning.*request/,
+    );
+  }
+});

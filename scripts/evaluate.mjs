@@ -2,7 +2,7 @@ import { readFileSync as read, existsSync } from "node:fs";
 import { encoder, similarities } from "../lib/encoder.ts";
 import { passages, selectPattern, references } from "../lib/patterns.ts";
 import { review } from "../lib/safety.ts";
-import { development, challenge } from "../tests/pattern-cases.mjs";
+import { development, challenge, paired } from "../tests/pattern-cases.mjs";
 
 const dir = "public/semantic/";
 if (!existsSync(dir + "worker.js"))
@@ -68,13 +68,21 @@ async function evaluate(cases, label) {
   console.log(label, { correct, missed, wrong, quiet, unclear, added });
   if (
     wrong ||
-    correct < (label === "development" ? 8 : label === "challenge" ? 6 : 1)
+    correct <
+      (label === "development"
+        ? 8
+        : label === "challenge"
+          ? 6
+          : label === "paired"
+            ? 6
+            : 1)
   )
     process.exitCode = 1;
 }
 try {
   await evaluate(development, "development");
   await evaluate(challenge, "challenge");
+  await evaluate(paired, "paired");
   await evaluate(
     [
       [null, "Hi Mum, my new phone has a much better camera."],
