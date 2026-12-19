@@ -116,8 +116,17 @@ export function createHandler(
         void res.body?.cancel();
         return reply(res.status === 429 ? 429 : 503);
       }
-      const msg = (await readJSON(res.body, 65536)).choices[0];
-      if (msg.finish_reason !== "stop" || msg.message.refusal)
+      const envelope = await readJSON(res.body, 65536);
+      // Ambiguous completions and tool requests are never part of an explanation.
+      if (!Array.isArray(envelope.choices) || envelope.choices.length !== 1)
+        return reply(502);
+      const [msg] = envelope.choices;
+      if (
+        msg.finish_reason !== "stop" ||
+        msg.message.refusal ||
+        msg.message.tool_calls != null ||
+        msg.message.function_call != null
+      )
         return reply(502);
       const explanations = validate(
         decode(msg.message.content, cats.length),

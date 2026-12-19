@@ -34,3 +34,9 @@ The local contest preview is appropriate for synthetic demonstrations. The remai
 ### J06 — Context and explanations
 
 The initial rules confused file transfers with payments and software or discount codes with access credentials. They also missed PIN disclosures, identity checks under pressure and some currency requests. After the first revision all original 20 cases matched. A second round matched eight of ten before fixes. Direct password demands and voucher purchases still slipped through. The new local explanation identifies the combination or specific request behind the high-risk decision. It is kept outside the AI envelope. Broad English pattern matching still has edge cases. A numeric request can be ambiguous, and a warning is not a sender verdict.
+
+## L07 · Reject ambiguous advice
+
+The provider adapter previously read the first choice even if an envelope contained multiple candidates. It now rejects multiple choices, tool requests, legacy function requests, refusals and unfinished completions before validating reviewed wording. [Synthetic response tests](../tests/provider.mjs) exercise these cases. No live provider was contacted.
+
+The on-device comparison has no access to a report setter. Scores may be wrong even when well formed. Never turn them into an authenticity estimate or a risk decision. A negated bank change, a waived job deposit and an unrelated maths example exposed overmatching. Added context vetoes and retained counterexamples. Ordinary messages, quotations and indirect speech can still be misunderstood. Firmware, browser extensions and a compromised app origin are outside these checks. The integrity checks detect changed assets against a trusted worker, not compromise of the entire release. See [L07](codex-sessions.md#l07).

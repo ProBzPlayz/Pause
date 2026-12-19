@@ -30,7 +30,57 @@ const good = {
 };
 const result = (content) =>
   Response.json({ choices: [{ finish_reason: "stop", message: { content } }] });
+const complete = {
+  finish_reason: "stop",
+  message: { content: JSON.stringify(good) },
+};
 for (const [name, status, config, send] of [
+  [
+    "conflicting completions",
+    502,
+    {},
+    () => Response.json({ choices: [complete, complete] }),
+  ],
+  [
+    "refusal alongside content",
+    502,
+    {},
+    () =>
+      Response.json({
+        choices: [
+          { ...complete, message: { ...complete.message, refusal: "no" } },
+        ],
+      }),
+  ],
+  [
+    "tool call alongside content",
+    502,
+    {},
+    () =>
+      Response.json({
+        choices: [
+          { ...complete, message: { ...complete.message, tool_calls: [{}] } },
+        ],
+      }),
+  ],
+  [
+    "legacy function call",
+    502,
+    {},
+    () =>
+      Response.json({
+        choices: [
+          { ...complete, message: { ...complete.message, function_call: {} } },
+        ],
+      }),
+  ],
+  [
+    "unfinished completion",
+    502,
+    {},
+    () =>
+      Response.json({ choices: [{ ...complete, finish_reason: "length" }] }),
+  ],
   ["disabled", 503, { PAUSE_AI: "disabled" }],
   ["no key", 503, { OPENAI_API_KEY: "" }],
   [
