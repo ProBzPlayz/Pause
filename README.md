@@ -25,10 +25,18 @@ npm run dev
 
 Open [127.0.0.1:3000](http://127.0.0.1:3000). To run a production build use `npm run build`, then `npm start`. OCR files are prepared from the installed packages before development and production builds.
 
-## See what happens when AI fails
+## Try the on-device AI
+
+Choose **New number** → **Check message** → **Look for patterns**. Pause Core has already provided the risk level and next action. The second look can point to “new number”, explain why changing channels matters, give a benign interpretation and ask how to confirm the change. Compare with “Hi Mum, my new phone has a much better camera.” The comparison should stay quiet. Neither response verifies who sent the message.
+
+[View the result](evidence/screenshots/local-ai.png) · [Inspect the comparison cases](evidence/05-test.md#l07) · [See the safety boundary](evidence/03-design.md#l07-boundaries)
+
+The release includes the [MiniLM model and tokenizer](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41). First-time **source builds** fetch pinned files from Hugging Face and check SHA-256 digests. Later builds can reuse the verified cache. To skip preparation locally set `PAUSE_SKIP_MODEL=1`. Core still works without these files. A release verification requires them.
+
+## See what happens when the cloud service fails
 
 1. Choose **Delivery text** and **Check message**. Compare the payment request with the deadline highlighted in the report.
-2. Expand **Optional AI explanation**. Read the disclosure. With AI disabled, **Agree and explain once** contacts only the local server. The unavailable notice appears and the same report remains usable.
+2. Expand **Optional cloud explanation**. Read the disclosure. With cloud access disabled, **Agree and explain once** contacts only the local server. The unavailable notice appears and the same report remains usable.
 3. Preview **Share result**. Only the generated summary is offered to the system share sheet or clipboard. Use **Check another message** to clear the report.
 4. Compare **Meeting reminder** with a bare link such as `https://shop.example`. Neither result verifies a sender.
 
@@ -41,6 +49,7 @@ Open [127.0.0.1:3000](http://127.0.0.1:3000). To run a production build use `npm
 | [Input](app/Input.tsx) | Up to 10,000 characters or a single PNG/JPEG up to 5 MiB and 12 MP. English OCR runs locally. Review and correct the extracted text. |
 | [Pause Core](lib/core.ts) | Deterministic pattern matching, grounded excerpts, risk state, limits and next action. Submitted links are never fetched. |
 | [Validation](lib/safety.ts) | Check the local report and allow only approved additions tied to existing evidence. |
+| [On-device AI](app/SecondLook.tsx) | With consent, compare short English passages against examples of seven patterns and ordinary messages. Return at most one interpretation. No cloud account required. |
 | [Provider adapter](lib/provider.ts) | Optional server-only choice of explanatory phrasing. The model cannot change severity or instructions. |
 | [Portable server](scripts/serve.mjs) | Serve only packaged assets and the bounded explanation route on loopback. No upload service or database. |
 
@@ -50,12 +59,14 @@ Open [127.0.0.1:3000](http://127.0.0.1:3000). To run a production build use `npm
 
 Remove personal details first. Pause does not keep a message history. The original input, screenshots and OCR text stay in the browser. Clearing releases the current view. Clipboard history and receiving apps can retain summaries.
 
-AI is off by default. For a private local trial, review provider terms and costs, copy [.env.example](.env.example) to `.env.local`, and set the exact loopback origin, a server-side OpenAI key, a Chat Completions model supporting strict structured output and `PAUSE_AI=enabled`. Restart the Next server. Never commit local configuration. The portable server uses process environment variables and sets its own origin.
+The local comparison loads about 39 MB from the app only when requested. It considers up to the first five passages, each capped at 240 characters. It may miss paraphrases or misinterpret a negation. A score is never shown as a probability. Only a literal phrase plus reviewed language can appear. Reset clears the view and stops active inference.
+
+The separate cloud provider is off by default. For a private local trial, review provider terms and costs, copy [.env.example](.env.example) to `.env.local`, and set the exact loopback origin, a server-side OpenAI key, a Chat Completions model supporting strict structured output and `PAUSE_AI=enabled`. Restart the Next server. Never commit local configuration. The portable server uses process environment variables and sets its own origin.
 
 After one-time consent the browser submits category codes. OpenAI receives predefined wording choices, which can reveal the topic. If the request times out or fails validation the original Core guidance stays visible. Live provider behavior is unverified. The cooldown and attempt cap are process-local. Do not expose paid processing publicly.
 
 ## Verify and contribute
 
-Run `npm test` for the synthetic checks. With Google Chrome installed, `npm run verify` also type-checks, builds, packages and runs both browser targets. Run `npm run pack` after a production build to regenerate the portable folder named in `dist/latest.txt`. The packer reads Git HEAD for traceability. In a source archive without Git, set `PAUSE_REVISION` to the source commit hash.
+Run `npm test` for the synthetic checks. With Google Chrome installed, `npm run verify` also type-checks, builds, runs real local inference, packages and runs both browser targets. After a build, use `npm run evaluate` to reproduce the synthetic comparison counts. Run `npm run pack` after a production build to regenerate the portable folder named in `dist/latest.txt`. The packer reads Git HEAD for traceability. In a source archive without Git, set `PAUSE_REVISION` to the source commit hash.
 
 Read [AGENTS.md](AGENTS.md) before changing the project. After meaningful work, update the relevant [stage](evidence/README.md) with the decision, actual checks, artifact links and remaining gaps in the same change. Record Codex work in the [sessions](evidence/codex-sessions.md) and [model log](evidence/model-usage-log.md). Use synthetic examples only. Distinguish recorded observations from planned checks.

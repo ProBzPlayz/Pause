@@ -164,3 +164,7 @@ These are release gates, not test results. Retain the five targets in [Understan
 - Before release, arrange the consent-based comprehension check and select the deployment or runnable release route.
 
 [Session D02](codex-sessions.md#d02) · [Model record D02](model-usage-log.md#d02)
+
+## L07 · Optional comparison contract
+
+After a valid Core result, an eligible user may request a single additional local pattern. Require a phrase in the input, a possible implication, a plausible alternative and an independent question. A non-match must never be reassurance. No new risk state, finding in the authoritative report, outbound field or shared field is allowed. The existing cloud explanation remains a separate, explicitly authorized choice. Verify these constraints through [A2, A4 and A7](05-test.md#l07). A5 remains open.

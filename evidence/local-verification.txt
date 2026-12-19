@@ -1,0 +1,41 @@
+L07 selected local output for application c0a201fa54ded5b70e2ae03dfb02232804a19f0d
+Windows, Node v24.18.0, installed Chrome, provider disabled
+
+npm run verify (sequential rerun)
+> pause-app@0.1.0 verify
+> pause-app@0.1.0 test
+ℹ tests 126
+ℹ pass 126
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+> pause-app@0.1.0 typecheck
+✓ Types generated successfully
+> pause-app@0.1.0 prebuild
+Prepared on-device model and 48 reviewed examples.
+> pause-app@0.1.0 build
+✓ Compiled successfully in 2.9s
+> pause-app@0.1.0 evaluate
+development { correct: 8, missed: 4, wrong: 0, quiet: 12, unclear: 10, added: 6 }
+challenge { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 5, added: 4 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+> pause-app@0.1.0 pack
+> pause-app@0.1.0 browser:next
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+> pause-app@0.1.0 browser
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+
+node scripts/browser.mjs (separate extraction of Pause-c0a201f-preview.zip)
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation

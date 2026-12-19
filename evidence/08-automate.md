@@ -27,3 +27,9 @@ The workflow pins checkout, setup-node and upload-artifact to commit IDs for ver
 ### Hosted result · 2026-12-18
 
 [Verify Pause run 50331445440](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440) succeeded for [1854081](https://github.com/ProBzPlayz/Pause/commit/185408170867c823e412acbe710379cd8ffc0b32). The [Linux job](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440/job/155259867394) passed checkout, Node setup, locked installation, production audit, verification, archive creation and artifact upload. GitHub listed [artifact 17240819057](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440/artifacts/17240819057) at 13,288,472 bytes with expiry on 2027-01-01. Download may require a GitHub account. The workflow and source remain available after artifact expiry.
+
+## L07 · Model and fallback gates
+
+The [workflow](../.github/workflows/verify.yml) invokes [npm run verify](../package.json) with the external provider disabled. The source build prepares the local model from pinned files. A missing or inconsistent model blocks verification. The [evaluation](../scripts/evaluate.mjs) requires at least 8, 6 and 1 intended matches respectively in the three synthetic sets and zero wrong suggestions. Those floors preserve the measured baseline on known cases. CI also exercises real browser inference plus simulated failures in the Next and portable servers. An unavailable model at runtime leaves the user with Core.
+
+Identify the current hosted result by matching the exact commit in [GitHub Actions](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml). A previous hosted success does not establish the status of this change.

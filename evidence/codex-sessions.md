@@ -54,3 +54,5 @@ J06 continuation, 2026-12-19 — Codex added countdown support and counterexampl
 2026-12-19 · [Model record](model-usage-log.md#l07)
 
 The owner requested AI differentiation while keeping Core intact. Codex inspected 20379a6, verified that no provider key was configured, ran a local model loading probe and wrote the initial contrast cases before implementing the semantic comparison. See [design](03-design.md) and [test notes](05-test.md).
+
+L07 continuation · Codex added the constrained encoder and browser worker, hardened the cloud envelope, tested counterexamples and prepared a two-path demo. [Cloud rejection](https://github.com/ProBzPlayz/Pause/commit/80ba7ff) · [Model and controls](https://github.com/ProBzPlayz/Pause/commit/c4fd6d1) · [Browser integration](https://github.com/ProBzPlayz/Pause/commit/c0a201f). Errors discovered during calibration and the remaining misses are recorded in [05 Test](05-test.md#l07).

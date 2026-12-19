@@ -43,3 +43,30 @@ Baseline 3ae1acc passed 11 of 20 [new cases](../tests/judge.mjs). Cases 01, 02, 
 ### J06 — Follow-up and countdowns
 
 2026-12-19 · First probe 11/20, second probe 8/10 and fresh challenge 11/12 **before each corresponding repair**. The challenge at 8e5708a missed “30 seconds left to pay”. Changed deadline matching to include seconds and remaining-time language. Added an ordinary appointment-duration control and a literal evidence assertion. The final Node suite passed 114 checks, including all 44 [judge regressions](../tests/judge.mjs). These are now known cases, not an independent estimate of detection quality.
+
+## L07
+
+2026-12-19 · [Pre-implementation cases](https://github.com/ProBzPlayz/Pause/commit/c793230) · [Cases including follow-up](../tests/pattern-cases.mjs) · [Real local model evaluation](../scripts/evaluate.mjs) · [Selection tests](../tests/patterns.mjs)
+
+**Question** — Can an optional comparison add a specific possibility when Core cannot identify an action, without changing its warning or producing a suggestion for lookalikes?
+
+| Synthetic cases | Intended matches | Target abstentions | Wrong suggestions | Correctly quiet on controls | Added when Core action was unknown |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development, initial and final | 8/12 | 4 | 0 | 12/12 | 6/10 on final run |
+| Follow-up, first attempt | 6/7 | 1 | 2 | 5/7 | Not measured on first attempt |
+| Follow-up, after context checks | 6/7 | 1 | 0 | 7/7 | 4/5 |
+| Additional demonstration contrasts, final | 1/1 | 0 | 0 | 2/2 | 1/1 |
+
+“Target abstentions” counts missed target patterns. “Added” counts correct suggestions among targets whose Core requested action was unknown. It does not mean a risk label changed. In the first two sets combined, 10 of 15 such inputs received the intended extra context. The third set includes the app's demonstration, so it is reported separately.
+
+- The four development misses involved a broken-phone story split over several sentences, a job deposit, an indirect secrecy request and moving a purchase to another app. A further request to keep quiet missed on the follow-up. Keep weak matches silent.
+- “Our bank details have not changed” and “We don't need a deposit for the job” both produced incorrect suggestions. A negation veto fixed these. A broad veto also suppressed a genuine phone-change example about no longer being able to use the old phone. Restrict that exception to the old device clause.
+- An extra probe about using a number in maths homework produced a contact-change suggestion. Require contact context beyond a family greeting. The camera example is rejected by the ordinary-message comparison. The first masking unit test also caught a swallowed sentence boundary after a phone number. Split before masking.
+
+Reproduce with `npm run build` and `npm run evaluate`. To inspect group scores on these synthetic fixtures only, run `node scripts/evaluate.mjs --inspect`. The same engineering agent authored the cases, changed the context checks and reran them. These are now regression cases. They cannot support a claim about real-world accuracy or user comprehension.
+
+### L07 verification
+
+The [selected output](local-verification.txt) records 126 passing Node checks including the fixture module, type generation, compilation, the three model runs and both browser targets. A separate Chrome run on the extracted ZIP passed. The first two portable checks ran concurrently and hit different browser timeouts at OCR text entry and while waiting for a stalled worker. Repeated the full verification and ZIP check sequentially with the original timeouts and assertions. The exact cause of the earlier timing failures remains uncertain.
+
+On the new-number example, the browser required the literal “new number” and the saved-contact question. It compared visible Core fields before and after inference, checked the share preview, observed local asset requests only and repeated the snapshot checks through a corrupt reference file, malformed advice, cancellation and timeout. Accessibility checks ran on input, high-risk report and local comparison. No participant, screen reader or live provider result is claimed.
