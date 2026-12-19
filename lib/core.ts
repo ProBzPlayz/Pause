@@ -120,7 +120,7 @@ export function assess(raw: string, inputType: Kind) {
       }
       const urgent = cue(
         "pressure",
-        /\b(?:urgent(?:ly)?|immediately|right away|now|today|asap|within (?:\d+|ten|five) (?:hours?|minutes?)|in (?:ten|five|\d+) minutes?|suspended|frozen|expires? soon|last chance)\b/,
+        /\b(?:urgent(?:ly)?|immediately|right away|now|today|asap|(?:within|in|you have|only) (?:\d{1,4}|ten|five|thirty) (?:hours?|minutes?|seconds?|mins?|secs?)|\d{1,4} (?:hours?|minutes?|seconds?|mins?|secs?) (?:left|remaining)|suspended|frozen|expires? soon|last chance)\b/,
         "A deadline or threat can shorten the time you have to check.",
       );
       const danger = cue(

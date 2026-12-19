@@ -39,3 +39,7 @@ The suite checks selected browser storage and server output using a synthetic ma
 ## J06 — Pre-fix judge probe
 
 Baseline 3ae1acc passed 11 of 20 [new cases](../tests/judge.mjs). Cases 01, 02, 13, 16 and 20 missed high-risk patterns. Cases 05, 06, 07 and 09 escalated ordinary or ambiguous statements. Run node --test tests/judge.mjs at this test-only revision to reproduce the failures. All expectations are synthetic policy decisions.
+
+### J06 — Follow-up and countdowns
+
+2026-12-19 · First probe 11/20, second probe 8/10 and fresh challenge 11/12 **before each corresponding repair**. The challenge at 8e5708a missed “30 seconds left to pay”. Changed deadline matching to include seconds and remaining-time language. Added an ordinary appointment-duration control and a literal evidence assertion. The final Node suite passed 114 checks, including all 44 [judge regressions](../tests/judge.mjs). These are now known cases, not an independent estimate of detection quality.
