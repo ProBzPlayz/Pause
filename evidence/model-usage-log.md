@@ -65,3 +65,9 @@ Codex (GPT-6 per agent instructions) reviewed privacy, evidence and failure boun
 **Observed product inference.** Used [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41), ONNX quint8 AVX2 export via ONNX Runtime Web 1.31.1 in single-threaded WASM, with @huggingface/tokenizers 0.2.0. Used [fixed example vectors](../scripts/prepare-model.mjs) and measured cosine similarity. No generative prompt or reasoning-effort selector applies to this encoder. No paid provider call was made.
 
 **Engineering decisions.** Codex proposed contrast cases before the retriever, inspected disagreement examples, and narrowed the negation and number checks. The development scores did not justify lowering the similarity threshold to capture another case. Exact numerical checks, package digests and browser comparisons were delegated to scripts. See [the full outcome table](05-test.md#l07).
+
+## P1
+
+2026-12-19 · [Session](codex-sessions.md#p1)
+
+Codex (GPT-6 per agent instructions) used for safety review, implementation and test design. The exact effort selector and token usage were not observable. The owner's earlier Extra High setting was self-reported. No claim of per-task selector changes. Focus reasoning on preserving evidence and distinguishing dangerous requests from warnings. Use deterministic tests for comparisons, formatting and packaging. Keep product inference separate from these engineering decisions.

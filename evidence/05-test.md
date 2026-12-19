@@ -70,3 +70,9 @@ Reproduce with `npm run build` and `npm run evaluate`. To inspect group scores o
 The [selected output](local-verification.txt) records 126 passing Node checks including the fixture module, type generation, compilation, the three model runs and both browser targets. A separate Chrome run on the extracted ZIP passed. The first two portable checks ran concurrently and hit different browser timeouts at OCR text entry and while waiting for a stalled worker. Repeated the full verification and ZIP check sequentially with the original timeouts and assertions. The exact cause of the earlier timing failures remains uncertain.
 
 On the new-number example, the browser required the literal “new number” and the saved-contact question. It compared visible Core fields before and after inference, checked the share preview, observed local asset requests only and repeated the snapshot checks through a corrupt reference file, malformed advice, cancellation and timeout. Accessibility checks ran on input, high-risk report and local comparison. No participant, screen reader or live provider result is claimed.
+
+## P1
+
+2026-12-19 · Safety hardening · [Session](codex-sessions.md#p1) · [Model record](model-usage-log.md#p1)
+
+At 9b26ed0 exploratory synthetic messages exposed ambiguous language and missed requests. Before editing application code, Codex encoded a [43-check regression suite](../tests/phase-one.mjs). The initial run passed 14 checks and failed 29. Of 22 targeted requests, 18 missed a state or an evidence requirement. Seven of 16 controls were escalated and all four formatting-only inputs received a result. The remaining check covers unchanged reports on straightforward inputs. Reproduce with `node --test tests/phase-one.mjs` at the test-only revision. These are intentionally difficult examples selected after probing the app. They cannot estimate product accuracy.

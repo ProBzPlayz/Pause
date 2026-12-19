@@ -56,3 +56,9 @@ J06 continuation, 2026-12-19 — Codex added countdown support and counterexampl
 The owner requested AI differentiation while keeping Core intact. Codex inspected 20379a6, verified that no provider key was configured, ran a local model loading probe and wrote the initial contrast cases before implementing the semantic comparison. See [design](03-design.md) and [test notes](05-test.md).
 
 L07 continuation · Codex added the constrained encoder and browser worker, hardened the cloud envelope, tested counterexamples and prepared a two-path demo. [Cloud rejection](https://github.com/ProBzPlayz/Pause/commit/80ba7ff) · [Model and controls](https://github.com/ProBzPlayz/Pause/commit/c4fd6d1) · [Browser integration](https://github.com/ProBzPlayz/Pause/commit/c0a201f). Errors discovered during calibration and the remaining misses are recorded in [05 Test](05-test.md#l07).
+
+## P1
+
+2026-12-19 · [Model record](model-usage-log.md#p1) · [Safety tests](05-test.md#p1)
+
+The owner asked for autonomous safety hardening with Pause Core intact. Codex reviewed the contract, inspected local and cloud validation and ran synthetic probes on 9b26ed0. The first change records safety expectations before repairs. Preserve the deterministic decision engine in lib/core.ts. Test the public review path for both message and corrected screenshot text.
