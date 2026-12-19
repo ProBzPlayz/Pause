@@ -41,6 +41,12 @@ node --test tests/judge.mjs
 
 The first 20 cases had nine mismatches before repair. A later ten-case probe exposed two more. A final 12-case challenge exposed a missed countdown. The final 44 cases also include two duration controls. These cases became regression tests after the fixes. They are not a held-out benchmark, estimates of scam prevalence or evidence of how users behave.
 
+### P1 · Review the new safety cases
+
+Compare “You should not share your login code” with “Read the verification code back to me.” Expect **Needs verification** for the warning and **High risk** for the request. The [missing-model screenshot](screenshots/phase-one.png) shows the latter after a simulated 404 for the model file. The [browser test](../scripts/browser.mjs) checks the report before and after that failure, then evaluates new text offline.
+
+The initial [test-only revision](https://github.com/ProBzPlayz/Pause/commit/70897fb) had 29 failing checks out of 43. Run `node --test tests/phase-one.mjs` on the current checkout to include the expanded cases. See the [results](05-test.md#p1) and [limitations](06-review.md#p1--safety-hardening).
+
 ## 4. Check the limits
 
 The same engineering agent performed this critique. No independent human evaluation is claimed. The five-person [comprehension exercise](comprehension.md), live provider trial and manual assistive technology review remain open. No paid model was exercised during the judge probe. See the [known risks](06-review.md).

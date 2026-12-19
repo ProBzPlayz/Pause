@@ -35,3 +35,9 @@ The application at cc5e8df adds clearer risk explanations and countdown, credent
 [Application revision c0a201f](https://github.com/ProBzPlayz/Pause/commit/c0a201f) · Local archive `Pause-c0a201f-preview.zip` · 34,727,106 bytes · SHA-256 `965ce8e415ba8e8e38904f76c036afa8546d714fe9e3c1f39803616743e2a4d3`.
 
 The ZIP contains the local model, tokenizer, WASM runtime and notices. The existing Node 24 startup instructions still apply. A separate extraction passed the [browser sequence](local-verification.txt), including the [new-number example](screenshots/local-ai.png). The running extraction served the app and worker, returned 404 for the server source, manifest and environment file, and returned non-cacheable 403 and 503 responses for a cross-origin request and a disabled provider respectively. The production dependency audit reported zero known vulnerabilities at check time. A hosted build will have its own revision and checksum. This remains a contest preview with [open human validation](comprehension.md).
+
+## P1 · Safety-hardened local preview
+
+[Application and test revision 2232fa1](https://github.com/ProBzPlayz/Pause/commit/2232fa1) · Local ZIP `Pause-2232fa1-preview.zip` · 34,729,622 bytes · SHA-256 `e41383e7099445b5615c52c4ae3386669986c517a1967443546a9d7384f8c615`.
+
+The separately extracted preview passed the [Chrome checks](phase-one-verification.txt). Use Node 24 and the [preview instructions](../README.md#run-the-preview). No keys are required. Compare the requests in the [judge guide](judge-guide.md) with the [missing-model view](screenshots/phase-one.png). The GitHub Actions artifact is a separate build with its own revision and checksum.

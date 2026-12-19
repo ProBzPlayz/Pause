@@ -75,7 +75,7 @@ On the new-number example, the browser required the literal “new number” and
 
 2026-12-19 · Safety hardening · [Session](codex-sessions.md#p1) · [Model record](model-usage-log.md#p1)
 
-At 9b26ed0 exploratory synthetic messages exposed ambiguous language and missed requests. Before editing application code, Codex encoded a [43-check regression suite](../tests/phase-one.mjs). The initial run passed 14 checks and failed 29. Of 22 targeted requests, 18 missed a state or an evidence requirement. Seven of 16 controls were escalated and all four formatting-only inputs received a result. The remaining check covers unchanged reports on straightforward inputs. Reproduce with `node --test tests/phase-one.mjs` at the test-only revision. These are intentionally difficult examples selected after probing the app. They cannot estimate product accuracy.
+At 9b26ed0 exploratory synthetic messages exposed ambiguous language and missed requests. Before editing application code, Codex encoded a [43-check regression suite](../tests/phase-one.mjs). The initial run passed 14 checks and failed 29. Of 22 targeted requests, 18 missed a state or an evidence requirement. Seven of 16 controls were escalated and all four formatting-only inputs received a result. The remaining check covers unchanged reports on straightforward inputs. Reproduce with `node --test tests/phase-one.mjs` at the [test-only revision](https://github.com/ProBzPlayz/Pause/commit/70897fb). These are intentionally difficult examples selected after probing the app. They cannot estimate product accuracy.
 
 ### P1 input follow-up
 
@@ -86,3 +86,11 @@ After revision, `npm test` passed 199 Node checks at this stage. The real local 
 ### P1 cloud boundary
 
 Before the server repair, the earlier 18 provider tests passed and all 12 additional [provider tests](../tests/provider.mjs) failed. They covered duplicate keys, a host or port mismatch, conflicting metadata, wrong content type, unexpected role or refusal, prior cancellation and a provider that never finished connecting or reading. All 30 passed after the repair. Four [reader tests](../tests/bounded-json.mjs) check escaped text, byte boundaries, malformed encoding and cancellation. The simulated provider is an injected function. No paid call was made.
+
+### P1 final verification
+
+[Selected local output](phase-one-verification.txt) · [Browser assertions](../scripts/browser.mjs) · [Fallback screenshot](screenshots/phase-one.png)
+
+At 2232fa1 all 216 Node checks passed. One test within that count inserted each of eight formatting marks at every internal position of the first cue in six requests, for pasted messages and reviewed OCR text. All 560 variants remained high risk with literal evidence, limitations and guidance. These are generated variations of six synthetic messages, not independent messages.
+
+Both production Next and the packaged server passed Chrome checks. The tests compare a report before and after a simulated model 404, disable connectivity, evaluate fresh input and check that page exit clears the view. A redirect, duplicate fields, oversized body and incorrect media type were rejected without changing the measured Core fields. Real local inference was exercised separately from simulated provider responses. A production dependency audit reported zero known vulnerabilities at check time. The five-person comprehension exercise, manual assistive technology assessment and live cloud trial remain open.

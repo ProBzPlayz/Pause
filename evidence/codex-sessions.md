@@ -62,3 +62,5 @@ L07 continuation · Codex added the constrained encoder and browser worker, hard
 2026-12-19 · [Model record](model-usage-log.md#p1) · [Safety tests](05-test.md#p1)
 
 The owner asked for autonomous safety hardening with Pause Core intact. Codex reviewed the contract, inspected local and cloud validation and ran synthetic probes on 9b26ed0. The first change records safety expectations before repairs. Preserve the deterministic decision engine in lib/core.ts. Test the public review path for both message and corrected screenshot text.
+
+P1 continuation · Codex investigated missed demands, misclassified warnings and conflicting evidence. The initial fix still quoted a credential from an earlier warning. Follow-up fixtures motivated additional checks for which secret was being requested. Codex also tested an adapter that ignored cancellation and one that stalled mid-body, then bounded both waits. See [implementation revisions](04-build.md#p1--hardening-changes) and [known limitations](06-review.md#p1--safety-hardening).

@@ -71,3 +71,5 @@ Codex (GPT-6 per agent instructions) reviewed privacy, evidence and failure boun
 2026-12-19 · [Session](codex-sessions.md#p1)
 
 Codex (GPT-6 per agent instructions) used for safety review, implementation and test design. The exact effort selector and token usage were not observable. The owner's earlier Extra High setting was self-reported. No claim of per-task selector changes. Focus reasoning on preserving evidence and distinguishing dangerous requests from warnings. Use deterministic tests for comparisons, formatting and packaging. Keep product inference separate from these engineering decisions.
+
+P1 outcome · Used human-readable policy expectations as assertions and generated formatting variants programmatically. No model judged its own output. Reran the previously pinned MiniLM encoder on the synthetic comparison suite and in Chrome. Kept its weights and numeric thresholds unchanged. The cloud response tests used fixtures. The most consequential decisions were the boundary between negation and a new request and how to preserve Core through a partial response. [Observed results](05-test.md#p1).

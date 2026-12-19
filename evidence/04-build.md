@@ -46,3 +46,14 @@ High-risk results now include a plain-language reason immediately above the high
 The [development cases](https://github.com/ProBzPlayz/Pause/commit/c793230) preceded this implementation. [Build preparation](../scripts/prepare-model.mjs) checks a pinned model revision, prepares 48 reference vectors and bundles the [worker](../lib/semantic.worker.ts). The [encoder](../lib/encoder.ts) returns a normalized 384-dimensional vector per passage. [Selection](../lib/patterns.ts) checks the full numeric matrix, ranks category maxima including ordinary examples, requires a literal cue and checks context. Its only possible contribution is one reviewed interpretation, an alternative and an independent verification question.
 
 The first Node comparison found 8 of 12 target patterns. We retained the 0.55 similarity floor and 0.055 separation from the next group. These are heuristic review thresholds, never probabilities of fraud. See [test observations](05-test.md), [session](codex-sessions.md#l07) and [model log](model-usage-log.md#l07).
+
+## P1 · Hardening changes
+
+| Revision | What to inspect |
+| --- | --- |
+| [70897fb](https://github.com/ProBzPlayz/Pause/commit/70897fb) | Initial safety expectations before code changes. |
+| [b096770](https://github.com/ProBzPlayz/Pause/commit/b096770) | [Deterministic input preparation](../lib/review-input.ts), original wording, local model vetoes and follow-up fixtures. |
+| [8e76928](https://github.com/ProBzPlayz/Pause/commit/8e76928) | [Bounded JSON handling](../lib/bounded-json.ts), destination checks and cancellation across the optional cloud path. |
+| [2232fa1](https://github.com/ProBzPlayz/Pause/commit/2232fa1) | [Browser checks](../scripts/browser.mjs) and the expanded [formatting sweep](../tests/phase-one.mjs). |
+
+`git diff --exit-code 9b26ed0 2232fa1 -- lib/core.ts` returned no differences. Decisions can still change for individual messages because preparation recognizes additional wording and distinguishes some benign uses before calling Core. No model can select a risk state. See the [design](03-design.md#p1--preserve-the-source-of-each-observation).

@@ -47,6 +47,7 @@ The release includes the [MiniLM model and tokenizer](https://huggingface.co/sen
 | Component | Responsibility |
 | --- | --- |
 | [Input](app/Input.tsx) | Up to 10,000 characters or a single PNG/JPEG up to 5 MiB and 12 MP. English OCR runs locally. Review and correct the extracted text. |
+| [Input preparation](lib/review-input.ts) | Match selected English wording and unusual formatting while keeping excerpts grounded in the submitted text. |
 | [Pause Core](lib/core.ts) | Deterministic pattern matching, grounded excerpts, risk state, limits and next action. Submitted links are never fetched. |
 | [Validation](lib/safety.ts) | Check the local report and allow only approved additions tied to existing evidence. |
 | [On-device AI](app/SecondLook.tsx) | With consent, compare short English passages against examples of seven patterns and ordinary messages. Return at most one interpretation. No cloud account required. |
@@ -66,6 +67,8 @@ The separate cloud provider is off by default. For a private local trial, review
 After one-time consent the browser submits category codes. OpenAI receives predefined wording choices, which can reveal the topic. If the request times out or fails validation the original Core guidance stays visible. Live provider behavior is unverified. The cooldown and attempt cap are process-local. Do not expose paid processing publicly.
 
 ## Verify and contribute
+
+See the [safety review](evidence/06-review.md#p1--safety-hardening) and [missing-model example](evidence/screenshots/phase-one.png). Test “Read the verification code back to me” against “You should not share your verification code.” Only the first asks for a private sign-in detail.
 
 Run `npm test` for the synthetic checks. With Google Chrome installed, `npm run verify` also type-checks, builds, runs real local inference, packages and runs both browser targets. After a build, use `npm run evaluate` to reproduce the synthetic comparison counts. Run `npm run pack` after a production build to regenerate the portable folder named in `dist/latest.txt`. The packer reads Git HEAD for traceability. In a source archive without Git, set `PAUSE_REVISION` to the source commit hash.
 
