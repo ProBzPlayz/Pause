@@ -172,3 +172,9 @@ Prefer a quiet editorial page. Exclude dashboard tiles, decorative gradients, ri
 ## R05 — Review adjustments
 
 The owner approved MIT attribution to Pause contributors and publication of verified commits. Carry the local-first flow into a loopback release. Do not require an AI account to run the demo. Show separate excerpts for urgency and secrecy and explain requests for remote access and attachments. These decisions follow the updated brief and the FTC guidance on [phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams) and [tech support scams](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams). Keep evidence excerpts local and use category-only requests for the optional explanation.
+
+## L07 · A second look on the device
+
+The previous online feature could select sentence endings only for categories already detected by Core. A message with an unfamiliar number and a broken-phone story could receive only a context observation. Add a separate, opt-in English semantic comparison after the complete local report. Keep Core's policy, source, original evidence and actions unchanged. Do not put model text, URLs, credentials or input in the explanation channel.
+
+Before implementing the retriever, record a [development set](../tests/pattern-cases.mjs) with 12 intended patterns and 12 abstentions. Check the local model against common benign lookalikes, explicit warnings and negated requests. Count misses and unsupported matches separately. Treat the examples as calibration aids, not an accuracy claim. The decision to ship requires real local inference in both browser targets, no external calls from the feature and an intact Core snapshot on failure.

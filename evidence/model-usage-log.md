@@ -55,3 +55,9 @@ Codex (GPT-6 per session instructions) drafted counterexamples and reviewed the 
 | Keep the decision rationale in Core | A model-generated rationale could contradict the risk floor or disappear during an outage. The same client-rendered explanation remains through provider errors. | [Core](../lib/core.ts) and [report](../app/page.tsx) |
 
 The December 19 continuation used the same disclosed agent identity. No product API calls or per-step selector changes were required or observed.
+
+## L07
+
+2026-12-19 · [Session](codex-sessions.md#l07)
+
+Codex (GPT-6 per agent instructions) reviewed privacy, evidence and failure boundaries. Exact selector, per-step effort and token usage remain unverified. The owner previously reported Extra High. Keep the engineering model separate from the product model. For the latter, use a pinned quantized MiniLM encoder for English sentence similarity only. A constrained, local comparison can work without credentials. Free-form advice would be harder to verify. Use Node and browser tests for repeatable checks without model-as-judge grading.
