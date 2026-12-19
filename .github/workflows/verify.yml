@@ -20,6 +20,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       PAUSE_AI: disabled
+      DEMO_FRAMES: 'yes'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,6 +35,8 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Verify Core, local model, browser, OCR and packaged fallback
         run: npm run verify
+      - name: Verify the replay and render the offline walkthrough
+        run: node scripts/demo.mjs
       - name: Archive the exact tested package
         shell: bash
         run: |
@@ -49,5 +52,6 @@ jobs:
           path: |
             dist/Pause-preview.zip
             dist/Pause-preview.zip.sha256
+            dist/demo/Pause-demo.html
           if-no-files-found: error
           retention-days: 14
