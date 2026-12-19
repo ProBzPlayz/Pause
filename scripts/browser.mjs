@@ -262,13 +262,28 @@ try {
   assert.ok(!stores.includes(fixture));
   assert.deepEqual(external, []);
   console.log("PASS six local sessions, share preview and inert URLs");
+  // Only capture these fixed synthetic scenes on an explicit rehearsal run.
+  const frame = async (name, selector) => {
+    if (process.env.DEMO_FRAMES !== "yes") return;
+    mkdirSync("dist/demo", { recursive: true });
+    await width(1280);
+    const options = {
+      path: "dist/demo/" + name + ".png",
+      animations: "disabled",
+    };
+    if (selector) await p.locator(selector).screenshot(options);
+    else await p.screenshot({ ...options, fullPage: true });
+  };
   const snapshot = () =>
     p.locator("h1,.intro,.step,.why,.finding,.limit").allInnerTexts();
   assert.ok(!requests.some(([url]) => url.includes("/semantic/")));
   await click("New number");
+  const original = await p.inputValue("#message");
+  await frame("message");
   await check();
   await risk("Needs verification");
   const baseline = await snapshot();
+  await frame("core");
   const compare = () => click("Look for patterns");
   await compare();
   const outcome = p.locator(".second .question");
@@ -287,6 +302,9 @@ try {
   await accessibility();
   await p.getByText("Another possibility").waitFor();
   await p.getByText("Ask yourself").waitFor();
+  await width(1360);
+  await frame("match", ".second");
+  await frame("guidance", ".overview");
   await width(1360);
   await capture("local-ai");
   await width(390);
@@ -361,6 +379,18 @@ try {
     missingModel++;
     return route.fulfill({ status: 404, body: "missing" });
   });
+  await click("New number");
+  assert.equal(await p.inputValue("#message"), original);
+  await check();
+  assert.deepEqual(await snapshot(), baseline);
+  await compare();
+  await failed();
+  assert.equal(missingModel, 1);
+  assert.deepEqual(await snapshot(), baseline);
+  assert.equal(await p.locator(".second mark,.second .question").count(), 0);
+  await frame("failure", ".second");
+  await frame("unchanged", ".overview");
+  await reset();
   await fill("Read the verification code back to me.");
   await check();
   await risk("High risk");
@@ -368,7 +398,7 @@ try {
   assert.match(noModel.join(" "), /verification code/i);
   await compare();
   await failed();
-  assert.equal(missingModel, 1);
+  assert.equal(missingModel, 2);
   assert.deepEqual(await snapshot(), noModel);
   if (process.env.PHASE_CAPTURE === "yes")
     await p.screenshot({
@@ -378,6 +408,25 @@ try {
   await reset();
   await p.context().unroute("**/semantic/*.onnx");
   await p.context().setOffline(true);
+  await click("Delivery text");
+  await frame("delivery");
+  await check();
+  await risk("High risk");
+  assert.match(await p.innerText(".why"), /paying/);
+  await frame("offline");
+  await share();
+  assert.doesNotMatch(await p.innerText(".preview"), /parcel|10 minutes/i);
+  await frame("share", ".reportActions");
+  await reset();
+  await fill("If anyone asks you to send a login code, report it.");
+  await check();
+  await risk("High risk");
+  assert.match(await p.innerText(".intro"), /warning you/);
+  assert.match(await p.innerText(".limit"), /warning about a request/);
+  await reset();
+  console.log(
+    "PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning",
+  );
   await fill("Send me 2 photos today. Please pay attention now.");
   await check();
   await risk("Needs verification");
