@@ -7,6 +7,7 @@ import Icon from "./Icon";
 import Share from "./Share";
 import Input from "./Input";
 import { review, enrich } from "../lib/safety.ts";
+import { visible } from "../lib/review-input.ts";
 import { choices } from "../lib/options.ts";
 export default function Home() {
   const [report, show] = useState<ReturnType<typeof enrich> | null>(null);
@@ -178,10 +179,10 @@ export default function Home() {
                 <div>
                   {contextOnly ? (
                     <small>
-                      Text sample · <bdi>“{e.excerpt}”</bdi>
+                      Text sample · <bdi>“{visible(e.excerpt)}”</bdi>
                     </small>
                   ) : (
-                    <mark dir="auto">“{e.excerpt}”</mark>
+                    <mark dir="auto">“{visible(e.excerpt)}”</mark>
                   )}
                   <p>{e.explanation}</p>
                 </div>

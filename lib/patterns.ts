@@ -196,6 +196,25 @@ function contextSupports(id: string, text: string) {
     )
   )
     return false;
+  if (
+    id === "credential" &&
+    /\b(?:(?:meeting|event|conference|classroom) code|(?:map|location) pin|(?:i|we)(?: will|['’]ll) send)\b/i.test(
+      text,
+    )
+  )
+    return false;
+  if (
+    id === "urgency" &&
+    /\b(?:pay attention|pay respects|no need to|paid in full)\b/i.test(text)
+  )
+    return false;
+  if (
+    id === "isolation" &&
+    /\b(?:(?:do not|don['’]t) keep|tell (?:anyone|nobody|no one) (?:your|the) (?:pin|password|code|passcode|otp|security code))\b/i.test(
+      text,
+    )
+  )
+    return false;
   switch (id) {
     case "credential":
       return (

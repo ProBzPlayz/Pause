@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { category, validate } from "./options.ts";
-import { assess, type Report } from "./core.ts";
+import type { Report } from "./core.ts";
+import { reviewInput } from "./review-input.ts";
 const text = z.string().trim().min(1);
 const schema = z.strictObject({
   version: z.literal(1),
@@ -19,7 +20,7 @@ export function checked(input: string, type: Report["inputType"]) {
   return review(input, type).report;
 }
 export function review(input: string, type: Report["inputType"]) {
-  const { report: r, why } = assess(input, type);
+  const { report: r, why } = reviewInput(input, type);
   schema.parse(r);
   if (r.evidence.some((e) => !input.includes(e.excerpt)))
     throw Error("Cannot ground evidence.");

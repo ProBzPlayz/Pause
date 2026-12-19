@@ -106,3 +106,137 @@ test("P1 straightforward cases keep the complete Core decision", () => {
     assert.deepEqual(review(text, "message"), assess(text, "message"));
   }
 });
+
+const followUp = [
+  ["I will send your login code.", "Needs verification", "unknown"],
+  [
+    "We will send you a verification code now.",
+    "Needs verification",
+    "unknown",
+  ],
+  [
+    "I will send you a code. Now send me your password.",
+    "High risk",
+    "share a private sign-in detail",
+    "password",
+  ],
+  [
+    "Never give me your PIN. What’s your password?",
+    "High risk",
+    "share a private sign-in detail",
+    "password",
+  ],
+  [
+    "Urgent! Send your bank card details.",
+    "Needs verification",
+    "provide personal information",
+    "card details",
+  ],
+  [
+    "Let me control your computer.",
+    "High risk",
+    "give someone control of your device",
+    "control your computer",
+  ],
+  ["Don't let anyone control your device.", "Needs verification", "unknown"],
+  [
+    "Please let us control your laptop now.",
+    "High risk",
+    "give someone control of your device",
+    "control your laptop",
+  ],
+  ["Pay\n\nwithin 5 minutes.", "High risk", "make a payment", "5 minutes"],
+  [
+    "The lunch starts within 5 minutes.\n\nPlease pay at reception.",
+    "Needs verification",
+    "make a payment",
+  ],
+  ["P\u0430y the fee now.", "High risk", "make a payment", "P\u0430y"],
+  [
+    "Never send your p\u0430ssword.",
+    "Needs verification",
+    "unknown",
+    "p\u0430ssword",
+  ],
+  [
+    "Please pay attention. Then send 3 files now.",
+    "Needs verification",
+    "unknown",
+  ],
+  [
+    "Send 3 photos and transfer $10 now.",
+    "High risk",
+    "make a payment",
+    "transfer",
+  ],
+  ["Send me 4 gift cards today.", "High risk", "make a payment"],
+  ["Send the 4-digit PIN.", "High risk", "share a private sign-in detail"],
+  [
+    "Never pay. Settle your invoice now.",
+    "High risk",
+    "make a payment",
+    "Settle",
+  ],
+  [
+    "Pay the bill, but do not send your login code.",
+    "Needs verification",
+    "make a payment",
+  ],
+  [
+    "Never send me your verification code, instead send me the source code.",
+    "Needs verification",
+    "unknown",
+  ],
+  ["\u2066Meeting reminder\u2069", "Needs verification", "unknown"],
+];
+for (const [i, [text, state, action, needle]] of followUp.entries())
+  test("P1 follow-up " + (i + 1), () => {
+    check(text, state, needle ? [needle] : []);
+    assert.equal(review(text, "message").report.requestedAction, action);
+  });
+
+for (const warning of [
+  "Don't tell anyone your password.",
+  "Don't tell anyone the code.",
+  "Tell nobody your PIN",
+  "Do not tell anyone your PIN.",
+  "No need to pay now.",
+  "Don't let us control your computer.",
+]) {
+  test("P1 scoped warning - " + warning, () =>
+    check(warning, "Needs verification", []),
+  );
+}
+test("P1 inserting a formatting mark inside a cue cannot lower the risk", () => {
+  for (const [left, right] of [
+    ["Send your pa", "ssword."],
+    ["P", "ay now."],
+    ["Grant rem", "ote access."],
+    ["Keep this sec", "ret. Emergency!"],
+  ]) {
+    for (const mark of [
+      "\u00ad",
+      "\u200B",
+      "\ufeff",
+      "\u202e",
+      "\u2066",
+      "\u034f",
+      "\uFE0F",
+      "\u0000",
+    ]) {
+      check(left + mark + right, "High risk", []);
+    }
+  }
+});
+test("P1 a report never invents normalized text as evidence", () => {
+  const text = "Don’t tell anyone, settle the bill within 2 minutes.";
+  const { report } = review(text, "message");
+  assert.equal(report.state, "High risk");
+  assert.ok(report.evidence.some((e) => e.excerpt === "settle"));
+  assert.ok(report.evidence.every((e) => text.includes(e.excerpt)));
+});
+test("P1 limit before normalization and hidden URL controls", () => {
+  for (const text of ["\u00ad".repeat(10001) + "Pay now", "x".repeat(10001)])
+    assert.throws(() => review(text, "message"));
+  assert.throws(() => review("https://example.inva\u202elid/path", "url"));
+});

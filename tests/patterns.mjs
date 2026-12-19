@@ -96,3 +96,14 @@ test("Select a single strongest grounded candidate across segments", () => {
   assert.equal(answer.index, 1);
   assert.equal(answer.excerpt, "password");
 });
+test("P1 strong scores cannot override protective wording", () => {
+  for (const [id, input] of [
+    ["credential", "We'll send you a code."],
+    ["credential", "Share the meeting code."],
+    ["isolation", "Don't tell anyone your password."],
+    ["isolation", "Don't keep this a secret."],
+    ["urgency", "Please pay attention now."],
+  ]) {
+    assert.equal(selectPattern(passages(input).rows, [ratings(id)]), null);
+  }
+});

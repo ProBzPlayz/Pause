@@ -76,3 +76,9 @@ On the new-number example, the browser required the literal “new number” and
 2026-12-19 · Safety hardening · [Session](codex-sessions.md#p1) · [Model record](model-usage-log.md#p1)
 
 At 9b26ed0 exploratory synthetic messages exposed ambiguous language and missed requests. Before editing application code, Codex encoded a [43-check regression suite](../tests/phase-one.mjs). The initial run passed 14 checks and failed 29. Of 22 targeted requests, 18 missed a state or an evidence requirement. Seven of 16 controls were escalated and all four formatting-only inputs received a result. The remaining check covers unchanged reports on straightforward inputs. Reproduce with `node --test tests/phase-one.mjs` at the test-only revision. These are intentionally difficult examples selected after probing the app. They cannot estimate product accuracy.
+
+### P1 input follow-up
+
+The first repair passed 41/43. In the two remaining cases Core noticed the demand but the quoted credential came from an earlier warning. The next 20 cases passed 9/20 initially. Examples exposed a misread incoming-code notice, missing remote-control wording and a misleading quote when a denied payment preceded a demand to settle an invoice. Additional checks exercise secrecy versus advice to keep a password private, inserted formatting marks, visibility and length boundaries and local AI suggestions on warnings.
+
+After revision, `npm test` passed 199 Node checks at this stage. The real local model evaluation still matched 8/12 development targets, 6/7 follow-up targets and the demo case, with zero wrong suggestions on these known sets. In the follow-up set four requests now have an unknown Core action, down from five because the wording around settling a bill is recognized. Local comparison added the expected pattern on three of those four. This is an input handling change, not model training.
