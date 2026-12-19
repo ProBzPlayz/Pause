@@ -105,3 +105,22 @@ At 527594c, `npm run verify` passed all 216 Node checks, route generation, TypeS
 - Sent a synthetic PNG via a browser paste event and the file picker. Confirmed extracted words with real local OCR. Tested cancellation and invalid images.
 - Ran the actual on-device model. Checked cue, alternative heading and verification question. Compared Core report fields during failure and cancellation. Verified that the consent panel shows reviewed wording, simulated a valid cloud response, focused the added note and checked its omission from the share preview.
 - Automated axe checks for the selected WCAG 2.0 and 2.1 A and AA rules reported no violations on tested states. These checks cover selected browser views. [Remaining validation](06-review.md#p2).
+
+## P3
+
+2026-12-19 · [Selected output](phase-three-verification.txt) · [Cases](../tests/pattern-cases.mjs) · [Evaluation](../scripts/evaluate.mjs) · [Model record](model-usage-log.md#p3)
+
+**Can the local model add a reason to check without turning protective advice into a new concern?** Wrote seven pairs before running them, one per pattern. Each pairs a possible request with a related message where the model should stay quiet. Two of nine focused unit checks failed before the fix. The real encoder made three wrong suggestions on the seven new controls. These involved unchanged bank details, telling parents about secrecy and reporting a login-code request.
+
+| Synthetic set | Intended suggestions before → after | Correct abstentions before → after | Added context when Core action was unknown, final |
+| --- | --- | --- | --- |
+| Development | 8 → 12 of 12 | 12 → 12 of 12 | 10 of 10 |
+| Follow-up | 6 → 7 of 7 | 7 → 7 of 7 | 4 of 4 |
+| Seven new pairs | 6 → 6 of 7 | 4 → 7 of 7 | 4 of 5 |
+| Demo contrasts, separate | 1 → 1 of 1 | 2 → 2 of 2 | 1 of 1 |
+
+The first revision with 59 references suppressed a previously detected bank change and missed the equipment deposit. Two competing everyday examples were too similar to the targets. Revised these controls while retaining the unchanged-account and refund checks. Added a work-clothing deposit reference. The final 60-reference run still missed “We need a deposit for the uniform before you can start work.” The best score rounded to 0.549, below 0.55. Kept the threshold. The optional comparison abstained and Core still showed Needs verification.
+
+The same engineering session inspected and revised these cases. They are regression checks. They cannot establish accuracy on unseen messages. The three non-demo groups had 19 total targets with no action identified by Core, of which 18 gained the expected tentative interpretation. This measures an additional explanation only.
+
+**Replay.** At aa6fa06 all 218 Node checks passed. Chrome ran against production Next, the portable server and a separate ZIP extraction. The [browser sequence](../scripts/browser.mjs) compared the same input with MiniLM running and a simulated 404. Risk, summary, guidance, avoid list, evidence and limitations matched. The two guidance images had identical SHA-256 digests. The loaded page then checked a fresh delivery request offline. OCR, share omission, provider failure cases and axe checks also passed. The npm production audit reported zero known vulnerabilities at check time.

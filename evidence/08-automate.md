@@ -43,3 +43,11 @@ For P1, the existing `npm run verify` workflow now runs the additional [input](.
 ## P2
 
 [Browser revision 527594c](https://github.com/ProBzPlayz/Pause/commit/527594c) extends the existing `npm run verify` workflow. A regression in the measured desktop or mobile guidance order, modal accessibility, pasted image extraction or cloud note isolation now fails the same browser job that checks the fallback. Run with `CAPTURE=yes` in a local environment to refresh the synthetic examples. Review the images before staging. Ordinary [CI runs](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) leave them alone. [Local output](phase-two-verification.txt) is separate from hosted results.
+
+## P3
+
+[Workflow](../.github/workflows/verify.yml) · [Browser rehearsal](../scripts/browser.mjs) · [Renderer](../scripts/demo.mjs)
+
+Added regression minima per synthetic set and kept the zero-wrong-suggestion check. CI now captures the fixed demo scenes during verification, checks identical before/after guidance images, renders a script-free HTML walkthrough and checks widths down to 320 CSS pixels. Successful main builds attach `Pause-demo.html` alongside the preview ZIP and its checksum. CI does not need a paid model or video encoder.
+
+The [local checks](phase-three-verification.txt) also included the optional MP4 export using FFmpeg 7.1 outside the repository. The app and runtime dependency list did not change. Review the [hosted workflow](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) for the submitted revision.

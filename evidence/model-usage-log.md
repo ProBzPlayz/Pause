@@ -81,3 +81,18 @@ P1 outcome · Used human-readable policy expectations as assertions and generate
 Codex (GPT-6 per agent instructions) handled interface design, code, visual inspection and test planning. Focused review on keeping AI annotations out of Core decisions and shared text. Used automated layout checks, formatting and scripted scenarios for repetitive comparisons. The selected effort and token counts are unobserved. The owner's earlier Extra High setting was self-reported. No per-task model switching is claimed.
 
 Product inference is separate. The existing MiniLM model compares synthetic wording locally. The optional cloud path uses a disabled provider and intercepted test responses during verification. No live provider call is claimed.
+
+## P3
+
+2026-12-19 · [Session](codex-sessions.md#p3) · [Observed trials](05-test.md#p3)
+
+Codex (GPT-6 per agent instructions) performed the engineering review. Exact runtime effort, costs and token counts were unobserved. The owner previously reported Extra High. There is no verified selector change or separate judging model.
+
+| Decision | Why this allocation | Check |
+| --- | --- | --- |
+| Preserve the warning on a conditional sign-in request | A change to severity could hide a real demand following a warning. Focused reasoning on this boundary. | [Mixed demand and screenshot cases](../tests/patterns.mjs) |
+| Improve optional interpretations | Compared the same inputs at 48, 59 and 60 references with one unchanged MiniLM encoder. Kept thresholds fixed. | [Failure and regression record](phase-three-verification.txt) |
+| Verify the story in the demo | Used deterministic field comparisons, image digests and decoded frames for repeatable judgments. Codex reviewed visible wording and captures. | [Renderer](../scripts/demo.mjs) |
+| Package and publish | Used scripts for formatting, tests, archiving and checksum generation. | [Release record](07-ship.md#p3) |
+
+No paid cloud inference was used. The product model scored similarity only. It did not grade the project or decide the expected test labels.

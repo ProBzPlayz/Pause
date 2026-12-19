@@ -1,0 +1,80 @@
+P3 local checks on 2026-12-19, Windows, Node v24.18.0, installed Chrome, provider disabled
+Test-only revision 3793ed1, before repair
+✖ P3 cautions and completed transactions veto even a confident comparison (2.1471ms)
+✖ P3 a warning about someone asking for a secret keeps the risk floor and discloses ambiguity (3.4198ms)
+ℹ tests 9
+ℹ pass 7
+ℹ fail 2
+Initial 48 references
+development { correct: 8, missed: 4, wrong: 0, quiet: 12, unclear: 10, added: 6 }
+challenge { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 4, added: 3 }
+paired { correct: 6, missed: 1, wrong: 3, quiet: 4, unclear: 5, added: 4 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+Intermediate 59 references
+development { correct: 10, missed: 2, wrong: 0, quiet: 12, unclear: 10, added: 8 }
+challenge { correct: 7, missed: 0, wrong: 0, quiet: 7, unclear: 4, added: 4 }
+paired { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 5, added: 4 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+Final 60 references
+development { correct: 12, missed: 0, wrong: 0, quiet: 12, unclear: 10, added: 10 }
+challenge { correct: 7, missed: 0, wrong: 0, quiet: 7, unclear: 4, added: 4 }
+paired { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 5, added: 4 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+Application and browser tests at aa6fa061fc923e8db57495bea1d060010dac0528 with DEMO_FRAMES=yes, npm run verify
+> pause-app@0.1.0 verify
+> pause-app@0.1.0 test
+ℹ tests 218
+ℹ pass 218
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+> pause-app@0.1.0 typecheck
+✓ Types generated successfully
+> pause-app@0.1.0 prebuild
+Prepared on-device model and 60 reviewed examples.
+> pause-app@0.1.0 build
+✓ Compiled successfully in 3.0s
+> pause-app@0.1.0 evaluate
+development { correct: 12, missed: 0, wrong: 0, quiet: 12, unclear: 10, added: 10 }
+challenge { correct: 7, missed: 0, wrong: 0, quiet: 7, unclear: 4, added: 4 }
+paired { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 5, added: 4 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+> pause-app@0.1.0 pack
+> pause-app@0.1.0 browser:next
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+> pause-app@0.1.0 browser
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+Extracted ZIP run with RELEASE_DIR and node scripts/browser.mjs
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS same message and identical Core fields with MiniLM and model 404, fresh offline payment, share and conditional warning
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+Renderer at a363318, node scripts/demo.mjs with FFmpeg 7.1
+PASS identical guidance captures and eight captioned scenes, desktop and mobile HTML
+PASS decoded 64s H.264 movie and compared all eight scenes with the originals
+SHA-256 of guidance image before and after simulated model outage
+6841889A87417CF60228298D35592A15D30A8AE171B82A4283B17FE0FB8D531E
+6841889A87417CF60228298D35592A15D30A8AE171B82A4283B17FE0FB8D531E

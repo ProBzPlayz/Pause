@@ -62,3 +62,19 @@ The client still sends only categories after consent. The request and provider r
 A reader could mistake a model similarity for a new risk decision. The comparison now labels a possible pattern and shows an alternative and a verification question together. The cloud control discloses its limited wording choices before consent. The accepted note is visually separate. It cannot change the shared summary. A short sample such as “Hi” is labeled as a sample when Core cannot identify a request. It is weak context, never proof of safety.
 
 Compared `lib/core.ts`, `lib/review-input.ts` and `lib/safety.ts` with fa287ca. All three are unchanged. Synthetic automation cannot establish that someone under pressure understands the distinction. Run the [comprehension exercise](comprehension.md), check physical phones, native clipboard behavior, Cmd+Enter and assistive technology manually. The cloud success case was simulated. No live provider or paid API validation is claimed.
+
+## P3
+
+[Contract](02-define.md#13-acceptance-criteria) · [Observed output](phase-three-verification.txt) · [Session](codex-sessions.md#p3)
+
+| Gate | Evidence and limits |
+| --- | --- |
+| A1 · response | [Contract fixtures](../tests/contract.mjs) and real local OCR exercised. Fixture transcriptions are distinct from image tests. |
+| A2 · fallback | [Same-input replay](05-test.md#p3), missing model, provider failure and rejection checks passed. Cloud replies were simulated or the provider was disabled. |
+| A3 · calibration | Automated escalation and contrast cases passed. A caution quoting a credential request can still receive High risk. The summary now acknowledges that it may be a warning. |
+| A4 · privacy | Six synthetic local sessions, inert links, share previews and intercepted requests checked. Live provider retention and the behavior of other apps remain unverified. |
+| A5 · comprehension | **Open.** No participant outcomes. Use the [consent protocol](comprehension.md). |
+| A6 · recovery | Browser checks covered unreadable input, image limits, corrections and cancellation. OCR can still misread words. |
+| A7 · repeatability | Deterministic and browser assertions passed. Physical phones and manual assistive technology review remain open. |
+
+The simulated failure removes only the model file. It does not show that the entire application can first load without a network, or that users will understand the recommendation. The reference bank remains small and English only. Keep the release labeled a contest preview.

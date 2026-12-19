@@ -70,3 +70,9 @@ P1 continuation · Codex investigated missed demands, misclassified warnings and
 2026-12-19 · [Model record](model-usage-log.md#p2) · [Design](03-design.md#p2) · [Implementation](04-build.md#p2) · [Checks](05-test.md#p2)
 
 The owner requested a responsive polish pass with clearer evidence and AI explanations. Codex inspected synthetic input and result screens at desktop, tablet and phone widths, drew a courier in SVG, split the report into source-specific sections and added regression coverage. A development render exposed a missing Icon import. The component now imports it explicitly. Inspection also prompted a separate line for the alternative interpretation and stronger placeholder contrast. The evaluation uses browser tests and synthetic examples. No user feedback is implied.
+
+## P3
+
+2026-12-19 · [Model record](model-usage-log.md#p3) · [Decision](03-design.md#p3) · [Build](04-build.md#p3) · [Tests](05-test.md#p3) · [Review](06-review.md#p3) · [Ship](07-ship.md#p3) · [Automate](08-automate.md#p3)
+
+The owner requested a contest critique, demo and high-impact improvements. Codex identified a gap between the same-input demonstration promised in Define and the earlier script that switched examples. It also investigated missed interpretations with paired synthetic messages. The first run exposed misleading suggestions on protective wording. Codex changed the comparison and limitation text, checked for regressions and preserved Core. The browser rehearsal now captures real inference and a controlled model failure on the same example. Visual inspection caught repeated video chapters missed by a simple duration check. Added decoded-frame comparisons to the export. The rubric critique is a self-review by the engineering agent. No external judging or participant results are claimed.

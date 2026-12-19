@@ -65,3 +65,11 @@ The first Node comparison found 8 of 12 target patterns. We retained the 0.55 si
 The [input form](../app/Input.tsx) accepts a pasted image in an empty field through the existing local image checks and OCR path. Ctrl or Cmd with Enter submits through the same form validation. The [courier](../app/Courier.tsx) is an original decorative SVG. The official mark remains in the header.
 
 The [page](../app/page.tsx) keeps the Core report separate from optional notes. The [evidence list](../app/Evidence.tsx) associates approved wording with a finding by validated index. [Cloud controls](../app/Cloud.tsx) disclose categories and possible wording and provide a way back to the notes. [Second look](../app/SecondLook.tsx) presents the matched cue and a question without taking a report as input. Only reviewed wording changed in the pattern library. Core, input normalization and safety validation are unchanged from fa287ca.
+
+## P3
+
+[New cases](https://github.com/ProBzPlayz/Pause/commit/3793ed1) → [repair](https://github.com/ProBzPlayz/Pause/commit/fe9f202) → [browser replay](https://github.com/ProBzPlayz/Pause/commit/aa6fa06) → [walkthrough](https://github.com/ProBzPlayz/Pause/commit/a363318)
+
+Added a [conditional wording check](../lib/conditional.ts) shared by the optional comparison and the report wrapper. The wrapper can append a limitation. The page adjusts the summary only for a single sign-in request so mixed requests remain visible. The risk decision, next step and avoid list stay with [Core](../lib/core.ts), unchanged from 685dce0.
+
+Expanded the reviewed reference bank from 48 to 60 entries. Added checks for completed payments, unchanged details, third-party numbers and protective language. Kept the model weights, similarity floor, competition margin and literal evidence requirement fixed. The [comparison results](05-test.md#p3) include the intermediate regression.

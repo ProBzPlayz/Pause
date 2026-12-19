@@ -47,3 +47,11 @@ The separately extracted preview passed the [Chrome checks](phase-one-verificati
 [Application and test revision 527594c](https://github.com/ProBzPlayz/Pause/commit/527594c) · Local ZIP `Pause-527594c-preview.zip` · 34,734,698 bytes · SHA-256 `89ce18b7e022d2f4e9158181c61586a32f767e6040e88d58573415b5e9ccd51a`.
 
 A fresh extraction passed the full [browser sequence](phase-two-verification.txt) on Windows with Node 24. The loopback preview served the home page with HTTP 200. Use the [packaged instructions](../README.md#run-the-preview). The [demo](demo-script.md) uses synthetic examples and the disabled cloud service. This local checksum is specific to this archive. Hosted builds have their own artifacts and checksums.
+
+## P3
+
+[App and tests aa6fa06](https://github.com/ProBzPlayz/Pause/commit/aa6fa06) · [Demo a363318](https://github.com/ProBzPlayz/Pause/commit/a363318) · [Reproduction steps](demo-script.md)
+
+Local `Pause-aa6fa06-preview.zip` contained 34,752,338 bytes. SHA-256 `c3c385a407fa405203fcc957f4065ffa9561db0356d51be46c979a4862c145a2`. The extracted preview passed [Chrome checks](phase-three-verification.txt) and served the home page over loopback. This digest applies only to the Windows archive. Hosted builds include their own revision and checksum.
+
+The [64-second video](pause-demo.mp4) uses edited still captures from the packaged app with synthetic input and written narration. A first encoding attempt repeated scenes when reviewed. Replaced the encoder and checked the final eight chapter midpoints against their source frames. Final MP4 SHA-256 `bda4a570980cbf5671f62f2a4cb88675ecdf0aaea61aec82d38e93d9cbdac0fa`. The [self-paced HTML](08-automate.md#p3) needs no server. Neither walkthrough accepts input. Use the runnable release for live checks.

@@ -198,3 +198,11 @@ The [report validator](../lib/safety.ts) requires every mapped excerpt to occur 
 Someone under pressure should be able to find a safe action before exploring any optional analysis. Place the risk and safest next step beside the evidence on wide screens. In a single column, keep them first in reading order. Use a word label alongside each color. Link each concern to a numbered category, a short quotation and its meaning. Where Core can only show a text sample, label it as a sample.
 
 Keep the three sources distinct. Core provides the report. On-device comparison offers a possible interpretation, a plausible alternative and a question the reader can ask independently. With consent, a cloud selection appears as a labeled addition beside the corresponding finding. It has no place in the shared summary. Show the category list, possible wording and retention warning before consent. See [desktop](screenshots/report.png) and [phone](screenshots/local-ai-mobile.png).
+
+## P3
+
+[Session](codex-sessions.md#p3) · [Trial](05-test.md#p3)
+
+The demo should make a claim that a reviewer can disprove. Replay one unchanged message, vary model availability and compare the visible report. Then take the loaded page offline and evaluate a different input to rule out simply redisplaying the last answer. Keep outage simulation inside Playwright. No switch in the product can force a result.
+
+A conditional warning can contain the words of a risky demand. Preserve the deterministic risk floor and avoidance guidance. Explain the ambiguity when sign-in details are mentioned and suppress a misleading optional comparison on recognized conditional passages.

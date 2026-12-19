@@ -4,15 +4,25 @@
 
 [![Verify Pause](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml/badge.svg)](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml)
 
-[Five-minute judge guide](evidence/judge-guide.md) · [Run the preview](#run-the-preview) · [Demo script](evidence/demo-script.md) · [Evidence Pack](evidence/README.md) · [Safety contract](evidence/02-define.md) · [MIT](LICENSE)
+[Watch the 64-second demo](evidence/pause-demo.mp4) · [Five-minute judge guide](evidence/judge-guide.md) · [Run the preview](#run-the-preview) · [Demo script](evidence/demo-script.md) · [Evidence Pack](evidence/README.md) · [Safety contract](evidence/02-define.md) · [MIT](LICENSE)
 
 ![Pause input screen with the message box and synthetic examples](evidence/screenshots/input.png)
+
+## What happens when AI fails?
+
+**One synthetic message, two runs.** “Hi Mum, my phone is broken so please save this new number instead.” Core recommends a check through a saved contact. The local model can add a reason to question the change. We replayed the same message with the model file returning a simulated 404.
+
+| [On-device comparison available](evidence/screenshots/replay-match.png) | [Model file unavailable](evidence/screenshots/replay-failure.png) |
+| --- | --- |
+| ![MiniLM suggests a possible contact change and a question to ask](evidence/screenshots/replay-match.png) | ![The comparison stops and Core remains available](evidence/screenshots/replay-failure.png) |
+
+The [browser checks](scripts/browser.mjs) compared risk, summary, evidence, limitations and guidance. All stayed identical. A new offline payment request still produced a warning. See the [test record and remaining miss](evidence/05-test.md#p3).
 
 ## Run the preview
 
 The contest build is an English-language preview for one person on a local machine. Use **Node.js 24** and a current browser. No API key is needed.
 
-**From the packaged release**, extract the whole folder, run `node start.mjs` inside it and open [127.0.0.1:3434](http://127.0.0.1:3434). No package installation is required. Stop with Ctrl+C. The [verification workflow](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) is configured to attach a preview ZIP and checksum to successful main builds.
+**From the packaged release**, extract the whole folder, run `node start.mjs` inside it and open [127.0.0.1:3434](http://127.0.0.1:3434). No package installation is required. Stop with Ctrl+C. The [verification workflow](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) is configured to attach a preview ZIP, checksum and offline HTML walkthrough to successful main builds.
 
 **From source**, install from the lockfile and start the local development server.
 

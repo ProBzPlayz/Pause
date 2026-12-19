@@ -2,6 +2,8 @@
 
 **Decision to examine** — Can someone still see what to avoid, why and how to verify independently when the explanation service fails?
 
+**Start with the [64-second captioned walkthrough](pause-demo.mp4)**. At 24 seconds, the same input is replayed with the local model file missing. At 32 seconds, a new payment message is checked with the loaded page offline. The [transcript](demo-script.md) includes reproduction steps.
+
 ## 1. Run the contrast test
 
 Start with **New number** → **Check message** → **Look for patterns**. Compare the [local result](screenshots/local-ai.png) to “Hi Mum, my new phone has a much better camera.” In the first case the model adds a contact-change hypothesis. In the second, a competing everyday example wins. The risk state comes from Core in both cases. No API key is involved. Check the [misses and false suggestions](05-test.md#l07) before interpreting the numbers.
@@ -53,6 +55,10 @@ Check **Delivery text**. Find the safest next step beside the [desktop evidence]
 
 Expand **Optional cloud explanation** → **Review the wording options** to see the possible additions before deciding whether to send any categories. The [browser checks](05-test.md#p2) simulate an accepted reply and check that the added wording is separate and excluded from sharing.
 
-## 5. Check the limits
+## 5. Inspect a repair
+
+“If anyone asks you to send a login code, report it.” The [first run](phase-three-verification.txt) included a misleading local comparison on this protective example. Compare the [tests first](https://github.com/ProBzPlayz/Pause/commit/3793ed1) with the [repair](https://github.com/ProBzPlayz/Pause/commit/fe9f202). The local comparison now abstains. Core still flags the embedded action as high risk, and the report explains the ambiguity. See the [remaining miss](05-test.md#p3) and [release gate status](06-review.md#p3).
+
+## 6. Check the limits
 
 The same engineering agent performed this critique. No independent human evaluation is claimed. The five-person [comprehension exercise](comprehension.md), live provider trial and manual assistive technology review remain open. No paid model was exercised during the judge probe. See the [known risks](06-review.md).
