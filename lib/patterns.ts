@@ -5,8 +5,8 @@ export const patterns = [
     name: "A request to change contact details",
     cue: /\b(?:new|replacement|temporary|different|this|other) (?:mobile |phone |cell )?(?:number|phone|sim)\b|\b(?:broke|lost|dropped|damaged) (?:my |the )?(?:phone|mobile|handset)\b/i,
     meaning:
-      "A change of contact can move the conversation away from the number you already trust.",
-    alternative: "A real friend or relative could also have replaced a phone.",
+      "If you switch to the new number, you may be talking to someone else.",
+    alternative: "A friend or relative may have replaced a phone.",
     question:
       "Can the person confirm the change through a contact you saved earlier?",
     examples: [
@@ -41,7 +41,7 @@ export const patterns = [
     alternative:
       "Some services have published costs. A fee alone cannot establish whether an offer is genuine.",
     question:
-      "Is the promised benefit and its cost documented by an independent source?",
+      "Can you verify both the offer and the fee through an independent source?",
     examples: [
       "To start this job you must first pay for your work equipment.",
       "We can release your winnings once you cover the processing fee.",

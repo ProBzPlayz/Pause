@@ -1,4 +1,5 @@
 "use client";
+import Icon from "./Icon";
 import { useEffect, useRef, useState } from "react";
 import {
   selectPattern,
@@ -60,28 +61,40 @@ export default function SecondLook({ material }: { material: Material }) {
   }
   const match = typeof stage === "object" ? stage : null;
   return (
-    <section className="second" aria-labelledby="second-title">
-      <div className="eyebrow">On-device AI</div>
-      <h2 id="second-title">
-        {match ? "A possible pattern" : "Take a second look"}
-      </h2>
-      <div role="status" aria-atomic="true">
+    <section
+      className={"second" + (match ? " matched" : "")}
+      aria-labelledby="second-title"
+    >
+      <div className="eyebrow">
+        <Icon name="search" />
+        On-device AI{match ? " · Possible pattern" : ""}
+      </div>
+      <h2 id="second-title">{match ? match.name : "Take a second look"}</h2>
+      <div
+        className={stage === "working" ? "busy" : undefined}
+        role="status"
+        aria-atomic="true"
+      >
         {match ? (
           <>
-            <h3>{match.name}</h3>
             <p>
               Passage {match.index + 1} ·{" "}
               <mark dir="auto">“{match.excerpt}”</mark>
             </p>
-            <p>
-              {match.meaning} {match.alternative}
+            <p>{match.meaning}</p>
+            <p className="alternative">
+              <strong>Another possibility</strong>
+              {match.alternative}
             </p>
-            <p className="question">{match.question}</p>
+            <p className="question">
+              <strong>Ask yourself</strong>
+              {match.question}
+            </p>
           </>
         ) : stage === "quiet" ? (
           <p>
-            No clear match among seven patterns. A missed pattern is possible.
-            Keep following the safety guidance above.
+            No clear match among seven patterns. The comparison can miss signs
+            of risk. Follow the safety guidance above.
           </p>
         ) : stage === "working" ? (
           <p>Comparing wording on this device…</p>
@@ -99,24 +112,28 @@ export default function SecondLook({ material }: { material: Material }) {
           </p>
         )}
       </div>
-      {stage === "working" ? (
-        <button
-          onClick={() => {
-            stop();
-            setStage("ready");
-          }}
-        >
-          Cancel comparison
-        </button>
-      ) : stage !== "quiet" && !match ? (
-        <button onClick={begin}>
-          {stage === "ready" ? "Look for patterns" : "Try comparison again"}
-        </button>
-      ) : null}
+      <div className="comparisonControls">
+        {stage === "working" ? (
+          <button
+            onClick={() => {
+              stop();
+              setStage("ready");
+            }}
+          >
+            Cancel comparison
+          </button>
+        ) : stage !== "quiet" && !match ? (
+          <button className="ink" onClick={begin}>
+            {stage === "ready" ? "Look for patterns" : "Try comparison again"}
+          </button>
+        ) : null}
+        <small>
+          {stage === "ready"
+            ? "Optional · 39 MB of local files"
+            : "Your risk level stays the same."}
+        </small>
+      </div>
       <small>
-        {stage === "ready"
-          ? "Optional · Loads 39 MB from this local app. "
-          : "This comparison cannot change the risk level. "}
         {material.partial
           ? "Only the first five passages, up to 240 characters each, are considered."
           : ""}

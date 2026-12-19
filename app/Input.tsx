@@ -6,18 +6,21 @@ import Icon from "./Icon";
 const examples = [
   [
     "Delivery text",
+    "parcel",
     "Your parcel is on hold. Pay the delivery fee within 10 minutes or it will be returned.",
   ],
   [
     "Login code",
+    "code",
     "Account security team: Reply with your login code now to keep your account open.",
   ],
   [
     "New number",
+    "contact",
     "Hi Mum, my phone is broken so please save this new number instead.",
   ],
-  ["Meeting reminder", "Team lunch moved to noon."],
-];
+  ["Meeting reminder", "calendar", "Team lunch moved to noon."],
+] as const;
 export default function Input({
   submit,
 }: {
@@ -113,7 +116,7 @@ export default function Input({
     }
   }
   return (
-    <>
+    <div className="composer">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -122,7 +125,7 @@ export default function Input({
           const issue = !s
             ? "Paste a message or select a screenshot."
             : text.length > 10000
-              ? "Keep the input under 10,001 characters."
+              ? "Use up to 10,000 characters."
               : submit(s, image ? "screenshot" : inputKind(s));
           if (issue) {
             warn(issue);
@@ -132,6 +135,7 @@ export default function Input({
       >
         <div className="row">
           <label htmlFor="message">
+            <Icon name="bubble" />
             {image ? "Review the extracted text" : "Message or link"}
           </label>
           {text ? (
@@ -150,10 +154,27 @@ export default function Input({
           disabled={busy}
           aria-invalid={!!error}
           aria-describedby={error ? "error" : "privacy"}
+          onKeyDown={(e) => {
+            if (
+              e.key === "Enter" &&
+              (e.ctrlKey || e.metaKey) &&
+              !e.nativeEvent.isComposing
+            ) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+          onPaste={(e) => {
+            const file = e.clipboardData.files[0];
+            if (file && !text.trim() && !busy) {
+              e.preventDefault();
+              void read(file);
+            }
+          }}
           placeholder={
             busy
               ? "Reading your screenshot on this device…"
-              : "Paste a text, email or link you’re unsure about…"
+              : "Paste a text, email or link here…"
           }
           value={text}
           onChange={(e) => {
@@ -161,6 +182,13 @@ export default function Input({
             warn("");
           }}
         />
+        {text.length > 9000 && (
+          <small className="remaining" role="status">
+            {text.length > 10000
+              ? text.length - 10000 + " characters over the limit"
+              : 10000 - text.length + " characters remaining"}
+          </small>
+        )}
         {image && (
           <small>Correct any missing words or mistakes before checking.</small>
         )}
@@ -193,21 +221,24 @@ export default function Input({
             Check message <Icon name="arrow" />
           </button>
         </div>
+        <p className="privacy" id="privacy" role="status">
+          <Icon name="local" />
+          {busy
+            ? "Reading screenshot locally…"
+            : "Checked locally. Remove private details first."}
+        </p>
       </form>
-      <p className="privacy" id="privacy" role="status">
-        <Icon name="local" />
-        {busy
-          ? "Reading screenshot locally…"
-          : "Checked on this device. Remove private details first."}
-      </p>
       <div className="examples">
         <span>Try an example</span>
-        {examples.map(([name, s]) => (
-          <button type="button" key={name} onClick={() => replace(s)}>
-            {name}
-          </button>
-        ))}
+        <div className="samples">
+          {examples.map(([name, icon, s]) => (
+            <button type="button" key={name} onClick={() => replace(s)}>
+              <Icon name={icon} />
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
-    </>
+    </div>
   );
 }

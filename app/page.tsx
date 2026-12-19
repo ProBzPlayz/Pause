@@ -2,16 +2,19 @@
 import { useEffect, useRef, useState } from "react";
 import SecondLook from "./SecondLook";
 import { passages } from "../lib/patterns.ts";
+import Courier from "./Courier";
 import Brand from "./Brand";
 import Icon from "./Icon";
 import Share from "./Share";
 import Input from "./Input";
 import { review, enrich } from "../lib/safety.ts";
 import { readJSON } from "../lib/bounded-json.ts";
-import { visible } from "../lib/review-input.ts";
-import { choices } from "../lib/options.ts";
+import Evidence from "./Evidence";
+import Cloud from "./Cloud";
+import type { Report } from "../lib/core.ts";
 export default function Home() {
-  const [report, show] = useState<ReturnType<typeof enrich> | null>(null);
+  const [report, show] = useState<Report | null>(null);
+  const [notes, setNotes] = useState<string[]>([]);
   const [notice, say] = useState(""),
     [busy, wait] = useState(false);
   const [material, setMaterial] = useState<ReturnType<typeof passages> | null>(
@@ -24,13 +27,17 @@ export default function Home() {
     pending.current?.abort();
     pending.current = null;
     show(null);
+    setNotes([]);
     setMaterial(null);
     reason("");
     say("");
     wait(false);
   }
   useEffect(() => {
-    heading.current?.focus();
+    if (heading.current) {
+      heading.current.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
   }, [!!report]);
   useEffect(() => {
     window.addEventListener("pagehide", clear);
@@ -42,7 +49,7 @@ export default function Home() {
   const r = report;
   const categories = r?.evidence.map((e) => e.category) || [];
   async function explain() {
-    if (!r || r.source !== "core" || busy) return;
+    if (!r || notes.length || busy || pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
     wait(true);
@@ -75,8 +82,15 @@ export default function Home() {
       }
       const data = await readJSON(res, 16384, controller.signal);
       if (controller === pending.current && !controller.signal.aborted) {
-        show(enrich({ ...r, source: "core" }, data));
-        say("Explanation added.");
+        const checked = enrich(r, data);
+        setNotes(
+          checked.evidence.map((e, i) =>
+            e.explanation.slice(r.evidence[i].explanation.length).trim(),
+          ),
+        );
+        say(
+          "Cloud explanations added to the evidence. The risk level and next step are unchanged.",
+        );
       }
     } catch {
       if (controller === pending.current)
@@ -94,10 +108,6 @@ export default function Home() {
     }
   }
 
-  const contextOnly =
-    r?.requestedAction === "unknown" &&
-    categories.length === 1 &&
-    categories[0] === "context";
   const summary = !r
     ? ""
     : r.requestedAction === "none"
@@ -115,13 +125,32 @@ export default function Home() {
       <main>
         {!r ? (
           <div className="entry">
-            <h1>
-              Before you respond, <em>pause.</em>
-            </h1>
-            <p className="lede">
-              Check a suspicious message for warning signs and find a safer next
-              step.
-            </p>
+            <div className="welcome">
+              <h1>
+                Before you
+                <br />
+                respond,{" "}
+                <em>
+                  pause
+                  <svg
+                    viewBox="0 0 222 19"
+                    aria-hidden="true"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M2 14Q94 -4 213 5Q222 6 212 9Q97 5 6 18Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </em>
+                .
+              </h1>
+              <p className="lede">
+                Check a suspicious message, link or screenshot before you click,
+                pay or reply.
+              </p>
+              <Courier />
+            </div>
             <Input
               submit={(s, k) => {
                 try {
@@ -147,117 +176,87 @@ export default function Home() {
             />
           </div>
         ) : (
-          <article>
-            <div className="row report">
-              <span>Message check</span>
-              <span className="source">
-                {r.source === "core" ? "Pause Core" : "Pause Core + AI"}
-              </span>
-            </div>
-            <h1 ref={heading} tabIndex={-1} data-state={r.state}>
-              <span aria-hidden="true" />
-              {r.state}
-            </h1>
-            <p className="intro">{summary}</p>
-            <section className="step">
-              <h2>
-                <Icon name="next" />
-                Safest next step
-              </h2>
-              <p>{r.nextStep}</p>
-              <div>{r.avoid.join(" ")}</div>
-            </section>
-            <h2>
-              {contextOnly ? (
-                "What Core could tell"
-              ) : (
-                <>
-                  Evidence <span className="count">{r.evidence.length}</span>
-                </>
-              )}
-            </h2>
-            {why && (
-              <p className="why">
-                <strong>Why high risk? </strong>
-                {why}
-              </p>
-            )}
-            {r.evidence.map((e, i) => (
-              <div className="finding" key={i}>
-                {!contextOnly && <span>{String(i + 1).padStart(2, "0")}</span>}
-                <div>
-                  {contextOnly ? (
-                    <small>
-                      Text sample · <bdi>“{visible(e.excerpt)}”</bdi>
-                    </small>
-                  ) : (
-                    <mark dir="auto">“{visible(e.excerpt)}”</mark>
-                  )}
-                  <p>{e.explanation}</p>
-                </div>
+          <article className="result">
+            <div className="overview">
+              <div className="row report">
+                <span>
+                  {
+                    {
+                      message: "Message check",
+                      screenshot: "Screenshot check",
+                      url: "Link check",
+                    }[r.inputType]
+                  }
+                </span>
+                <span className="source">
+                  {notes.length ? "Pause Core + AI" : "Pause Core"}
+                </span>
               </div>
-            ))}
-            {material && <SecondLook material={material} />}
-            <div className="limit">
-              <h2>What remains unknown</h2>
-              <p>{r.limitations.join(" ")}</p>
-            </div>
-            {r.source === "core" && (
-              <details>
-                <summary>
-                  <Icon name="info" />
-                  Optional cloud explanation
-                  <Icon name="down" />
-                </summary>
-                <p>
-                  Only these categories go to the server:{" "}
-                  {categories.join(", ")}. If enabled, OpenAI picks from the
-                  wording below. These options may reveal the topic. Your
-                  original text stays here.
-                </p>
-                <ul>
-                  {categories.map((c, i) => (
-                    <li key={i}>{choices[c].join(" / ")}</li>
+              <h1 ref={heading} tabIndex={-1} data-state={r.state}>
+                <span aria-hidden="true" />
+                {r.state}
+              </h1>
+              <p className="intro">{summary}</p>
+              <section className="step">
+                <h2>
+                  <Icon name="next" />
+                  Safest next step
+                </h2>
+                <p>{r.nextStep}</p>
+                <div className="avoid">
+                  {r.avoid.map((line) => (
+                    <p key={line}>{line}</p>
                   ))}
-                </ul>
-                <p>
-                  Provider logs may retain request data. Close this section to
-                  stay local.
-                </p>
-                <button disabled={busy} onClick={explain}>
-                  Agree and explain once
-                </button>
-              </details>
-            )}
-            <p className="notice" role="status">
-              {notice}
-            </p>
-            <Share
-              text={[
-                "Pause summary",
-                r.state,
-                summary,
-                r.nextStep,
-                ...r.avoid,
-                "Sender and claims unverified.",
-              ].join(" · ")}
-            />
-            <button
-              className="primary another"
-              onClick={() => {
-                clear();
-                requestAnimationFrame(() =>
-                  document.getElementById("message")?.focus(),
-                );
-              }}
-            >
-              <Icon name="retry" />
-              Check another message
-            </button>
+                </div>
+              </section>
+            </div>
+            <div className="insights">
+              <Evidence report={r} why={why} notes={notes} />
+              {material && <SecondLook material={material} />}
+              <Cloud
+                categories={categories}
+                busy={busy}
+                explain={explain}
+                added={!!notes.length}
+                notice={notice}
+              />
+            </div>
+            <div className="reportActions">
+              <Share
+                text={[
+                  "Pause summary · " + r.state,
+                  summary,
+                  "Safest next step\n" + r.nextStep,
+                  r.avoid.join(" "),
+                  "Sender and claims unverified.",
+                ].join("\n\n")}
+              />
+              <button
+                className="primary another"
+                onClick={() => {
+                  clear();
+                  requestAnimationFrame(() =>
+                    document.getElementById("message")?.focus(),
+                  );
+                }}
+              >
+                <Icon name="retry" />
+                Check another message
+              </button>
+            </div>
           </article>
         )}
       </main>
-      <footer>Pause can’t verify who sent a message or prove it’s safe.</footer>
+      <footer>
+        <span>Pause can’t verify who sent a message or prove it’s safe.</span>
+        <a
+          href="https://github.com/ProBzPlayz/Pause"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source on GitHub <Icon name="external" />
+        </a>
+      </footer>
     </>
   );
 }
