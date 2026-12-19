@@ -40,3 +40,9 @@ Reworked the one-page flow with a local font pair, keyboard-accessible help, thr
 ## J06 — Explain the decision
 
 High-risk results now include a plain-language reason immediately above the highlighted evidence. The local assessment derives this explanation from the first matching escalation condition. It is display metadata outside the closed version 1 response, remains unchanged during enrichment and clears with the report. The [browser check](../scripts/browser.mjs) asserts a payment explanation and includes the rationale in its fallback comparison.
+
+## L07 · Local semantic comparison
+
+The [development cases](https://github.com/ProBzPlayz/Pause/commit/c793230) preceded this implementation. [Build preparation](../scripts/prepare-model.mjs) checks a pinned model revision, prepares 48 reference vectors and bundles the [worker](../lib/semantic.worker.ts). The [encoder](../lib/encoder.ts) returns a normalized 384-dimensional vector per passage. [Selection](../lib/patterns.ts) checks the full numeric matrix, ranks category maxima including ordinary examples, requires a literal cue and checks context. Its only possible contribution is one reviewed interpretation, an alternative and an independent verification question.
+
+The first Node comparison found 8 of 12 target patterns. We retained the 0.55 similarity floor and 0.055 separation from the next group. These are heuristic review thresholds, never probabilities of fraud. See [test observations](05-test.md), [session](codex-sessions.md#l07) and [model log](model-usage-log.md#l07).

@@ -8,3 +8,4 @@ public/ocr/
 next-env.d.ts
 dist/
 test-results/
+public/semantic/

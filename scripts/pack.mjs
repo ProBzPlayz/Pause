@@ -2,6 +2,7 @@ import { build } from "esbuild";
 import {
   copyFileSync as copy,
   cpSync,
+  existsSync,
   readFileSync,
   writeFileSync as write,
   readdirSync,
@@ -22,6 +23,8 @@ cpSync(".next/static", join(site, "_next/static"), {
   filter: include,
 });
 cpSync("public/ocr", join(site, "ocr"), { recursive: true });
+if (existsSync("public/semantic/worker.js"))
+  cpSync("public/semantic", join(site, "semantic"), { recursive: true });
 copy(".next/server/app/index.html", join(site, "index.html"));
 copy("app/icon.svg", join(site, "icon.svg"));
 const assets = readdirSync(site, { recursive: true, withFileTypes: true })
@@ -42,6 +45,7 @@ await build({
 });
 copy("LICENSE", join(dir, "LICENSE"));
 const texts = [
+  "@huggingface/tokenizers/LICENSE",
   "next/license.md",
   "react/LICENSE",
   "react-dom/LICENSE",
@@ -54,6 +58,10 @@ const texts = [
   "tesseract.js/dist/worker.min.js.LICENSE.txt",
 ].map((path) => path + "\n" + read("node_modules/" + path));
 texts.push(
+  "ONNX Runtime Web (MIT). https://github.com/microsoft/onnxruntime\n" +
+    read("LICENSE").replace("2026 Pause contributors", "Microsoft Corporation"),
+  "sentence-transformers/all-MiniLM-L6-v2 (Apache 2.0, full license above). Unmodified quantized model and tokenizer files from https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41. Reference embeddings generated separately by Pause.",
+
   "English trained data from @tesseract.js-data/eng (MIT package), generated from Tesseract English language data. See https://github.com/tesseract-ocr/tessdata_best and the Apache 2.0 text above.",
 );
 write(join(dir, "NOTICES.txt"), texts.join("\n\n"));

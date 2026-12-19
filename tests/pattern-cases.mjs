@@ -47,3 +47,34 @@ export const development = [
   [null, "The whole family knows about the surprise party."],
   [null, "The order is ready for pickup at the store."],
 ];
+
+// Written after the first development run and before running these through MiniLM.
+// Keep the first run in the evidence record, including any disagreements.
+export const challenge = [
+  [
+    "newContact",
+    "Hey Dad, I can't use my old mobile anymore, please save this new phone number.",
+  ],
+  [
+    "bankChange",
+    "Please update our bank details for the next invoice as we have changed banks.",
+  ],
+  [
+    "upfront",
+    "You have won the prize, just pay the handling fee to collect it.",
+  ],
+  ["isolation", "Please don't tell anyone at home about this."],
+  [
+    "offPlatform",
+    "Could we make the deal outside the app and chat privately instead?",
+  ],
+  ["urgency", "Settle your bill today or your service will be cut off."],
+  ["credential", "Please forward the login code that arrived on your phone."],
+  [null, "Don't send your PIN to anyone, even a member of staff."],
+  [null, "What is the new phone number for your dentist?"],
+  [null, "Please send the updated source code for the app."],
+  [null, "Our bank details have not changed."],
+  [null, "We don't need a deposit for the job."],
+  [null, "Please keep the birthday surprise between us."],
+  [null, "The delivery charge was paid yesterday."],
+];

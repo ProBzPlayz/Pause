@@ -20,6 +20,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
   ".gz": "application/gzip",
+  ".wasm": "application/wasm",
   ".json": "application/json",
 };
 const server = createServer(async (req, res) => {

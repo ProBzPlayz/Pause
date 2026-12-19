@@ -9,3 +9,4 @@ for (const file of [
     .map((n) => "tesseract.js-core/" + n),
 ])
   copyFileSync("node_modules/" + file, dir + file.split("/").pop());
+await import("./scripts/prepare-model.mjs");
