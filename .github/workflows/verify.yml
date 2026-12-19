@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: [v0.1.0-preview.1]
   workflow_dispatch:
 
 permissions:
@@ -42,10 +43,13 @@ jobs:
         run: |
           folder="$(cat dist/latest.txt)"
           (cd "$folder" && zip -q -r ../Pause-preview.zip .)
+          test "$(head -n 1 "$folder/revision.txt")" = "$GITHUB_SHA"
+          unzip -q dist/Pause-preview.zip -d dist/extracted
+          diff -qr "$folder" dist/extracted
           cd dist
           sha256sum Pause-preview.zip > Pause-preview.zip.sha256
-      - name: Keep a downloadable preview for successful main builds
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Keep the tested preview for main and the contest tag
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/tags/v0.1.0-preview.1'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Pause-preview-${{ github.sha }}
@@ -55,3 +59,35 @@ jobs:
             dist/demo/Pause-demo.html
           if-no-files-found: error
           retention-days: 14
+
+  prerelease:
+    needs: verify
+    if: github.repository == 'ProBzPlayz/Pause' && github.ref == 'refs/tags/v0.1.0-preview.1' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      # No source checkout or execution of downloaded application code in this job.
+      - name: Publish the verified contest preview
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name "Pause-preview-$GITHUB_SHA"
+          sha256sum --check Pause-preview.zip.sha256
+          test -s demo/Pause-demo.html
+          cat > notes.md <<'NOTES'
+          Download **Pause-preview.zip** to run the app. Extract it, open a terminal in the folder containing `start.mjs`, and run `node start.mjs` with Node.js 24. Open the printed loopback address. If the port is busy, try `node start.mjs 3435`.
+
+          Choose **New number**, **Check message**, then **Look for patterns**. The optional local model and English screenshot reader are bundled. No installation of app dependencies or API key is needed. Cloud explanations are off by default.
+
+          **Pause-demo.html** is a self-paced offline walkthrough using synthetic examples. [Watch the captioned demo](https://github.com/ProBzPlayz/Pause/blob/v0.1.0-preview.1/evidence/pause-demo.mp4) or [review the evidence](https://github.com/ProBzPlayz/Pause/tree/v0.1.0-preview.1/evidence).
+
+          Pause cannot authenticate a sender or prove fraud. This English preview has automated checks. Human comprehension testing remains open.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
+            --title "Pause v0.1.0 · Contest preview" --notes-file notes.md \
+            Pause-preview.zip Pause-preview.zip.sha256 demo/Pause-demo.html
