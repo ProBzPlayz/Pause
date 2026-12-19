@@ -94,3 +94,14 @@ Before the server repair, the earlier 18 provider tests passed and all 12 additi
 At 2232fa1 all 216 Node checks passed. One test within that count inserted each of eight formatting marks at every internal position of the first cue in six requests, for pasted messages and reviewed OCR text. All 560 variants remained high risk with literal evidence, limitations and guidance. These are generated variations of six synthetic messages, not independent messages.
 
 Both production Next and the packaged server passed Chrome checks. The tests compare a report before and after a simulated model 404, disable connectivity, evaluate fresh input and check that page exit clears the view. A redirect, duplicate fields, oversized body and incorrect media type were rejected without changing the measured Core fields. Real local inference was exercised separately from simulated provider responses. A production dependency audit reported zero known vulnerabilities at check time. The five-person comprehension exercise, manual assistive technology assessment and live cloud trial remain open.
+
+## P2
+
+[Selected output](phase-two-verification.txt) · [Browser assertions](../scripts/browser.mjs) · [Session](codex-sessions.md#p2)
+
+At 527594c, `npm run verify` passed all 216 Node checks, route generation, TypeScript, production build, on-device evaluation, packaging and Chrome runs against Next and the preview server. The local model still missed four development cases and one challenge case. See [the evaluation design](#l07) for interpretation. The production dependency audit returned zero known vulnerabilities at check time.
+
+- Checked for horizontal overflow at 320, 360, 390, 768, 950, 951, 1024, 1190, 1191, 1360 and 1440 CSS pixels across the input and delivery example. Compared actual element bounds at 390 and 1360. Checked heading focus, return to input, both dialogs, Ctrl+Enter and the overlong-input error.
+- Sent a synthetic PNG via a browser paste event and the file picker. Confirmed extracted words with real local OCR. Tested cancellation and invalid images.
+- Ran the actual on-device model. Checked cue, alternative heading and verification question. Compared Core report fields during failure and cancellation. Verified that the consent panel shows reviewed wording, simulated a valid cloud response, focused the added note and checked its omission from the share preview.
+- Automated axe checks for the selected WCAG 2.0 and 2.1 A and AA rules reported no violations on tested states. These checks cover selected browser views. [Remaining validation](06-review.md#p2).

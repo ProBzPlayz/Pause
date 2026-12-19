@@ -190,3 +190,11 @@ Validate local tensors and scores in the browser. Invalid shape, nonfinite score
 Pass messages and corrected OCR through [input preparation](../lib/review-input.ts) before [Pause Core](../lib/core.ts). Keep the original Core module independent and unchanged. Reject invisible-only input. Handle selected full-width characters, invisible separators and mixed Cyrillic/Latin spellings of named English cues. Use narrowly scoped equivalents for read-back requests and other requests already covered by Core policy. Exclude ordinary expressions such as “pay attention”. Preserve word boundaries and a source range for each matching character. Evaluate URLs separately without rewriting their destinations.
 
 The [report validator](../lib/safety.ts) requires every mapped excerpt to occur literally in the original input. Strip invisible direction controls at presentation. If formatting had to be simplified, disclose the limitation and exclude low apparent risk. A warning that mentions a PIN can precede a request for a different credential. Preserve the first observation and include the other credential name without any supplied value. Input preparation is deterministic and needs neither the local model nor a network.
+
+## P2
+
+[Session](codex-sessions.md#p2) · [Model record](model-usage-log.md#p2)
+
+Someone under pressure should be able to find a safe action before exploring any optional analysis. Place the risk and safest next step beside the evidence on wide screens. In a single column, keep them first in reading order. Use a word label alongside each color. Link each concern to a numbered category, a short quotation and its meaning. Where Core can only show a text sample, label it as a sample.
+
+Keep the three sources distinct. Core provides the report. On-device comparison offers a possible interpretation, a plausible alternative and a question the reader can ask independently. With consent, a cloud selection appears as a labeled addition beside the corresponding finding. It has no place in the shared summary. Show the category list, possible wording and retention warning before consent. See [desktop](screenshots/report.png) and [phone](screenshots/local-ai-mobile.png).

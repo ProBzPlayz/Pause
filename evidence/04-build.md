@@ -57,3 +57,11 @@ The first Node comparison found 8 of 12 target patterns. We retained the 0.55 si
 | [2232fa1](https://github.com/ProBzPlayz/Pause/commit/2232fa1) | [Browser checks](../scripts/browser.mjs) and the expanded [formatting sweep](../tests/phase-one.mjs). |
 
 `git diff --exit-code 9b26ed0 2232fa1 -- lib/core.ts` returned no differences. Decisions can still change for individual messages because preparation recognizes additional wording and distinguishes some benign uses before calling Core. No model can select a risk state. See the [design](03-design.md#p1--preserve-the-source-of-each-observation).
+
+## P2
+
+[Interface revision adc9c22](https://github.com/ProBzPlayz/Pause/commit/adc9c22) · [Browser coverage 527594c](https://github.com/ProBzPlayz/Pause/commit/527594c) · [Session](codex-sessions.md#p2)
+
+The [input form](../app/Input.tsx) accepts a pasted image in an empty field through the existing local image checks and OCR path. Ctrl or Cmd with Enter submits through the same form validation. The [courier](../app/Courier.tsx) is an original decorative SVG. The official mark remains in the header.
+
+The [page](../app/page.tsx) keeps the Core report separate from optional notes. The [evidence list](../app/Evidence.tsx) associates approved wording with a finding by validated index. [Cloud controls](../app/Cloud.tsx) disclose categories and possible wording and provide a way back to the notes. [Second look](../app/SecondLook.tsx) presents the matched cue and a question without taking a report as input. Only reviewed wording changed in the pattern library. Core, input normalization and safety validation are unchanged from fa287ca.

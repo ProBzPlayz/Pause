@@ -64,3 +64,9 @@ L07 continuation · Codex added the constrained encoder and browser worker, hard
 The owner asked for autonomous safety hardening with Pause Core intact. Codex reviewed the contract, inspected local and cloud validation and ran synthetic probes on 9b26ed0. The first change records safety expectations before repairs. Preserve the deterministic decision engine in lib/core.ts. Test the public review path for both message and corrected screenshot text.
 
 P1 continuation · Codex investigated missed demands, misclassified warnings and conflicting evidence. The initial fix still quoted a credential from an earlier warning. Follow-up fixtures motivated additional checks for which secret was being requested. Codex also tested an adapter that ignored cancellation and one that stalled mid-body, then bounded both waits. See [implementation revisions](04-build.md#p1--hardening-changes) and [known limitations](06-review.md#p1--safety-hardening).
+
+## P2
+
+2026-12-19 · [Model record](model-usage-log.md#p2) · [Design](03-design.md#p2) · [Implementation](04-build.md#p2) · [Checks](05-test.md#p2)
+
+The owner requested a responsive polish pass with clearer evidence and AI explanations. Codex inspected synthetic input and result screens at desktop, tablet and phone widths, drew a courier in SVG, split the report into source-specific sections and added regression coverage. A development render exposed a missing Icon import. The component now imports it explicitly. Inspection also prompted a separate line for the alternative interpretation and stronger placeholder contrast. The evaluation uses browser tests and synthetic examples. No user feedback is implied.

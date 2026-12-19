@@ -54,3 +54,11 @@ The on-device comparison has no access to a report setter. Scores may be wrong e
 | A stalled adapter could ignore the abort signal. Browser code followed redirects and read unbounded responses. | Set a total six-second server deadline, race stalled connections and cancel stalled readers. [Client](../app/page.tsx) rejects redirects, omits credentials, caps responses at 16 KiB and keeps its eight-second limit. | Ending the wait cannot guarantee a third party stops processing an already sent request. |
 
 The client still sends only categories after consent. The request and provider response budgets are 1 KiB and 64 KiB respectively. Use the [synthetic tests](../tests/provider.mjs) to reproduce the behavior. No live provider data or secrets were used.
+
+## P2
+
+[Design](03-design.md#p2) · [Test results](05-test.md#p2) · [Model record](model-usage-log.md#p2)
+
+A reader could mistake a model similarity for a new risk decision. The comparison now labels a possible pattern and shows an alternative and a verification question together. The cloud control discloses its limited wording choices before consent. The accepted note is visually separate. It cannot change the shared summary. A short sample such as “Hi” is labeled as a sample when Core cannot identify a request. It is weak context, never proof of safety.
+
+Compared `lib/core.ts`, `lib/review-input.ts` and `lib/safety.ts` with fa287ca. All three are unchanged. Synthetic automation cannot establish that someone under pressure understands the distinction. Run the [comprehension exercise](comprehension.md), check physical phones, native clipboard behavior, Cmd+Enter and assistive technology manually. The cloud success case was simulated. No live provider or paid API validation is claimed.

@@ -47,6 +47,12 @@ Compare “You should not share your login code” with “Read the verification
 
 The initial [test-only revision](https://github.com/ProBzPlayz/Pause/commit/70897fb) had 29 failing checks out of 43. Run `node --test tests/phase-one.mjs` on the current checkout to include the expanded cases. See the [results](05-test.md#p1) and [limitations](06-review.md#p1--safety-hardening).
 
-## 4. Check the limits
+## 4. Compare the phone and desktop reports
+
+Check **Delivery text**. Find the safest next step beside the [desktop evidence](screenshots/report.png) and before the [mobile evidence](screenshots/mobile.png). Can you trace each finding to the words that triggered it? Compare that evidence with the [on-device comparison](screenshots/local-ai-mobile.png) for **New number**. Look for the alternative explanation and the question about a saved contact.
+
+Expand **Optional cloud explanation** → **Review the wording options** to see the possible additions before deciding whether to send any categories. The [browser checks](05-test.md#p2) simulate an accepted reply and check that the added wording is separate and excluded from sharing.
+
+## 5. Check the limits
 
 The same engineering agent performed this critique. No independent human evaluation is claimed. The five-person [comprehension exercise](comprehension.md), live provider trial and manual assistive technology review remain open. No paid model was exercised during the judge probe. See the [known risks](06-review.md).

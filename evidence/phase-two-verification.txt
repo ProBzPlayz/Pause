@@ -1,0 +1,48 @@
+P2 selected local output for application and tests at 527594c3dfac89eb1b37c6ef7f429295aececf03
+2026-12-19, Windows, Node v24.18.0, installed Chrome, cloud provider disabled
+npm run verify
+> pause-app@0.1.0 verify
+> pause-app@0.1.0 test
+ℹ tests 216
+ℹ pass 216
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+> pause-app@0.1.0 typecheck
+✓ Types generated successfully
+> pause-app@0.1.0 prebuild
+Prepared on-device model and 48 reviewed examples.
+> pause-app@0.1.0 build
+✓ Compiled successfully in 5.6s
+> pause-app@0.1.0 evaluate
+development { correct: 8, missed: 4, wrong: 0, quiet: 12, unclear: 10, added: 6 }
+challenge { correct: 6, missed: 1, wrong: 0, quiet: 7, unclear: 4, added: 3 }
+contrast { correct: 1, missed: 0, wrong: 0, quiet: 2, unclear: 1, added: 1 }
+> pause-app@0.1.0 pack
+> pause-app@0.1.0 browser:next
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+> pause-app@0.1.0 browser
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+Extracted ZIP run with RELEASE_DIR and node scripts/browser.mjs
+PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks
+PASS pasted and uploaded OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset
+PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset
+PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses
+PASS cloud wording preview, separate annotation, focus and share exclusion
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation

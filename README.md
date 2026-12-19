@@ -25,6 +25,12 @@ npm run dev
 
 Open [127.0.0.1:3000](http://127.0.0.1:3000). To run a production build use `npm run build`, then `npm start`. OCR files are prepared from the installed packages before development and production builds.
 
+## Check a message
+
+Paste English text or a link, or add a PNG or JPEG. You can also paste a screenshot into an empty message field in browsers that provide an image on paste. Review any extracted text before checking. Choose **Check message** or press **Ctrl+Enter** (**Cmd+Enter** on Mac).
+
+The [desktop report](evidence/screenshots/report.png) puts your next step beside the evidence. The [phone layout](evidence/screenshots/mobile.png) puts the next step first. Each numbered finding pairs a short excerpt with what it may mean. **What remains unknown** explains what the check cannot establish. The share preview excludes excerpts and optional AI notes.
+
 ## Try the on-device AI
 
 Choose **New number** → **Check message** → **Look for patterns**. Pause Core has already provided the risk level and next action. The second look can point to “new number”, explain why changing channels matters, give a benign interpretation and ask how to confirm the change. Compare with “Hi Mum, my new phone has a much better camera.” The comparison should stay quiet. Neither response verifies who sent the message.

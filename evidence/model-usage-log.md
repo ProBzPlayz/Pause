@@ -73,3 +73,11 @@ Codex (GPT-6 per agent instructions) reviewed privacy, evidence and failure boun
 Codex (GPT-6 per agent instructions) used for safety review, implementation and test design. The exact effort selector and token usage were not observable. The owner's earlier Extra High setting was self-reported. No claim of per-task selector changes. Focus reasoning on preserving evidence and distinguishing dangerous requests from warnings. Use deterministic tests for comparisons, formatting and packaging. Keep product inference separate from these engineering decisions.
 
 P1 outcome · Used human-readable policy expectations as assertions and generated formatting variants programmatically. No model judged its own output. Reran the previously pinned MiniLM encoder on the synthetic comparison suite and in Chrome. Kept its weights and numeric thresholds unchanged. The cloud response tests used fixtures. The most consequential decisions were the boundary between negation and a new request and how to preserve Core through a partial response. [Observed results](05-test.md#p1).
+
+## P2
+
+2026-12-19 · [Session](codex-sessions.md#p2) · [Review](06-review.md#p2)
+
+Codex (GPT-6 per agent instructions) handled interface design, code, visual inspection and test planning. Focused review on keeping AI annotations out of Core decisions and shared text. Used automated layout checks, formatting and scripted scenarios for repetitive comparisons. The selected effort and token counts are unobserved. The owner's earlier Extra High setting was self-reported. No per-task model switching is claimed.
+
+Product inference is separate. The existing MiniLM model compares synthetic wording locally. The optional cloud path uses a disabled provider and intercepted test responses during verification. No live provider call is claimed.

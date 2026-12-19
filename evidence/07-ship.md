@@ -41,3 +41,9 @@ The ZIP contains the local model, tokenizer, WASM runtime and notices. The exist
 [Application and test revision 2232fa1](https://github.com/ProBzPlayz/Pause/commit/2232fa1) · Local ZIP `Pause-2232fa1-preview.zip` · 34,729,622 bytes · SHA-256 `e41383e7099445b5615c52c4ae3386669986c517a1967443546a9d7384f8c615`.
 
 The separately extracted preview passed the [Chrome checks](phase-one-verification.txt). Use Node 24 and the [preview instructions](../README.md#run-the-preview). No keys are required. Compare the requests in the [judge guide](judge-guide.md) with the [missing-model view](screenshots/phase-one.png). The GitHub Actions artifact is a separate build with its own revision and checksum.
+
+## P2
+
+[Application and test revision 527594c](https://github.com/ProBzPlayz/Pause/commit/527594c) · Local ZIP `Pause-527594c-preview.zip` · 34,734,698 bytes · SHA-256 `89ce18b7e022d2f4e9158181c61586a32f767e6040e88d58573415b5e9ccd51a`.
+
+A fresh extraction passed the full [browser sequence](phase-two-verification.txt) on Windows with Node 24. The loopback preview served the home page with HTTP 200. Use the [packaged instructions](../README.md#run-the-preview). The [demo](demo-script.md) uses synthetic examples and the disabled cloud service. This local checksum is specific to this archive. Hosted builds have their own artifacts and checksums.
