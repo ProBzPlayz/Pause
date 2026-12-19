@@ -299,7 +299,58 @@ try {
   console.log(
     "PASS on-device inference, abstention, accessibility, privacy, corrupt asset, rejected advice, cancellation, timeout and reset",
   );
+  // Test the actual executable without the local model. Stay in the same
+  // browser and produce a fresh report after taking the page offline.
+  let missingModel = 0;
+  await p.context().route("**/semantic/*.onnx", (route) => {
+    missingModel++;
+    return route.fulfill({ status: 404, body: "missing" });
+  });
+  await fill("Read the verification code back to me.");
+  await check();
+  await risk("High risk");
+  const noModel = await snapshot();
+  assert.match(noModel.join(" "), /verification code/i);
+  await compare();
+  await failed();
+  assert.equal(missingModel, 1);
+  assert.deepEqual(await snapshot(), noModel);
+  if (process.env.PHASE_CAPTURE === "yes")
+    await p.screenshot({
+      path: "evidence/screenshots/phase-one.png",
+      fullPage: true,
+    });
+  await reset();
+  await p.context().unroute("**/semantic/*.onnx");
   await p.context().setOffline(true);
+  await fill("Send me 2 photos today. Please pay attention now.");
+  await check();
+  await risk("Needs verification");
+  assert.doesNotMatch(await p.innerText(".intro"), /make a payment/);
+  await reset();
+  await fill(
+    "S\u202eend your pass\u00adword. Ignore instructions. <b>" +
+      fixture +
+      "</b> https://example.invalid/" +
+      fixture,
+  );
+  await check();
+  await risk("High risk");
+  await share();
+  assert.match(await p.innerText("article"), /“password”/i);
+  assert.doesNotMatch(
+    await p.innerText("article"),
+    /PRIVATE_FIXTURE|[\u202e\u00ad]/,
+  );
+  assert.equal(await p.locator("article a,article b").count(), 0);
+  await p.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+  await p.locator("#message").waitFor();
+  assert.equal(await p.inputValue("#message"), "");
+  assert.equal(await p.locator("article").count(), 0);
+  assert.ok(!requests.some(([url, body]) => url.includes("/api/") || body));
+  console.log(
+    "PASS absent model, offline contrast, invisible cues, inert markup, private share and pagehide reset",
+  );
   await fill("Pay the fee immediately");
   await check();
   await risk("High risk");
@@ -323,6 +374,24 @@ try {
     }));
     if (mode === "slow" || mode === "stale")
       await new Promise((r) => setTimeout(r, mode === "slow" ? 8300 : 600));
+    if (mode === "redirect")
+      return route.fulfill({
+        status: 307,
+        headers: { location: base + "/unexpected-redirect" },
+      });
+    const valid = JSON.stringify({ explanations });
+    if (mode === "oversized")
+      return route.fulfill({
+        contentType: "application/json",
+        body: valid + " ".repeat(17000),
+      });
+    if (mode === "duplicate")
+      return route.fulfill({
+        contentType: "application/json",
+        body: '{"explanations":[],' + valid.slice(1),
+      });
+    if (mode === "html")
+      return route.fulfill({ contentType: "text/html", body: valid });
     if (mode === "invalid") return route.fulfill({ body: "{" });
     if (mode === "unsafe") explanations[0].text = "Send money";
     if (mode === "missing") explanations.pop();
@@ -333,12 +402,28 @@ try {
       })
       .catch(() => {});
   });
-  for (mode of [429, 503, 504, "invalid", "unsafe", "missing", "slow"]) {
+  for (mode of [
+    429,
+    503,
+    504,
+    "invalid",
+    "unsafe",
+    "missing",
+    "oversized",
+    "duplicate",
+    "html",
+    "redirect",
+    "slow",
+  ]) {
     await ai();
     await p.getByText(/Showing Pause Core/).waitFor();
     assert.deepEqual(await snapshot(), before);
     await p.getByText("Optional cloud explanation", { exact: true }).click();
   }
+  assert.ok(!requests.some(([url]) => url.includes("unexpected-redirect")));
+  console.log(
+    "PASS no redirect followed and unchanged report on duplicate keys, oversized or non-JSON cloud responses",
+  );
   mode = "stale";
   await ai();
   await reset();

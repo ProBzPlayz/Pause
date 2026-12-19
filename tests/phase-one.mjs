@@ -240,3 +240,36 @@ test("P1 limit before normalization and hidden URL controls", () => {
     assert.throws(() => review(text, "message"));
   assert.throws(() => review("https://example.inva\u202elid/path", "url"));
 });
+test("P1 sweep internal positions for invisible formatting in six requests", () => {
+  const prompts = [
+    ["Send", " me your password."],
+    ["Transfer", " the fee immediately."],
+    ["Install", " AnyDesk."],
+    ["Verify", " your identity now."],
+    ["Emergency", "! Keep it secret."],
+    ["Provide", " your login code."],
+  ];
+  const marks = [
+    "\u00ad",
+    "\u200b",
+    "\u202e",
+    "\u2066",
+    "\u034f",
+    "\ufeff",
+    "\u0000",
+    "\ufe0f",
+  ];
+  let total = 0;
+  for (const [first, tail] of prompts)
+    for (const kind of ["message", "screenshot"])
+      for (const mark of marks)
+        for (let i = 1; i < first.length; i++) {
+          const input = first.slice(0, i) + mark + first.slice(i) + tail;
+          const { report: r } = review(input, kind);
+          assert.equal(r.state, "High risk");
+          assert.ok(r.evidence.every((e) => input.includes(e.excerpt)));
+          assert.ok(r.nextStep && r.avoid.length && r.limitations.length);
+          total++;
+        }
+  assert.equal(total, 560);
+});
