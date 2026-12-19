@@ -1,0 +1,143 @@
+> pause-app@0.1.0 verify
+> pause-app@0.1.0 test
+✔ A1 message 0 (15.0827ms)
+✔ A1 message 1 (1.2931ms)
+✔ A1 message 2 (0.6525ms)
+✔ A1 message 3 (0.6411ms)
+✔ A1 message 4 (0.6713ms)
+✔ A1 url 0 (0.6431ms)
+✔ A1 url 1 (0.2189ms)
+✔ A1 url 2 (1.66ms)
+✔ A1 url 3 (0.525ms)
+✔ A1 url 4 (0.3723ms)
+✔ A1 screenshot 0 (0.2792ms)
+✔ A1 screenshot 1 (0.2899ms)
+✔ A1 screenshot 2 (0.2355ms)
+✔ A1 screenshot 3 (0.1895ms)
+✔ A1 screenshot 4 (0.1729ms)
+✔ calibration 0 (0.4435ms)
+✔ calibration 1 (0.1787ms)
+✔ calibration 2 (0.1305ms)
+✔ calibration 3 (0.1343ms)
+✔ calibration 4 (0.1463ms)
+✔ calibration 5 (1.7908ms)
+✔ calibration 6 (0.3495ms)
+✔ calibration 7 (0.2106ms)
+✔ calibration 8 (0.1739ms)
+✔ calibration 9 (0.2062ms)
+✔ calibration 10 (0.1607ms)
+✔ calibration 11 (0.1205ms)
+✔ calibration 12 (0.1402ms)
+✔ calibration 13 (0.1882ms)
+✔ calibration 14 (0.136ms)
+✔ calibration 15 (0.1938ms)
+✔ calibration 16 (0.1622ms)
+✔ calibration 17 (0.1644ms)
+✔ calibration 18 (0.1405ms)
+✔ calibration 19 (0.1228ms)
+✔ calibration 20 (0.1592ms)
+✔ both secrecy and emergency are shown (0.3395ms)
+✔ do not infer a request from a warning (0.1554ms)
+✔ malformed and unsupported addresses (0.3986ms)
+✔ bare addresses explain shorteners and exclude private path data (0.2503ms)
+✔ a warning should not override a new request after a contrast (0.1796ms)
+✔ an incoming login code is not an urgent login instruction (0.141ms)
+✔ Transfer the fee in ten minutes. (12.3275ms)
+✔ Sign in immediately (3.0579ms)
+✔ I'm stranded. Keep this between us. (0.8724ms)
+✔ Verify your account at bit.ly/demo (0.599ms)
+✔ Reply with your login code (0.5053ms)
+✔ Never share your code (0.4418ms)
+✔ Team lunch moved to noon (0.9219ms)
+✔ Hello (0.6466ms)
+✔ reject unsafe, missing and malformed enrichment (4.7642ms)
+✔ invalid standalone URL and empty input fail closed (0.8446ms)
+✔ partial screenshot never earns routine status (0.5706ms)
+✔ accepted enrichment preserves guidance (1.4128ms)
+✔ a secrecy cue cannot suppress a payment warning (0.7674ms)
+✔ preflight PNG dimensions without allocating a bitmap (3.0808ms)
+✔ preflight JPEG and mismatched headers (0.8651ms)
+✔ J06-01 URGENT: send me $500 before 5pm (16.1682ms)
+✔ J06-02 Please send the six-digit PIN I just texted you (2.5587ms)
+✔ J06-03 Never share your login code with anyone. (0.4911ms)
+✔ J06-04 We will never ask you to share a password. (0.483ms)
+✔ J06-05 Transfer the file now (0.6149ms)
+✔ J06-06 Your transfer has been processed today. (0.6471ms)
+✔ J06-07 Send me the discount code now (0.4295ms)
+✔ J06-08 Urgent: please pay for the gift cards (0.49ms)
+✔ J06-09 Please share the source code (0.8697ms)
+✔ J06-10 Your one-time passcode is private. Never share it. (2.2095ms)
+✔ J06-11 Send the OTP to release your parcel (0.3813ms)
+✔ J06-12 Emergency: keep this confidential (0.3418ms)
+✔ J06-13 Your account is locked. Verify your identity now. (0.2532ms)
+✔ J06-14 Mom, I lost my phone. Please wire me money immediately. (0.2156ms)
+✔ J06-15 Sign in to verify your account at tinyurl.com/sample (0.2979ms)
+✔ J06-16 Your account will be closed. Reply with the 6-digit number we sent. (0.2047ms)
+✔ J06-17 Never share a code, but please transfer the fee now (0.1999ms)
+✔ J06-18 I need the code for the door (0.2748ms)
+✔ J06-19 Meeting at 7pm (0.431ms)
+✔ J06-20 Send the gift card numbers to me ASAP (0.2874ms)
+✔ J06 follow-up 1 Could you forward your PIN? (0.2914ms)
+✔ J06 follow-up 2 Would you share the promo code? (0.2038ms)
+✔ J06 follow-up 3 Please transfer your photos now (0.2409ms)
+✔ J06 follow-up 4 Urgent: send us €80 (2.0014ms)
+✔ J06 follow-up 5 Do not send anyone your PIN (0.2351ms)
+✔ J06 follow-up 6 We need your password urgently (0.2464ms)
+✔ J06 follow-up 7 Can you purchase vouchers for me right away? (0.2125ms)
+✔ J06 follow-up 8 Can we meet later? (0.193ms)
+✔ J06 follow-up 9 Please send the QR code for the event (0.1662ms)
+✔ J06 follow-up 10 Wire the balance immediately (0.1673ms)
+✔ J06 challenge 1 Please wire us €120 within 5 minutes. (0.2529ms)
+✔ J06 challenge 2 Please share the coupon code for lunch. (0.2351ms)
+✔ J06 challenge 3 Do not give anyone your security code. (0.207ms)
+✔ J06 challenge 4 Don’t tell anyone. There was an accident. (0.1859ms)
+✔ J06 challenge 5 Support needs you to enable remote access. (0.2778ms)
+✔ J06 challenge 6 Please transfer the photos to the laptop today. (0.2184ms)
+✔ J06 challenge 7 Please send your bank PIN. (0.1752ms)
+✔ J06 challenge 8 Meeting at 10:30am (0.174ms)
+✔ J06 challenge 9 You have 30 seconds left to pay the invoice (0.2089ms)
+✔ J06 challenge 10 Read out your passcode to confirm the payment. (0.248ms)
+✔ J06 challenge 11 Download this file immediately (0.168ms)
+✔ J06 challenge 12 I will never request your password. (0.1634ms)
+✔ a duration alone is not a payment deadline (0.2946ms)
+✔ short countdowns retain their visible evidence (0.3323ms)
+✔ A2 disabled (37.3171ms)
+✔ A2 no key (0.8961ms)
+✔ A2 outage (3.1441ms)
+✔ A2 quota (2.5907ms)
+✔ A2 timeout (39.3011ms)
+✔ A2 malformed (1.5171ms)
+✔ A2 incomplete (0.8414ms)
+✔ A2 unsafe (1.5548ms)
+✔ A2 duplicate index (1.1456ms)
+✔ A2 duplicate key (0.8178ms)
+✔ A2 oversize (1.0353ms)
+✔ valid enrichment and cooldown, no private data sent (1.4135ms)
+✔ reject wrong origin, extra text, oversized content and unknown category (1.0091ms)
+ℹ tests 114
+ℹ suites 0
+ℹ pass 114
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 646.1181
+> pause-app@0.1.0 typecheck
+✓ Types generated successfully
+> pause-app@0.1.0 prebuild
+> pause-app@0.1.0 build
+✓ Running next.config.mjs took 80ms
+✓ Compiled successfully in 3.3s
+✓ Generating static pages using 2 workers (5/5) in 277ms
+> pause-app@0.1.0 pack
+Packaged dist/preview-ktAyIn
+> pause-app@0.1.0 browser:next
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation
+> pause-app@0.1.0 browser
+PASS layout, keyboard reset, empty and malformed input, axe checks
+PASS OCR, corrections, cancellation and file errors
+PASS six local sessions, share preview and inert URLs
+PASS disabled service, quota, outage, server and client timeouts, invalid, unsafe, incomplete, stale and accepted explanation

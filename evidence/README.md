@@ -1,6 +1,6 @@
 # Codex Evidence Pack
 
-**Pause · English contest preview** · [Run locally](../README.md) · [Demo](demo-script.md) · [Verification output](verification.txt)
+**Pause · English contest preview** · [Run locally](../README.md) · [Judge guide](judge-guide.md) · [Demo](demo-script.md) · [J06 verification](judge-verification.txt) · [R05 verification](verification.txt)
 
 Understand and Automate follow the supplied brief. The names of stages 02–07 remain provisional. Status describes observed work, not contest certification.
 
@@ -9,8 +9,8 @@ Understand and Automate follow the supplied brief. The names of stages 02–07 r
 | [01 Understand](01-understand.md) | Problem framing, user hypotheses, sources and consequences. No invented interviews. |
 | [02 Define](02-define.md) | Three risk states, eight escalation rules and acceptance gates A1–A7. |
 | [03 Design](03-design.md) | Client and server boundaries, failure handling, accessibility and design revisions. |
-| [04 Build](04-build.md) | Initial eight feature commits and R05 refinements. |
-| [05 Test](05-test.md) | 70 passing automated checks and two browser targets. [Human comprehension check](comprehension.md) pending. |
+| [04 Build](04-build.md) | Eight feature commits, R05 refinements and the J06 explanation of risk triggers. |
+| [05 Test](05-test.md) | 114 passing Node checks and two browser targets. [Human comprehension check](comprehension.md) pending. |
 | [06 Review](06-review.md) | Safety, privacy and accessibility findings, mitigations and residual risks. |
 | [07 Ship](07-ship.md) | Local ZIP preview built and tested after extraction. Full release criteria still open. |
 | [08 Automate](08-automate.md) | [Hosted run passed](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440) and produced a runnable artifact. |

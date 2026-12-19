@@ -44,3 +44,14 @@ The owner reported selecting Extra High after requesting Astra 6.3. The active a
 2026-12-18 · [Session](codex-sessions.md#j06)
 
 Codex (GPT-6 per session instructions) drafted counterexamples and reviewed the safety tradeoffs. Deterministic Node tests, formatting and browser automation handle repeatable comparisons without inference. The owner previously reported Extra High. Current selector, effort transitions, token counts and per-task billing are unverified. These records do not substantiate a different model or an effort switch.
+
+### J06 — What the model did and what the tools checked
+
+| Decision | Reason for the method | Inspect |
+| --- | --- | --- |
+| Have Codex propose near-neighbor inputs before changing the rules | The challenge was distinguishing meanings of the same words across contexts. A failing test commit preserved the original disagreement. | [Initial test revision](https://github.com/ProBzPlayz/Pause/commit/b1dbcd0) |
+| Use local assertions for repeated runs | Comparing expected states, excerpts and rendered text does not need model inference. | [Regression cases](../tests/judge.mjs) and [browser suite](../scripts/browser.mjs) |
+| Revisit the first repair with new wording | The first passing examples could hide dependence on familiar phrases. The new cases exposed voucher and countdown misses. | [Follow-up results](05-test.md) |
+| Keep the decision rationale in Core | A model-generated rationale could contradict the risk floor or disappear during an outage. The same client-rendered explanation remains through provider errors. | [Core](../lib/core.ts) and [report](../app/page.tsx) |
+
+The December 19 continuation used the same disclosed agent identity. No product API calls or per-step selector changes were required or observed.

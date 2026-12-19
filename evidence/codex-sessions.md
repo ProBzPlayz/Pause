@@ -46,3 +46,5 @@ R05 outcome — Codex reproduced 13 failing contract cases, revised Core and the
 2026-12-18 · [Model record](model-usage-log.md#j06)
 
 The owner requested a judge-style review. Codex inspected public revision 3ae1acc and defined 20 synthetic English contrast cases before editing the analyzer. This is an internal critique by the implementation agent, not an independent human panel. The [probe](../tests/judge.mjs) initially produced nine disagreements.
+
+J06 continuation, 2026-12-19 — Codex added countdown support and counterexamples, verified the status and explanation in the browser, and assembled a reviewer path. See the [judge guide](judge-guide.md) and [test results](05-test.md). The test cases were authored by the same agent doing the repair.

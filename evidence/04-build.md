@@ -36,3 +36,7 @@ The provider receives fixed options selected by category instead of message exce
 ## R05 — Review changes
 
 Reworked the one-page flow with a local font pair, keyboard-accessible help, three synthetic examples, readable action summaries and a sanitized share preview. Screenshots now undergo header and pixel checks before bitmap decoding. The worker has cancellation and a bounded wait. Privacy headers limit network destinations. See [Test](05-test.md) for the tested environments and remaining limitations.
+
+## J06 — Explain the decision
+
+High-risk results now include a plain-language reason immediately above the highlighted evidence. The local assessment derives this explanation from the first matching escalation condition. It is display metadata outside the closed version 1 response, remains unchanged during enrichment and clears with the report. The [browser check](../scripts/browser.mjs) asserts a payment explanation and includes the rationale in its fallback comparison.

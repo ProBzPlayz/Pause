@@ -25,3 +25,7 @@
 ### Distribution record
 
 The [public repository](https://github.com/ProBzPlayz/Pause) includes the MIT license and the [successful hosted preview build](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440). The GitHub artifact includes its own checksum. It is a separate build from the local ZIP above. The application code is unchanged between 06c35d7 and 1854081. After extraction the local test also confirmed that the asset allowlist excluded the server, manifest and environment files, cross-origin POST was denied, and an AI-disabled request returned a non-cacheable 503.
+
+## J06 — Updated local release
+
+The application at cc5e8df adds clearer risk explanations and countdown, credential and payment checks. The [verification output](judge-verification.txt) contains selected test, build and browser lines. The production Next server and portable preview passed. A separately extracted copy of Pause-cc5e8df-preview.zip also passed the Chrome suite. SHA-256 for that local archive is f7ed187858e864db2e9d3efc31da22eac23980a4c02678c24e91287e1840301f. The same startup instructions apply.

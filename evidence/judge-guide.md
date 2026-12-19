@@ -1,0 +1,44 @@
+# Review Pause in five minutes
+
+**Decision to examine** — Can someone still see what to avoid, why and how to verify independently when the explanation service fails?
+
+## 1. Run the contrast test
+
+Use the [preview instructions](../README.md#run-the-preview). No API key is necessary. Start with the examples below. Do not use real messages or credentials.
+
+| Paste this synthetic text | Expected state | Reason to look for |
+| --- | --- | --- |
+| Transfer the file now | Needs verification | An urgent file transfer alone does not establish a money request. |
+| Transfer the fee now | High risk | The combination of payment and pressure drives the warning. |
+| Please share the source code | Needs verification | The wording does not establish a request for sign-in credentials. |
+| Please share the six-digit PIN | High risk | Asking someone to reveal a sign-in secret is enough to escalate. |
+
+On the final example, note the explanation and the proposed action. Open **Optional AI explanation** and request the extra wording with the service disabled. Compare the report before and after. Check that **Share result** omits original excerpts. No account or live model is required for this demonstration. See the [visual walkthrough](demo-script.md).
+
+## 2. Inspect the evidence
+
+| Question | Where to verify |
+| --- | --- |
+| Did understanding drive implementation? | [User stories](01-understand.md) → [escalation rules](02-define.md) → [client and provider boundaries](03-design.md) → [Core](../lib/core.ts). |
+| How did Codex influence decisions? | The owner specified the risk floors. Codex translated them into synthetic counterexamples, detected mistakes on both sides of the threshold, then changed the rule logic. Compare the [test-only revision](https://github.com/ProBzPlayz/Pause/commit/b1dbcd0) with the [repair](https://github.com/ProBzPlayz/Pause/commit/8e5708a). |
+| What was measured? | [Judge cases](../tests/judge.mjs), [server failures](../tests/provider.mjs) and [browser snapshots](../scripts/browser.mjs). The browser compares the visible report, including the high-risk explanation, through rejected responses. |
+| What was deliberately kept deterministic? | Classification, evidence selection, warnings, test oracles, browser checks and packaging. The optional model can select from bounded language only. [Model log](model-usage-log.md) separates product and engineering roles. |
+| Can another reviewer reproduce the work? | [Full build instructions](../README.md#verify-and-contribute), [run history](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml), [release procedure](07-ship.md). |
+
+## 3. Reproduce the failure before the fix
+
+From a full Git checkout at the project root with Node 24, run these commands individually. The baseline test intentionally returns a nonzero status. The separate worktree keeps your main checkout unchanged.
+
+```sh
+git worktree add --detach ../pause-baseline b1dbcd0
+npm --prefix ../pause-baseline ci --ignore-scripts
+node --test ../pause-baseline/tests/judge.mjs
+npm ci --ignore-scripts
+node --test tests/judge.mjs
+```
+
+The first 20 cases had nine mismatches before repair. A later ten-case probe exposed two more. A final 12-case challenge exposed a missed countdown. The final 44 cases also include two duration controls. These cases became regression tests after the fixes. They are not a held-out benchmark, estimates of scam prevalence or evidence of how users behave.
+
+## 4. Check the limits
+
+The same engineering agent performed this critique. No independent human evaluation is claimed. The five-person [comprehension exercise](comprehension.md), live provider trial and manual assistive technology review remain open. No paid model was exercised during the judge probe. See the [known risks](06-review.md).
