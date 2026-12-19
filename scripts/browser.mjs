@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -45,6 +45,22 @@ try {
     await new Promise((r) => setTimeout(r, 150));
   }
   assert.ok(logs && child.exitCode === null, logs);
+  if (!next) {
+    for (const [arg, diagnostic] of [
+      [port, /is busy/],
+      ["0", /Choose a port/],
+    ]) {
+      const probe = spawnSync(process.execPath, [root + "/start.mjs", arg], {
+        timeout: 5000,
+        encoding: "utf8",
+      });
+      assert.equal(probe.status, 1);
+      assert.match(probe.stderr, diagnostic);
+    }
+    console.log(
+      "PASS portable startup diagnostics for occupied and invalid ports",
+    );
+  }
   b = await chromium.launch({ channel: "chrome", headless: true });
   const p = await b.newPage({ viewport: { width: 1360, height: 900 } });
   const errors = [],

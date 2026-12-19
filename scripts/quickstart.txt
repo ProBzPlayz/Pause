@@ -1,16 +1,21 @@
-Pause | Local contest preview
-Requires Node.js 24. No npm install, account or API key is needed.
+Pause | English contest preview
+Use Node.js 24 and a current browser. No npm install, account or API key needed.
 
-1. Extract the entire folder. From this folder run
-   node start.mjs
-2. Visit http://127.0.0.1:3434
-3. Choose New number, Check message, then Look for patterns. This AI runs locally.
-4. Try Delivery text, then Optional cloud explanation with cloud service disabled.
-5. Stop with Ctrl+C. If the port is busy, set PORT and use the printed address.
+1. Extract Pause-preview.zip. Open a terminal in the folder with start.mjs.
+2. Run node start.mjs
+3. Open the address printed in the terminal, normally http://127.0.0.1:3434
+   If the port is busy, run node start.mjs 3435 instead.
+4. Choose New number, Check message, then Look for patterns. Compare the
+   suggestion with the earlier risk level and safe next step.
+5. Choose Check another message, then Delivery text and Check message.
+   With the cloud service disabled, request Optional cloud explanation.
+   The warning, evidence and next step remain available.
+6. Stop the server with Ctrl+C.
 
-Only use synthetic examples for demonstrations. Text and OCR run locally.
-This English preview cannot verify authenticity or prove fraud. It can miss signals.
-The optional cloud explanation is off by default. Only enable after provider review
-in a trusted private environment. See README in the source repository.
-No external AI call or participant study is required to run this preview.
-Source and safety contract at https://github.com/ProBzPlayz/Pause
+Only use synthetic examples for demonstrations. Text, OCR and the optional
+pattern comparison run locally. Remove private details before checking.
+Pause cannot verify authenticity or prove fraud. It can miss signals.
+The separate cloud explanation is off by default. It can send categories
+after consent if configured. See the source README before enabling it.
+
+Source and Evidence Pack at https://github.com/ProBzPlayz/Pause

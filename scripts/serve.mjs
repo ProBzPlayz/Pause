@@ -6,7 +6,11 @@ import { createHandler } from "../lib/provider.ts";
 import { headers } from "../headers.mjs";
 
 // Bundle this entry point only. No source checkout, arbitrary paths or service credentials in the package.
-const port = Number(process.env.PORT || 3434);
+const port = Number(process.argv[2] || process.env.PORT || 3434);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error("Choose a port from 1 to 65535. Try node start.mjs 3435");
+  process.exit(1);
+}
 const host = "127.0.0.1:" + port;
 const origin = "http://" + host;
 const handle = createHandler({ ...process.env, APP_ORIGIN: origin });
@@ -66,4 +70,14 @@ const server = createServer(async (req, res) => {
   }
 });
 server.requestTimeout = 12000;
+server.on("error", (error) => {
+  const alternate = port === 3435 ? 3436 : 3435;
+  console.error(
+    error.code === "EADDRINUSE"
+      ? "Port " + port + " is busy. Try node start.mjs " + alternate
+      : "Pause could not start on this loopback port. Try node start.mjs " +
+          alternate,
+  );
+  process.exitCode = 1;
+});
 server.listen(port, "127.0.0.1", () => console.log("Pause ready at " + origin));

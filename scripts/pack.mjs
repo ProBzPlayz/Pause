@@ -1,8 +1,7 @@
+import { copyPreviewAssets } from "./release-assets.mjs";
 import { build } from "esbuild";
 import {
   copyFileSync as copy,
-  cpSync,
-  existsSync,
   readFileSync,
   writeFileSync as write,
   readdirSync,
@@ -17,14 +16,7 @@ if (!/^[\w-]+$/.test(id)) throw Error("Invalid build id");
 mkdirSync("dist", { recursive: true });
 const dir = mkdtempSync("dist/preview-");
 const site = join(dir, "site");
-const include = (path) => !path.endsWith(".map");
-cpSync(".next/static", join(site, "_next/static"), {
-  recursive: true,
-  filter: include,
-});
-cpSync("public/ocr", join(site, "ocr"), { recursive: true });
-if (existsSync("public/semantic/worker.js"))
-  cpSync("public/semantic", join(site, "semantic"), { recursive: true });
+copyPreviewAssets(process.cwd(), site);
 copy(".next/server/app/index.html", join(site, "index.html"));
 copy("app/icon.svg", join(site, "icon.svg"));
 const assets = readdirSync(site, { recursive: true, withFileTypes: true })
