@@ -182,3 +182,127 @@ test("reject wrong origin, extra text, oversized content and unknown category", 
   assert.equal((await handle(make({ categories: ["free text"] }))).status, 400);
   assert.equal((await handle(make("x".repeat(1100)))).status, 413);
 });
+
+const rawRequest = (body, host = "localhost:3000", signal) =>
+  new Request(origin + "/api/explain", {
+    method: "POST",
+    signal,
+    headers: {
+      origin,
+      host,
+      "content-type": "application/json",
+      "content-length": String(Buffer.byteLength(body)),
+    },
+    body,
+  });
+for (const [label, body, host, status] of [
+  [
+    "duplicate category keys",
+    '{"categories":["money"],"categories":["access"]}',
+    undefined,
+    400,
+  ],
+  [
+    "escaped duplicate names",
+    '{"categor\\u0069es":["money"],"categories":["access"]}',
+    undefined,
+    400,
+  ],
+  [
+    "different destination port",
+    JSON.stringify(payload),
+    "localhost:3434",
+    403,
+  ],
+  ["different destination name", JSON.stringify(payload), "other.invalid", 403],
+]) {
+  test("P1 " + label + " rejected before provider", async () => {
+    let calls = 0;
+    const res = await createHandler(env, async () => {
+      calls++;
+      return result(JSON.stringify(good));
+    })(rawRequest(body, host));
+    assert.equal(calls, 0);
+    assert.equal(res.status, status);
+  });
+}
+const validOuter = JSON.stringify({ choices: [complete] });
+for (const [label, body, mime] of [
+  ["duplicate envelope", '{"choices":[],' + validOuter.slice(1)],
+  ["error and success", '{"error":{"type":"synthetic"},' + validOuter.slice(1)],
+  ["wrong media type", validOuter, "text/html"],
+  [
+    "wrong author",
+    JSON.stringify({
+      choices: [
+        { ...complete, message: { ...complete.message, role: "user" } },
+      ],
+    }),
+  ],
+  [
+    "empty refusal",
+    JSON.stringify({
+      choices: [{ ...complete, message: { ...complete.message, refusal: "" } }],
+    }),
+  ],
+]) {
+  test("P1 " + label + " causes closed fallback", async () => {
+    const res = await createHandler(
+      env,
+      async () =>
+        new Response(body, {
+          headers: { "content-type": mime ?? "application/json" },
+        }),
+    )(make());
+    assert.equal(res.status, 502);
+    assert.deepEqual(await res.json(), { status: 502 });
+  });
+}
+test("P1 canceled requests never start a paid call", async () => {
+  const ac = new AbortController();
+  ac.abort();
+  let calls = 0;
+  const res = await createHandler(env, async () => {
+    calls++;
+    return result(JSON.stringify(good));
+  })(rawRequest(JSON.stringify(payload), undefined, ac.signal));
+  assert.equal(calls, 0);
+  assert.equal(res.status, 504);
+});
+for (const step of ["connection", "stream"]) {
+  test("P1 deadline applies to a stalled " + step, async () => {
+    let canceled = false;
+    const handle = createHandler(
+      env,
+      async () => {
+        if (step === "connection") return new Promise(() => {});
+        return new Response(
+          new ReadableStream({
+            cancel() {
+              canceled = true;
+            },
+          }),
+          { headers: { "content-type": "application/json" } },
+        );
+      },
+      40,
+    );
+    let timer;
+    try {
+      const res = await Promise.race([
+        handle(make()),
+        new Promise((_, reject) => {
+          timer = setTimeout(
+            () => reject(Error("deadline not enforced")),
+            1000,
+          );
+        }),
+      ]);
+      assert.equal(res.status, 504);
+      assert.deepEqual(await res.json(), { status: 504 });
+      if (step === "stream") assert.ok(canceled);
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+}

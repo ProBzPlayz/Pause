@@ -1,36 +1,36 @@
 import { request, choices, answer, validate } from "./options.ts";
 import { z } from "zod";
+import { parseUnique, readJSON } from "./bounded-json.ts";
 
-// Bound bytes before parsing, even when the sender omits or misstates Content-Length.
-async function readJSON(
-  body: ReadableStream<Uint8Array> | null,
-  limit: number,
-) {
-  if (!body) throw Error("Missing body");
-  const reader = body.getReader();
-  let size = 0,
-    text = "";
-  const decoder = new TextDecoder("utf-8", { fatal: true });
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > limit) {
-      void reader.cancel();
-      throw RangeError("Too large");
-    }
-    text += decoder.decode(value, { stream: true });
+// Permit unrelated transport metadata but require exactly one finished text response.
+// The inner explanation still has to pass the closed, category-specific contract.
+const completion = z.object({
+  error: z.null().optional(),
+  choices: z.tuple([
+    z.object({
+      finish_reason: z.literal("stop"),
+      message: z.object({
+        role: z.literal("assistant").optional(),
+        content: z.string().max(8192),
+        refusal: z.null().optional(),
+        tool_calls: z.null().optional(),
+        function_call: z.null().optional(),
+      }),
+    }),
+  ]),
+});
+
+// Fetch normally observes the signal. Do not depend on adapters doing so.
+async function connect(signal: AbortSignal, start: () => Promise<Response>) {
+  signal.throwIfAborted();
+  const { promise: stopped, reject } = Promise.withResolvers<never>();
+  const abort = () => reject(Error("Provider timeout"));
+  signal.addEventListener("abort", abort, { once: true });
+  try {
+    return await Promise.race([start(), stopped]);
+  } finally {
+    signal.removeEventListener("abort", abort);
   }
-  return JSON.parse(text + decoder.decode());
-}
-
-function decode(content: unknown, n: number) {
-  if (typeof content !== "string" || content.length > 8192) throw Error();
-  // A valid closed envelope has one top-level key and two per evidence item.
-  // JSON.parse alone silently keeps the last duplicate.
-  const keys = content.match(/"(?:\\.|[^"\\])*"\s*:/g);
-  if (keys?.length !== 1 + 2 * n) throw Error();
-  return JSON.parse(content);
 }
 type Config = {
   APP_ORIGIN?: string;
@@ -53,15 +53,19 @@ export function createHandler(
       req.method !== "POST" ||
       req.headers.get("origin") !== origin ||
       !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+      "http://" + (req.headers.get("host") ?? new URL(req.url).host) !==
+        origin ||
       req.headers.get("content-type") !== "application/json"
     )
       return reply(403);
     const size = Number(req.headers.get("content-length"));
     if (!Number.isSafeInteger(size) || size < 1 || size > 1024)
       return reply(413);
-    const raw = await readJSON(req.body, 1024).catch((err) =>
+    const signal = AbortSignal.any([req.signal, AbortSignal.timeout(deadline)]);
+    const raw = await readJSON(req, 1024, signal).catch((err) =>
       err instanceof RangeError ? false : null,
     );
+    if (signal.aborted) return reply(504);
     if (raw === false) return reply(413);
     const input = request.safeParse(raw);
     if (!input.success) return reply(400);
@@ -78,58 +82,48 @@ export function createHandler(
     const cats = input.data.categories;
     const schema = z.toJSONSchema(answer);
     delete schema.$schema;
-    const signal = AbortSignal.any([req.signal, AbortSignal.timeout(deadline)]);
     let received = false;
     try {
-      const res = await call("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        signal,
-        cache: "no-store",
-        redirect: "error",
-        headers: {
-          Authorization: "Bearer " + env.OPENAI_API_KEY,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: env.OPENAI_MODEL,
-          store: false,
-          max_completion_tokens: 1200,
-          messages: [
-            {
-              role: "system",
-              content:
-                "Pick one exact explanation per observation in order. Consider the whole sequence. Prioritize concrete harm and avoid repeating the same wording when possible. Use zero-based evidenceIndex.",
-            },
-            {
-              role: "user",
-              content: JSON.stringify(cats.map((c) => choices[c])),
-            },
-          ],
-          response_format: {
-            type: "json_schema",
-            json_schema: { name: "explanations", strict: true, schema },
+      const res = await connect(signal, () =>
+        call("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          signal,
+          cache: "no-store",
+          redirect: "error",
+          headers: {
+            Authorization: "Bearer " + env.OPENAI_API_KEY,
+            "Content-Type": "application/json",
           },
+          body: JSON.stringify({
+            model: env.OPENAI_MODEL,
+            store: false,
+            max_completion_tokens: 1200,
+            messages: [
+              {
+                role: "system",
+                content:
+                  "Pick one exact explanation per observation in order. Consider the whole sequence. Prioritize concrete harm and avoid repeating the same wording when possible. Use zero-based evidenceIndex.",
+              },
+              {
+                role: "user",
+                content: JSON.stringify(cats.map((c) => choices[c])),
+              },
+            ],
+            response_format: {
+              type: "json_schema",
+              json_schema: { name: "explanations", strict: true, schema },
+            },
+          }),
         }),
-      });
+      );
       received = true;
       if (!res.ok) {
-        void res.body?.cancel();
+        void res.body?.cancel().catch(() => {});
         return reply(res.status === 429 ? 429 : 503);
       }
-      const envelope = await readJSON(res.body, 65536);
-      // Ambiguous completions and tool requests are never part of an explanation.
-      if (!Array.isArray(envelope.choices) || envelope.choices.length !== 1)
-        return reply(502);
-      const [msg] = envelope.choices;
-      if (
-        msg.finish_reason !== "stop" ||
-        msg.message.refusal ||
-        msg.message.tool_calls != null ||
-        msg.message.function_call != null
-      )
-        return reply(502);
+      const envelope = completion.parse(await readJSON(res, 65536, signal));
       const explanations = validate(
-        decode(msg.message.content, cats.length),
+        parseUnique(envelope.choices[0].message.content),
         cats,
       );
       return signal.aborted ? reply(504) : reply(200, { explanations });

@@ -7,6 +7,7 @@ import Icon from "./Icon";
 import Share from "./Share";
 import Input from "./Input";
 import { review, enrich } from "../lib/safety.ts";
+import { readJSON } from "../lib/bounded-json.ts";
 import { visible } from "../lib/review-input.ts";
 import { choices } from "../lib/options.ts";
 export default function Home() {
@@ -50,12 +51,17 @@ export default function Home() {
     try {
       const res = await fetch("/api/explain", {
         method: "POST",
+        cache: "no-store",
+        redirect: "error",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ categories }),
         signal: controller.signal,
       });
       if (controller !== pending.current) return;
       if (!res.ok) {
+        void res.body?.cancel().catch(() => {});
         say(
           (res.status === 429
             ? "AI limit reached."
@@ -67,7 +73,7 @@ export default function Home() {
         );
         return;
       }
-      const data = await res.json();
+      const data = await readJSON(res, 16384, controller.signal);
       if (controller === pending.current && !controller.signal.aborted) {
         show(enrich({ ...r, source: "core" }, data));
         say("Explanation added.");
@@ -81,7 +87,10 @@ export default function Home() {
         );
     } finally {
       clearTimeout(timer);
-      if (controller === pending.current) wait(false);
+      if (controller === pending.current) {
+        wait(false);
+        pending.current = null;
+      }
     }
   }
 

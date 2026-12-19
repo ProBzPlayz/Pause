@@ -40,3 +40,17 @@ The initial rules confused file transfers with payments and software or discount
 The provider adapter previously read the first choice even if an envelope contained multiple candidates. It now rejects multiple choices, tool requests, legacy function requests, refusals and unfinished completions before validating reviewed wording. [Synthetic response tests](../tests/provider.mjs) exercise these cases. No live provider was contacted.
 
 The on-device comparison has no access to a report setter. Scores may be wrong even when well formed. Never turn them into an authenticity estimate or a risk decision. A negated bank change, a waived job deposit and an unrelated maths example exposed overmatching. Added context vetoes and retained counterexamples. Ordinary messages, quotations and indirect speech can still be misunderstood. Firmware, browser extensions and a compromised app origin are outside these checks. The integrity checks detect changed assets against a trusted worker, not compromise of the entire release. See [L07](codex-sessions.md#l07).
+
+## P1 · Safety hardening
+
+[Session](codex-sessions.md#p1) · [Input behavior](03-design.md#p1--preserve-the-source-of-each-observation) · [Test results](05-test.md#p1)
+
+| Observed problem | Change | Residual risk |
+| --- | --- | --- |
+| Invisible formatting split sign-in and payment cues. Direction controls could also distort an excerpt. | [Input preparation](../lib/review-input.ts) folds selected characters and maps evidence back to the input. The UI strips hidden control marks. | English keyword checks can still miss unfamiliar scripts, spacing, slang or layout. |
+| A denial could hide a new demand. A number of photos could resemble money. | Scope the relevant wording before calling the unchanged Core engine. Include distinct credential names when an earlier warning masks the requested one. | Quoted or forwarded conversations, long-distance references and other negations remain ambiguous. |
+| Model similarity could favor a protective instruction or an ordinary meeting code. | Additional [context checks](../lib/patterns.ts) can veto these matches. The local worker still has no report setter. | A well-formed similarity score is not proof of meaning. |
+| A JSON parser could silently accept the last of two keys. A non-JSON response could contain valid JSON. | [Shared reader](../lib/bounded-json.ts) rejects duplicates, invalid UTF-8, wrong media types and over-budget bodies. [Server](../lib/provider.ts) checks the destination host and validates the response envelope before the existing inner schema. | These checks assume a trusted application origin and local machine. |
+| A stalled adapter could ignore the abort signal. Browser code followed redirects and read unbounded responses. | Set a total six-second server deadline, race stalled connections and cancel stalled readers. [Client](../app/page.tsx) rejects redirects, omits credentials, caps responses at 16 KiB and keeps its eight-second limit. | Ending the wait cannot guarantee a third party stops processing an already sent request. |
+
+The client still sends only categories after consent. The request and provider response budgets are 1 KiB and 64 KiB respectively. Use the [synthetic tests](../tests/provider.mjs) to reproduce the behavior. No live provider data or secrets were used.
