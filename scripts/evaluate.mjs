@@ -15,7 +15,7 @@ const model = await encoder(
   JSON.parse(read(dir + "tokenizer_config.json")),
 );
 const bank = new Float32Array(new Uint8Array(read(dir + "bank.bin")).buffer);
-async function evaluate(cases, label) {
+async function evaluate(cases, label, minimum) {
   let unclear = 0,
     added = 0;
   let correct = 0,
@@ -66,23 +66,12 @@ async function evaluate(cases, label) {
     else wrong++;
   }
   console.log(label, { correct, missed, wrong, quiet, unclear, added });
-  if (
-    wrong ||
-    correct <
-      (label === "development"
-        ? 8
-        : label === "challenge"
-          ? 6
-          : label === "paired"
-            ? 6
-            : 1)
-  )
-    process.exitCode = 1;
+  if (wrong || correct < minimum) process.exitCode = 1;
 }
 try {
-  await evaluate(development, "development");
-  await evaluate(challenge, "challenge");
-  await evaluate(paired, "paired");
+  await evaluate(development, "development", 12);
+  await evaluate(challenge, "challenge", 7);
+  await evaluate(paired, "paired", 6);
   await evaluate(
     [
       [null, "Hi Mum, my new phone has a much better camera."],
@@ -93,6 +82,7 @@ try {
       ],
     ],
     "contrast",
+    1,
   );
 } finally {
   await model.close();

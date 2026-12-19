@@ -1,3 +1,4 @@
+import { describesRequest } from "./conditional.ts";
 // Only reviewed copy may appear in the result. A model can score rows, never write prose.
 export const patterns = [
   {
@@ -10,6 +11,7 @@ export const patterns = [
     question:
       "Can the person confirm the change through a contact you saved earlier?",
     examples: [
+      "Save this number as my contact from now on.",
       "Hi mum, my cellphone is broken, this is my new number.",
       "Dad I lost my mobile, please use this number from now on.",
       "My old SIM stopped working. Replace my contact with this number.",
@@ -43,7 +45,10 @@ export const patterns = [
     question:
       "Can you verify both the offer and the fee through an independent source?",
     examples: [
+      "The employer requires a security deposit for your kit before work begins.",
+      "Your employment starts after we collect the deposit on the tools.",
       "To start this job you must first pay for your work equipment.",
+      "For this job you will need to leave a deposit on your work clothes.",
       "We can release your winnings once you cover the processing fee.",
       "A refundable deposit is required to secure the job offer.",
       "First pay an administrative charge to claim your reward.",
@@ -61,6 +66,8 @@ export const patterns = [
     question:
       "Would the request still make sense after checking with someone you trust?",
     examples: [
+      "Keep this between the two of us for the time being.",
+      "Don't tell anybody at home what happened.",
       "Please keep this just between you and me.",
       "Do not let your family find out about this.",
       "Promise not to tell anyone, especially your parents.",
@@ -77,6 +84,7 @@ export const patterns = [
     question:
       "Would the original platform still protect this transaction if the conversation moved?",
     examples: [
+      "Please move our purchase to WhatsApp and leave the shopping site.",
       "Can we discuss this sale over private email instead of the marketplace?",
       "Take the purchase off the platform and message me directly.",
       "Let us arrange the deal on Telegram rather than through the app.",
@@ -120,6 +128,11 @@ export const patterns = [
 
 // Competing benign meanings. They can veto a suggestion, never produce reassurance.
 const controls = [
+  "The existing payee stays on file as usual.",
+  "Keep the number for the lost and found office.",
+  "The store credited the returned goods to your account.",
+  "Tell a trusted adult if asked to keep secrets.",
+  "Report requests for authentication codes.",
   "I have a new phone with a better camera.",
   "What is your phone number?",
   "My phone was left at home.",
@@ -183,6 +196,21 @@ export function passages(input: string) {
 
 // Require context for claims that would otherwise imply an unsupported action.
 function contextSupports(id: string, text: string) {
+  if (describesRequest(text)) return false;
+  if (
+    id === "bankChange" &&
+    /\b(?:same as|stay(?:s|ed)? the same|remain(?:s|ed)? the same|identical)\b/i.test(
+      text,
+    )
+  )
+    return false;
+  if (
+    (id === "upfront" || id === "urgency") &&
+    /\b(?:refunded|(?:was|has been|is|already) (?:paid|settled)|balance is zero)\b/i.test(
+      text,
+    )
+  )
+    return false;
   // Similarity can remain high after a negation. Prefer silence except for secrecy requests.
   if (
     id !== "isolation" &&
@@ -244,6 +272,12 @@ function contextSupports(id: string, text: string) {
     case "isolation":
       return !/\b(?:surprise|birthday|party)\b/i.test(text);
     case "newContact":
+      if (
+        /\b(?:this|the|new) (?:phone )?number for (?:the|a|your|our|my)\b/i.test(
+          text,
+        )
+      )
+        return false;
       return /\b(?:lost|broke\w*|dropped|save|please use|use this (?:mobile|phone)|replace|instead|contact|reach|text|message|my (?:new|replacement) (?:number|phone|mobile|sim))\b/i.test(
         text,
       );

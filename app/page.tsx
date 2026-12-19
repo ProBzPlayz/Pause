@@ -4,6 +4,7 @@ import SecondLook from "./SecondLook";
 import { passages } from "../lib/patterns.ts";
 import Courier from "./Courier";
 import Brand from "./Brand";
+import { conditionalLimit } from "../lib/conditional.ts";
 import Icon from "./Icon";
 import Share from "./Share";
 import Input from "./Input";
@@ -116,9 +117,12 @@ export default function Home() {
         ? r.inputType === "url"
           ? "The address alone can’t establish where it leads or who sent it."
           : "Pause Core couldn’t identify a specific request. Check the context before acting."
-        : "This message may be asking you to " +
-          r.requestedAction.replace(/, ([^,]+)$/, " and $1") +
-          ".";
+        : r.requestedAction === "share a private sign-in detail" &&
+            r.limitations.includes(conditionalLimit)
+          ? "The text mentions sharing a sign-in detail. It may be warning you about the request. Don’t share it."
+          : "This message may be asking you to " +
+            r.requestedAction.replace(/, ([^,]+)$/, " and $1") +
+            ".";
   return (
     <>
       <Brand />

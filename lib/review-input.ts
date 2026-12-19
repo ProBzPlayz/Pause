@@ -1,3 +1,4 @@
+import { conditionalLimit, describesRequest } from "./conditional.ts";
 // Prepare English text for the existing Core vocabulary. No network or model.
 // Keep source ranges in UTF-16 units so original evidence can always be recovered.
 import { assess, type Report } from "./core.ts";
@@ -168,6 +169,7 @@ export function reviewInput(raw: string, type: Report["inputType"]) {
   // An earlier warning can name one credential while a later request names another.
   // Keep Core's original evidence and surface distinct names without quoting values.
   if (r.requestedAction.includes("share a private sign-in detail")) {
+    if (describesRequest(raw)) r.limitations.push(conditionalLimit);
     let extra = 0;
     for (const m of text.matchAll(
       /\b(?:password|pin|passcode|otp|(?:login|security|one[- ]time|authentication|verification) code)\b/gi,
