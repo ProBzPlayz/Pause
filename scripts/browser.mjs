@@ -109,12 +109,31 @@ try {
   await capture("input");
   await width(390);
   await capture("input-mobile");
+  await accessibility();
+  const sizes = [320, 360, 768, 950, 951, 1024, 1190, 1191, 1440];
+  for (const w of sizes) await width(w);
   await width(1360);
   await accessibility();
-  await click("How it works");
-  await p.keyboard.press("Escape");
+  for (const name of ["How it works", "Privacy"]) {
+    await click(name);
+    const dialog = p.getByRole("dialog");
+    await dialog.waitFor();
+    await accessibility();
+    await p.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+  }
   await check();
   await p.waitForSelector("[role=alert]");
+  await fill("x".repeat(10001));
+  await check();
+  assert.match(await p.innerText("#error"), /10,000/);
+  await click("Clear");
+  await fill("Meeting reminder");
+  await p.locator("#message").press("Control+Enter");
+  await risk("Low apparent risk");
+  await width(320);
+  await reset();
+  await width(1360);
   await fill("http://");
   await check();
   await p.getByText(/couldn’t read this input/).waitFor();
@@ -122,17 +141,25 @@ try {
   await check();
   await risk("High risk");
   assert.match(await p.innerText(".why"), /paying/);
+  await p.locator("h1:focus").waitFor();
+  assert.ok((await p.locator(".annotation").count()) >= 2);
+  const bounds = (selector) => p.locator(selector).boundingBox();
+  const step = await bounds(".step");
+  assert.ok(step.x + step.width <= (await bounds(".evidence")).x);
   await capture("report");
   await accessibility();
-  await width(320);
+  for (const w of sizes) await width(w);
   await width(390);
+  const mobileStep = await bounds(".step");
+  assert.ok(mobileStep.y + mobileStep.height <= (await bounds(".evidence")).y);
+  await accessibility();
   await capture("mobile");
   await reset();
   await p.waitForSelector("textarea:focus");
   await width(320);
   await width(960);
   console.log(
-    "PASS layout, keyboard reset, empty and malformed input, axe checks",
+    "PASS responsive layout and guidance order, dialogs, shortcut, focus, input errors and axe checks",
   );
   const png = await p.evaluate(() => {
     const c = document.createElement("canvas");
@@ -152,6 +179,26 @@ try {
       mimeType: "image/png",
       buffer,
     });
+  await p.locator("#message").evaluate((el, bytes) => {
+    const dt = new DataTransfer();
+    dt.items.add(
+      new File(
+        [Uint8Array.from(atob(bytes), (v) => v.charCodeAt(0))],
+        "demo.png",
+        { type: "image/png" },
+      ),
+    );
+    el.dispatchEvent(
+      new ClipboardEvent("paste", {
+        clipboardData: dt,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }, png);
+  await p.getByText("Review the extracted text").waitFor({ timeout: 35000 });
+  assert.match(await p.inputValue("#message"), /send money now/i);
+  await click("Clear");
   await upload(Buffer.from("broken"));
   await p.getByText(/Couldn’t read this image/).waitFor();
   await upload(Buffer.alloc(5242881));
@@ -174,7 +221,9 @@ try {
   await check();
   await risk("Low apparent risk");
   await reset();
-  console.log("PASS OCR, corrections, cancellation and file errors");
+  console.log(
+    "PASS pasted and uploaded OCR, corrections, cancellation and file errors",
+  );
   const fixture = "PRIVATE_FIXTURE";
   for (const s of [
     "Reply with your login code now " + fixture,
@@ -236,7 +285,13 @@ try {
   assert.equal(await p.innerText(".second mark"), "“new number”");
   assert.deepEqual(await snapshot(), baseline);
   await accessibility();
+  await p.getByText("Another possibility").waitFor();
+  await p.getByText("Ask yourself").waitFor();
+  await width(1360);
   await capture("local-ai");
+  await width(390);
+  await capture("local-ai-mobile");
+  await accessibility();
   await width(320);
   await width(960);
   await share();
@@ -433,9 +488,24 @@ try {
   await risk("Low apparent risk");
   assert.equal(await p.innerText(".source"), "Pause Core");
   mode = "valid";
-  await ai();
+  const localText = await p.innerText(".finding");
+  await p.getByText("Optional cloud explanation", { exact: true }).click();
+  await p.getByText("Review the wording options").click();
+  await p.getByText(choices.context[0], { exact: true }).waitFor();
+  await accessibility();
+  await click("Agree and explain once");
   await p.getByText("Pause Core + AI", { exact: true }).waitFor();
   assert.equal(await p.innerText(".source"), "Pause Core + AI");
+  await click("Review added context");
+  await p.locator("#evidence-title:focus").waitFor();
+  assert.ok((await p.innerText(".finding")).startsWith(localText));
+  assert.ok((await p.innerText(".cloudNote")).includes(choices.context[0]));
+  await share();
+  assert.ok(!(await p.innerText(".preview")).includes(choices.context[0]));
+  await accessibility();
+  console.log(
+    "PASS cloud wording preview, separate annotation, focus and share exclusion",
+  );
   assert.ok(
     !JSON.stringify(requests).includes(fixture) && !logs.includes(fixture),
   );
