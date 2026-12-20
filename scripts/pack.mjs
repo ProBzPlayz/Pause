@@ -1,3 +1,4 @@
+import { noticePath } from "./dependency-files.mjs";
 import { copyPreviewAssets } from "./release-assets.mjs";
 import { build } from "esbuild";
 import {
@@ -48,7 +49,7 @@ const texts = [
   "tesseract.js/LICENSE.md",
   "tesseract.js-core/LICENSE",
   "tesseract.js/dist/worker.min.js.LICENSE.txt",
-].map((path) => path + "\n" + read("node_modules/" + path));
+].map((path) => path + "\n" + read(noticePath(path)));
 texts.push(
   "ONNX Runtime Web (MIT). https://github.com/microsoft/onnxruntime\n" +
     read("LICENSE").replace("2026 Pause contributors", "Microsoft Corporation"),

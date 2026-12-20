@@ -1,12 +1,15 @@
 import { mkdirSync, copyFileSync, readdirSync } from "node:fs";
+import { basename, join } from "node:path";
+import { ocrCore } from "./scripts/dependency-files.mjs";
+
 const dir = "public/ocr/";
 mkdirSync(dir, { recursive: true });
 for (const file of [
-  "tesseract.js/dist/worker.min.js",
-  "@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz",
-  ...readdirSync("node_modules/tesseract.js-core")
-    .filter((n) => n.endsWith(".wasm.js"))
-    .map((n) => "tesseract.js-core/" + n),
+  "node_modules/tesseract.js/dist/worker.min.js",
+  "node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz",
+  ...readdirSync(ocrCore)
+    .filter((name) => name.endsWith(".wasm.js"))
+    .map((name) => join(ocrCore, name)),
 ])
-  copyFileSync("node_modules/" + file, dir + file.split("/").pop());
+  copyFileSync(file, join(dir, basename(file)));
 await import("./scripts/prepare-model.mjs");
