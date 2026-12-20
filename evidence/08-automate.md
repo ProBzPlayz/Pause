@@ -26,7 +26,7 @@ The workflow pins checkout, setup-node and upload-artifact to commit IDs for ver
 
 ### Hosted result · 2026-12-18
 
-[Verify Pause run 50331445440](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440) succeeded for [1854081](https://github.com/ProBzPlayz/Pause/commit/185408170867c823e412acbe710379cd8ffc0b32). The [Linux job](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440/job/155259867394) passed checkout, Node setup, locked installation, production audit, verification, archive creation and artifact upload. GitHub listed [artifact 17240819057](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440/artifacts/17240819057) at 13,288,472 bytes with expiry on 2027-01-01. Download may require a GitHub account. The workflow and source remain available after artifact expiry.
+The hosted Linux job for 1854081 passed checkout, Node setup, locked installation, production audit, verification, archive creation and artifact upload. Its 13,288,472-byte artifact is historical.
 
 ## L07 · Model and fallback gates
 
@@ -36,7 +36,7 @@ Identify the current hosted result by matching the exact commit in [GitHub Actio
 
 ## P1 · Repeated safety checks
 
-[Earlier hosted run 50478745656](https://github.com/ProBzPlayz/Pause/actions/runs/50478745656) passed for 9b26ed0, the revision before this phase. It produced [a preview artifact](https://github.com/ProBzPlayz/Pause/actions/runs/50478745656/artifacts/17306326381).
+An earlier hosted build passed for 9b26ed0 and produced a preview artifact.
 
 For P1, the existing `npm run verify` workflow now runs the additional [input](../tests/phase-one.mjs), [JSON](../tests/bounded-json.mjs), [provider](../tests/provider.mjs) and [browser](../scripts/browser.mjs) checks. Simulations intercept only test requests. The portable build must preserve the report when model data is missing, when the browser is offline and when the server returns an unusable explanation. Use the [workflow history](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml) to verify the exact submitted revision. The workflow attaches its own ZIP and checksum to successful main builds.
 
@@ -57,3 +57,7 @@ The [local checks](phase-three-verification.txt) also included the optional MP4 
 [Workflow change](https://github.com/ProBzPlayz/Pause/commit/e34f8a0) · [Release steps](07-ship.md#final-review)
 
 The verifier has read-only repository access. It compares the package revision with the run, extracts the ZIP and compares the resulting tree against the tested folder. Only a push of the approved v0.1.0-preview.1 tag in this repository can start the publishing job after verification. That job has release write permission, downloads this run's artifact, checks its checksum and publishes the ZIP, checksum and offline walkthrough. It never checks out or runs project code. Ordinary main and pull request runs cannot publish a release.
+
+## Privacy maintenance
+
+[One-time maintenance](https://github.com/ProBzPlayz/Pause/actions/runs/50596411092) verified the archive contents before swapping assets and retired nine reviewed historical runs. The temporary workflow was removed after success. Ongoing verification uses [Verify Pause](https://github.com/ProBzPlayz/Pause/actions/workflows/verify.yml).

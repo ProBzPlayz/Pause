@@ -24,7 +24,7 @@
 
 ### Distribution record
 
-The [public repository](https://github.com/ProBzPlayz/Pause) includes the MIT license and the [successful hosted preview build](https://github.com/ProBzPlayz/Pause/actions/runs/50331445440). The GitHub artifact includes its own checksum. It is a separate build from the local ZIP above. The application code is unchanged between 06c35d7 and 1854081. After extraction the local test also confirmed that the asset allowlist excluded the server, manifest and environment files, cross-origin POST was denied, and an AI-disabled request returned a non-cacheable 503.
+The [public repository](https://github.com/ProBzPlayz/Pause) includes the MIT license. An earlier hosted preview build passed separately from the local ZIP above. Its run record was retired for privacy. The application code is unchanged between 06c35d7 and 1854081. After extraction the local test also confirmed that the asset allowlist excluded the server, manifest and environment files, cross-origin POST was denied, and an AI-disabled request returned a non-cacheable 503.
 
 ## J06 — Updated local release
 
@@ -61,3 +61,7 @@ The [64-second video](pause-demo.mp4) uses edited still captures from the packag
 [Contest prerelease](https://github.com/ProBzPlayz/Pause/releases/tag/v0.1.0-preview.1) · [Runnable ZIP](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip) · [SHA-256](https://github.com/ProBzPlayz/Pause/releases/download/v0.1.0-preview.1/Pause-preview.zip.sha256) · [Instructions](submission.md)
 
 Use the named preview ZIP for the app. The GitHub source archives require a build. The ZIP includes model assets, local OCR, notices, a quick start and a revision file. Compare the ZIP digest against the accompanying checksum using `Get-FileHash Pause-preview.zip -Algorithm SHA256` or `sha256sum Pause-preview.zip`. The Windows test archive and hosted Linux build are separate outputs.
+
+## Privacy maintenance
+
+The release tag and download paths stayed fixed. Of 66 ZIP entries only revision.txt changed, tying the same payload to the normalized tag. All three public downloads matched their GitHub digests and the ZIP matched its refreshed checksum. The extracted public ZIP passed scripts/browser.mjs on Windows, including OCR, offline Core parity, accessibility checks and simulated provider failures.

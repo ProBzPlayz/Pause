@@ -115,3 +115,7 @@ No paid cloud inference was used. The product model scored similarity only. It d
 ## Source setup
 
 2026-12-20 · Codex (GPT-6 per agent instructions) inspected dependency resolution and the public files. Used actual package layouts and browser runs to verify the fix. No verified selector or effort change. No live cloud call. [Session](codex-sessions.md#source-setup).
+
+## Privacy maintenance
+
+Codex (GPT-6 per agent instructions) reviewed the release update, scoped workflow permissions and verified the public package. Reasoning setting unverified. No live provider test. [Session](codex-sessions.md#privacy-maintenance).
