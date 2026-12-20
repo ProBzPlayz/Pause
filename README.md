@@ -32,7 +32,7 @@ The contest build is an English-language preview for one person on a local machi
 
 The walkthrough opens as a local HTML file with eight captioned scenes. Use the ZIP to check new messages.
 
-**From source**, install from the lockfile and start the local development server.
+**From source**, use Node.js 24 and npm. This repository commits `package-lock.json`. The following commands match the install used in CI.
 
 ```sh
 git clone https://github.com/ProBzPlayz/Pause.git
@@ -42,6 +42,10 @@ npm run dev
 ```
 
 Open [127.0.0.1:3000](http://127.0.0.1:3000). To run a production build use `npm run build`, then `npm start`. OCR files are prepared from the installed packages before development and production builds.
+
+### Already using pnpm?
+
+A fresh clone has no `pnpm-lock.yaml`, so `pnpm ci` cannot bootstrap it. For the reproducible setup, use the npm commands above in a clean checkout. If you already have a pnpm installation, update to the latest `main` and run `pnpm run dev`. The OCR preparation and release scripts now resolve nested dependencies from their parent packages. You do not need to enable dependency build scripts for this fix.
 
 ## Check a message
 

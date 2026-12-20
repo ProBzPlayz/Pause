@@ -73,3 +73,7 @@ The [page](../app/page.tsx) keeps the Core report separate from optional notes. 
 Added a [conditional wording check](../lib/conditional.ts) shared by the optional comparison and the report wrapper. The wrapper can append a limitation. The page adjusts the summary only for a single sign-in request so mixed requests remain visible. The risk decision, next step and avoid list stay with [Core](../lib/core.ts), unchanged from 685dce0.
 
 Expanded the reviewed reference bank from 48 to 60 entries. Added checks for completed payments, unchanged details, third-party numbers and protective language. Kept the model weights, similarity floor, competition margin and literal evidence requirement fixed. The [comparison results](05-test.md#p3) include the intermediate regression.
+
+## Source setup after the contest tag
+
+[d736c6d](https://github.com/ProBzPlayz/Pause/commit/d736c6d) resolves Tesseract Core relative to Tesseract.js and Scheduler relative to React DOM. The earlier setup assumed both indirect dependencies were hoisted. That failed in a separate pnpm installation before Next.js started. The fix covers OCR preparation and license collection. npm and package-lock.json remain the canonical install. No lockfile, product rules or existing prerelease assets changed. [Checks](05-test.md#source-setup).

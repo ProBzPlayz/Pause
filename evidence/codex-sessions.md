@@ -82,3 +82,7 @@ The owner requested a contest critique, demo and high-impact improvements. Codex
 2026-12-19 · [Model and effort](model-usage-log.md#final-review) · [Submission map](submission.md)
 
 The owner requested a final audit and authorized a public GitHub prerelease. Codex found that the earlier download depended on a 14-day artifact and the packer copied entire generated OCR and model directories. Limited the copied files, added startup diagnostics, tested ZIP extraction, and separated tag publication from the read-only build. Kept application logic and Pause Core unchanged from 749b2e6. The contest entry remains with the owner.
+
+## Source setup
+
+2026-12-20 · Codex reproduced the reported pnpm startup failure, traced the same assumption into packaging and tested both dependency layouts. An initial pnpm invocation hit a Corepack environment issue. Used a temporary pnpm 11.15.0 CLI on PATH for verification. [Build](04-build.md#source-setup-after-the-contest-tag) · [Test limits](05-test.md#source-setup) · [Model](model-usage-log.md#source-setup).

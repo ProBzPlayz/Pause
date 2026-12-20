@@ -130,3 +130,9 @@ The same engineering session inspected and revised these cases. They are regress
 [Local output](final-verification.txt) · [Packaging change](https://github.com/ProBzPlayz/Pause/commit/12efc59)
 
 At 12efc59 all 220 Node checks passed. New fixtures cover stray generated files, hidden paths, source maps and missing local model assets. Production Next, the portable server and a separate extraction passed the browser sequence. The portable runs also exercised occupied and invalid ports. All 49 files in the local archive matched the input directory after extraction. The production dependency audit reported zero known vulnerabilities at check time. [Human validation](comprehension.md) remains open.
+
+## Source setup
+
+Reproduced the missing top-level Tesseract Core directory on Windows with the tagged source. At d736c6d, Node 24.18.0 passed 220 tests, build, local evaluation, packaging and Chrome checks against both servers in the npm checkout and a separate checkout with pnpm 11.15.0 dependencies. The latter used a verified model cache and an existing installation. The verify script runs its subtasks through npm. The pnpm development command itself ran the preparation hook, prepared 60 examples and served the form with HTTP 200. This does not establish a frozen pnpm install from a fresh checkout.
+
+A limited pattern scan of repository history through the fix, the published ZIP and HTML found no matching credential patterns. A pattern scan does not establish absence of secrets. Review commit identity separately from file content. [Session](codex-sessions.md#source-setup).

@@ -111,3 +111,7 @@ No paid cloud inference was used. The product model scored similarity only. It d
 | Ship and automate | Delegate repetitive comparisons to Node, Chrome, file digests and CI. Keep the publishing job separate from application execution. | [Workflow](../.github/workflows/verify.yml) and [release procedure](08-automate.md#final-review) |
 
 **Product.** MiniLM compares local wording against 60 reviewed examples. It cannot write advice. The separate cloud adapter was exercised with disabled service and fixtures. No paid model invocation or model-based grading is claimed.
+
+## Source setup
+
+2026-12-20 · Codex (GPT-6 per agent instructions) inspected dependency resolution and the public files. Used actual package layouts and browser runs to verify the fix. No verified selector or effort change. No live cloud call. [Session](codex-sessions.md#source-setup).
