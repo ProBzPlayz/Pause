@@ -88,6 +88,11 @@ jobs:
 
           Pause cannot authenticate a sender or prove fraud. This English preview has automated checks. Human comprehension testing remains open.
           NOTES
+          # Keep published, checksummed assets intact on a metadata-only tag update.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Existing release preserved."
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
             --title "Pause v0.1.0 · Contest preview" --notes-file notes.md \
             Pause-preview.zip Pause-preview.zip.sha256 demo/Pause-demo.html
